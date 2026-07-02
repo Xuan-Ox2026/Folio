@@ -96,7 +96,8 @@ img { display: block; max-width: 100%; }
 /* ── 编辑器:项目图集 ── */
 .gallery-edit { display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px; }
 .gallery-edit-item { display: flex; gap: 10px; align-items: center; }
-.gallery-edit-item img { width: 64px; height: 64px; object-fit: contain; background: #f3f3f0; border-radius: 6px; border: 1px solid #e3e3df; flex: none; }
+.gallery-edit-item img { width: 64px; height: 64px; object-fit: contain; background: #f3f3f0; border-radius: 6px; border: 1px solid #e3e3df; flex: none; cursor: pointer; }
+.gallery-edit-item img:hover { border-color: #999; }
 .gallery-edit-item input { flex: 1; min-width: 0; }
 .gallery-edit-item .gallery-del { padding: 7px 12px; font-size: 13px; flex: none; }
 .gallery-drag { flex: none; cursor: grab; color: #bbb; font-size: 18px; line-height: 1; padding: 0 2px; user-select: none; }
@@ -2865,7 +2866,7 @@ body.is-previewing { padding-top: 52px; }
         return `
         <div class="gallery-edit-item" data-grow="${i}">
           <span class="gallery-drag" draggable="true" title="拖动排序" aria-label="拖动排序">⠿</span>
-          <img src="${esc(safeImg(g.url))}" alt="" draggable="false">
+          <img class="gallery-img" src="${esc(safeImg(g.url))}" alt="" draggable="false" title="点击更换这张图">
           <input type="text" class="gallery-cap" data-idx="${i}" value="${esc(capVal)}" placeholder="${capPh}">
           <button type="button" class="btn-line btn-danger gallery-del" data-idx="${i}">删除</button>
         </div>`;
@@ -2875,6 +2876,10 @@ body.is-previewing { padding-top: 52px; }
           const it = galleryData[+inp.dataset.idx];
           if (editLang === 'en') it.caption_en = inp.value; else it.caption = inp.value;
         };
+      });
+      // 点击缩略图 = 更换这张图(和封面一致);排序仍靠 ⠿ 手柄,互不冲突
+      wrap.querySelectorAll('.gallery-img').forEach((img, i) => {
+        img.onclick = () => replaceGalleryImage(i);
       });
       wrap.querySelectorAll('.gallery-del').forEach(btn => {
         btn.onclick = () => {
@@ -2917,6 +2922,51 @@ body.is-previewing { padding-top: 52px; }
           renderGalleryList();
         });
       });
+    }
+    // 正在更换中的图集项(WeakSet 不污染要持久化的对象、也不会被序列化进 DB)
+    const replacingItems = new WeakSet();
+    // 更换图集里的某一张图:压缩上传新图,替换 url/path,保留原说明。
+    // 用对象引用而非下标跟踪,异步期间即便用户拖动排序也不会换错张。
+    function replaceGalleryImage(i) {
+      const target = galleryData[i];
+      if (!target) return;
+      const picker = document.createElement('input');
+      picker.type = 'file';
+      picker.accept = 'image/*';
+      picker.multiple = false;
+      picker.onchange = () => {
+        const f = picker.files[0];
+        if (!f) return;
+        if (!f.type.startsWith('image/')) return toast('请选择图片文件');
+        // 防同一张图并发更换:否则先传的新图会成为无人引用的孤儿文件
+        if (replacingItems.has(target)) return toast('这张图正在更换中,请稍候');
+        replacingItems.add(target);
+        const oldPath = target.path;
+        pendingUploads++;
+        compressImageBlob(f, 1600, 0.85)
+          .then(blob => {
+            if (blob.size > PER_IMG_MAX) throw new Error('__toobig__');
+            return uploadGalleryImage(blob);   // 传到 Storage,拿回 {url, path}
+          })
+          .then(({ url, path }) => {
+            // 编辑器已关闭/换项目,或这张已被删掉:刚传的新图没人要了,删掉免得变孤儿
+            if (session !== editorSession || galleryData.indexOf(target) < 0) {
+              deleteGalleryImages([path]);
+              return;
+            }
+            target.url = url;
+            target.path = path;
+            if (oldPath) removedPaths.push(oldPath);   // 旧图排队等保存成功后删
+            sessionUploadedPaths.push(path);           // 新图:没保存就关闭时清理
+            renderGalleryList();
+          })
+          .catch(err => {
+            console.error('图集换图失败', err);
+            toast(err && err.message === '__toobig__' ? '这张图太大,换张小一点的' : '图片上传失败');
+          })
+          .finally(() => { pendingUploads--; replacingItems.delete(target); });
+      };
+      picker.click();
     }
     renderGalleryList();
 
