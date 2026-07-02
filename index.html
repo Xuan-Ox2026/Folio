@@ -3154,6 +3154,23 @@ body.is-previewing { padding-top: 52px; }
             if (editLang === 'en') setEditLang('zh');   // 切回中文区让用户看到必填项
             return toast('请输入中文标题(主版本必填)');
           }
+          // 兜底:链接贴进视频框但没点"+ 添加"就直接保存 → 自动收进去,不让内容悄悄丢
+          const vinp = $('video-input');
+          const vraw = vinp ? vinp.value.trim() : '';
+          if (vraw) {
+            const parsed = parseVideoUrl(vraw);
+            if (!parsed) return toast('视频框里有条链接识别不了:改成 B站/YouTube 视频链接,或清空它再保存');
+            if (videoData.some(v => v.provider === parsed.provider && v.id === parsed.id)) {
+              vinp.value = '';  // 已添加过同一个视频,清掉输入框即可
+            } else if (videoData.length >= MAX_VIDEOS) {
+              return toast(`视频最多 ${MAX_VIDEOS} 个:输入框里那条放不下,先删一个或清空输入框再保存`);
+            } else {
+              videoData.push({ provider: parsed.provider, id: parsed.id, caption: '', caption_en: '' });
+              vinp.value = '';
+              renderVideoList();
+              toast('输入框里的视频链接已自动加入');
+            }
+          }
           // 兜底:把当前图集 / 视频说明输入框最新值,按当前语言同步回数据
           $('gallery-list').querySelectorAll('.gallery-cap').forEach(inp => {
             const it = galleryData[+inp.dataset.idx];
