@@ -2763,7 +2763,7 @@ body.is-previewing { padding-top: 52px; }
         <button class="btn-line" data-modal-action="cancel">取消</button>
         <button class="btn-solid" data-modal-action="save-proj">保存</button>
       </div>`;
-    openModal(p ? '编辑项目' : '添加项目', body);
+    openModal(p ? '编辑项目' : '添加项目', body, { lockBackdrop: true });
 
     const session = editorSession = {};  // 本次编辑会话令牌
     let imageData = d.image || '';
@@ -3095,7 +3095,7 @@ body.is-previewing { padding-top: 52px; }
     });
   }
 
-  function openModal(title, body) {
+  function openModal(title, body, opts = {}) {
     $('modal-container').innerHTML = `
       <div class="modal-bg" id="modal-bg">
         <div class="modal-box">
@@ -3107,7 +3107,15 @@ body.is-previewing { padding-top: 52px; }
         </div>
       </div>`;
     $('modal-close').onclick = closeModal;
-    $('modal-bg').onclick = e => { if (e.target.id === 'modal-bg') closeModal(); };
+    // 防误触:编辑器等有未保存内容的弹窗锁住背景点击,只能用右上角 × 或保存退出;
+    // 普通详情弹窗(无未保存数据)保留点击背景关闭的便捷行为。
+    if (opts.lockBackdrop) {
+      $('modal-bg').onclick = e => {
+        if (e.target.id === 'modal-bg') toast('修改未保存 · 点右上角 × 退出,或先保存');
+      };
+    } else {
+      $('modal-bg').onclick = e => { if (e.target.id === 'modal-bg') closeModal(); };
+    }
 
     document.querySelectorAll('[data-modal-action]').forEach(el => {
       const a = el.dataset.modalAction;
