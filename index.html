@@ -1322,7 +1322,8 @@ body.is-previewing { padding-top: 52px; }
     return [...s];
   }
   // 把一个项目按当前语言"本地化":文字字段取对应语言,图集/视频说明取 caption_en;
-  // 标签保持中文 key(显示时再过 tagLabel),id/图片/视频/链接/排序等共用字段原样保留
+  // 封面取 i18n.en.image、图集图取 url_en(英文没设的沿用中文图);
+  // 标签保持中文 key(显示时再过 tagLabel),id/视频/链接/排序等共用字段原样保留
   function viewProject(p) {
     const en = EN() ? ((p.i18n && p.i18n.en) || {}) : {};
     const cap = item => {
@@ -1334,7 +1335,11 @@ body.is-previewing { padding-top: 52px; }
       title:       loc(p.title, en.title),
       description: loc(p.description, en.description),
       tech:        loc(p.tech, en.tech),
-      gallery:     (p.gallery || []).map(g => Object.assign({}, g, { caption: cap(g) })),
+      image:       (EN() && safeImg(en.image)) || p.image,
+      gallery:     (p.gallery || []).map(g => Object.assign({}, g, {
+        caption: cap(g),
+        url: (EN() && safeImg(g.url_en)) || g.url
+      })),
       videos:      (p.videos  || []).map(v => Object.assign({}, v, { caption: cap(v) }))
     });
   }
@@ -1557,8 +1562,8 @@ body.is-previewing { padding-top: 52px; }
     const { error } = await sb.from('projects').delete()
       .eq('id', id).eq('user_id', state.user.id);
     if (error) { toast('删除失败'); return false; }
-    // 项目删了,连带把它图集的 Storage 文件清掉(best-effort)
-    if (proj) deleteGalleryImages((proj.gallery || []).map(g => g.path).filter(Boolean));
+    // 项目删了,连带把它图集的 Storage 文件清掉(含英文替身图,best-effort)
+    if (proj) deleteGalleryImages((proj.gallery || []).flatMap(g => [g.path, g.path_en]).filter(Boolean));
     return true;
   }
 
@@ -2735,10 +2740,11 @@ body.is-previewing { padding-top: 52px; }
         <span id="editor-lang-hint" class="editor-lang-hint">编辑中文版(主版本 · 标题必填)</span>
       </div>
       <div class="form-row">
-        <span class="label">封面图片(中英共用)</span>
+        <span class="label" id="cover-label">封面图片 · 中文版(主版本)</span>
         <div class="upload-zone ${d.image ? 'has-img' : ''}" id="img-zone">
           ${d.image ? `<img src="${d.image}">` : '点击或拖动图片到此处上传'}
         </div>
+        <button type="button" class="btn-line" id="cover-revert" style="display:none;margin-top:6px;padding:5px 10px;font-size:12px;">还原用中文版封面</button>
         <input type="file" id="img-input" accept="image/*" style="display:none;">
       </div>
       <div class="form-row">
@@ -2768,6 +2774,8 @@ body.is-previewing { padding-top: 52px; }
 
     const session = editorSession = {};  // 本次编辑会话令牌
     let imageData = d.image || '';
+    // 英文版专属封面(base64,同中文封面机制);空 = 沿用中文版
+    let imageDataEn = safeImg((d.i18n && d.i18n.en && d.i18n.en.image) || '');
     let pendingUploads = 0;  // 正在压缩中的图片数;保存前必须为 0,否则会漏存
 
     // ── 内容语言:中文(主版本)/ English(覆盖层)──
@@ -2794,7 +2802,7 @@ body.is-previewing { padding-top: 52px; }
         b.classList.toggle('active', b.dataset.editlang === editLang));
       const hint = $('editor-lang-hint');
       if (hint) hint.textContent = editLang === 'en'
-        ? '编辑英文版 · 留空字段英文页自动回退中文 · 图片/视频/链接/标签中英共用'
+        ? '编辑英文版 · 留空字段英文页自动回退中文 · 封面/图集图可单独设英文版 · 视频/链接/标签中英共用'
         : '编辑中文版(主版本 · 标题必填)';
     }
     function setEditLang(l) {
@@ -2803,6 +2811,7 @@ body.is-previewing { padding-top: 52px; }
       editLang = l;
       fillEditorText();      // 再填入目标语言文字
       syncEditLangUI();
+      updateCoverZone();     // 封面按语言切换显示
       renderGalleryList();   // 图说 / 视频说明也跟着语言切
       renderVideoList();
     }
@@ -2810,17 +2819,32 @@ body.is-previewing { padding-top: 52px; }
       b.onclick = () => setEditLang(b.dataset.editlang));
 
     const zone = $('img-zone');
+    // 封面区按当前编辑语言刷新:英文版没专属封面时半透明显示中文图示意"沿用"
+    function updateCoverZone() {
+      if (!$('img-zone')) return;  // 弹窗已关闭
+      const own = editLang === 'en' ? imageDataEn : imageData;
+      const eff = own || (editLang === 'en' ? imageData : '');
+      $('cover-label').textContent = editLang === 'en'
+        ? '封面图片 · 英文版(不传则沿用中文版)'
+        : '封面图片 · 中文版(主版本)';
+      zone.classList.toggle('has-img', !!eff);
+      zone.innerHTML = eff
+        ? `<img src="${esc(eff)}"${own ? '' : ' style="opacity:.45;"'}>`
+        : '点击或拖动图片到此处上传';
+      $('cover-revert').style.display = (editLang === 'en' && imageDataEn) ? '' : 'none';
+    }
+    $('cover-revert').onclick = () => { imageDataEn = ''; updateCoverZone(); };
     const handleFile = f => {
       if (!f) return;
       if (!f.type.startsWith('image/')) return toast('请选择图片文件');
+      const lang = editLang;  // 锁定点选时的语言,防压缩期间切语言写错桶
       pendingUploads++;
       compressImage(f, 1600, 0.85).then(url => {
         if (session !== editorSession) return;  // 编辑器已关闭/换项目,丢弃旧结果
         if (url.length > PER_IMG_MAX) return toast('封面图太大,换张小一点的');
-        imageData = url;
+        if (lang === 'en') imageDataEn = url; else imageData = url;
         zone.classList.remove('dragover');
-        zone.classList.add('has-img');
-        zone.innerHTML = `<img src="${esc(imageData)}">`;
+        updateCoverZone();
       }).catch(() => toast('图片处理失败')).finally(() => { pendingUploads--; });
     };
 
@@ -2850,7 +2874,11 @@ body.is-previewing { padding-top: 52px; }
     // 载入时就过滤掉非法 src(防数据库里被塞入恶意 URL)
     const galleryData = (d.gallery || [])
       .filter(g => g && safeImg(g.url))
-      .map(g => ({ url: g.url, caption: g.caption || '', caption_en: g.caption_en || '', path: g.path || '' }));
+      .map(g => {
+        const urlEn = safeImg(g.url_en || '');  // 英文版替身图,非法就丢弃回退中文
+        return { url: g.url, caption: g.caption || '', caption_en: g.caption_en || '',
+                 path: g.path || '', url_en: urlEn, path_en: urlEn ? (g.path_en || '') : '' };
+      });
     const removedPaths = [];          // 编辑中被删掉的图,保存成功后从 Storage 一并清理
     const sessionUploadedPaths = [];  // 本次编辑新传上去的图;若没保存就关闭,关闭时清掉
     let savedThisEdit = false;
@@ -2861,13 +2889,21 @@ body.is-previewing { padding-top: 52px; }
       const wrap = $('gallery-list');
       if (!wrap) return;  // 弹窗已关闭
       wrap.innerHTML = galleryData.map((g, i) => {
-        const capVal = editLang === 'en' ? (g.caption_en || '') : (g.caption || '');
-        const capPh  = editLang === 'en' ? 'Caption in English (optional)' : '这张图是什么?写个说明';
+        const isEn   = editLang === 'en';
+        const capVal = isEn ? (g.caption_en || '') : (g.caption || '');
+        const capPh  = isEn ? 'Caption in English (optional)' : '这张图是什么?写个说明';
+        // 英文模式:有替身图就显示它,没有就半透明显示中文图示意"沿用"
+        const shownUrl = isEn && g.url_en ? g.url_en : g.url;
+        const dim      = isEn && !g.url_en;
+        const imgTip   = isEn
+          ? (g.url_en ? '点击更换英文版图片' : '沿用中文版 · 点击上传英文版专属图片')
+          : '点击更换这张图';
         return `
         <div class="gallery-edit-item" data-grow="${i}">
           <span class="gallery-drag" draggable="true" title="拖动排序" aria-label="拖动排序">⠿</span>
-          <img class="gallery-img" src="${esc(safeImg(g.url))}" alt="" draggable="false" title="点击更换这张图">
+          <img class="gallery-img" src="${esc(safeImg(shownUrl))}" alt="" draggable="false" title="${imgTip}"${dim ? ' style="opacity:.45;"' : ''}>
           <input type="text" class="gallery-cap" data-idx="${i}" value="${esc(capVal)}" placeholder="${capPh}">
+          ${isEn && g.url_en ? `<button type="button" class="btn-line gallery-revert" data-idx="${i}" title="还原用中文版图片">还原</button>` : ''}
           <button type="button" class="btn-line btn-danger gallery-del" data-idx="${i}">删除</button>
         </div>`;
       }).join('');
@@ -2881,10 +2917,21 @@ body.is-previewing { padding-top: 52px; }
       wrap.querySelectorAll('.gallery-img').forEach((img, i) => {
         img.onclick = () => replaceGalleryImage(i);
       });
+      // 还原 = 丢掉英文替身图,这张恢复沿用中文版;替身文件排队等保存后清理
+      wrap.querySelectorAll('.gallery-revert').forEach(btn => {
+        btn.onclick = () => {
+          const g = galleryData[+btn.dataset.idx];
+          if (!g || !g.url_en) return;
+          if (g.path_en) removedPaths.push(g.path_en);
+          g.url_en = ''; g.path_en = '';
+          renderGalleryList();
+        };
+      });
       wrap.querySelectorAll('.gallery-del').forEach(btn => {
         btn.onclick = () => {
           const [g] = galleryData.splice(+btn.dataset.idx, 1);
-          if (g && g.path) removedPaths.push(g.path);  // 排队等保存成功后删 Storage 文件
+          if (g && g.path) removedPaths.push(g.path);          // 排队等保存成功后删 Storage 文件
+          if (g && g.path_en) removedPaths.push(g.path_en);    // 英文替身图一并清
           renderGalleryList();
         };
       });
@@ -2926,6 +2973,7 @@ body.is-previewing { padding-top: 52px; }
     // 正在更换中的图集项(WeakSet 不污染要持久化的对象、也不会被序列化进 DB)
     const replacingItems = new WeakSet();
     // 更换图集里的某一张图:压缩上传新图,替换 url/path,保留原说明。
+    // 中文模式换中文图(url/path),英文模式只换英文替身(url_en/path_en),互不影响。
     // 用对象引用而非下标跟踪,异步期间即便用户拖动排序也不会换错张。
     function replaceGalleryImage(i) {
       const target = galleryData[i];
@@ -2941,7 +2989,8 @@ body.is-previewing { padding-top: 52px; }
         // 防同一张图并发更换:否则先传的新图会成为无人引用的孤儿文件
         if (replacingItems.has(target)) return toast('这张图正在更换中,请稍候');
         replacingItems.add(target);
-        const oldPath = target.path;
+        const lang = editLang;  // 锁定点选时的语言,防上传期间切语言写错字段
+        const oldPath = lang === 'en' ? target.path_en : target.path;
         pendingUploads++;
         compressImageBlob(f, 1600, 0.85)
           .then(blob => {
@@ -2954,8 +3003,8 @@ body.is-previewing { padding-top: 52px; }
               deleteGalleryImages([path]);
               return;
             }
-            target.url = url;
-            target.path = path;
+            if (lang === 'en') { target.url_en = url; target.path_en = path; }
+            else               { target.url = url;    target.path = path; }
             if (oldPath) removedPaths.push(oldPath);   // 旧图排队等保存成功后删
             sessionUploadedPaths.push(path);           // 新图:没保存就关闭时清理
             renderGalleryList();
@@ -3127,7 +3176,7 @@ body.is-previewing { padding-top: 52px; }
             image:         imageData,
             gallery:       galleryData,
             videos:        videoData,
-            i18n:          { en: { title: textEn.title.trim(), description: textEn.description.trim(), tech: textEn.tech.trim() } },
+            i18n:          { en: { title: textEn.title.trim(), description: textEn.description.trim(), tech: textEn.tech.trim(), image: imageDataEn } },
             created_epoch: existing?.created_epoch || Date.now()
           };
           setBtnLoading(el, true);
