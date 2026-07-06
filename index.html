@@ -1321,6 +1321,28 @@ body.is-previewing { padding-top: 52px; }
     state.projects.forEach(p => (p.tags || []).forEach(tg => s.add(tg)));
     return [...s];
   }
+  // 社交/联系方式的 href:裸邮箱补 mailto:、纯号码补 tel:、裸域名补 https://,已带协议原样。
+  // 不能直接用存的原文当 href——"yxuany@gmail.com" 会被当相对路径,点开变成本站 404
+  function socialHref(u) {
+    u = (u == null ? '' : String(u)).trim();
+    if (!u) return '#';
+    if (/^(https?:|mailto:|tel:)/i.test(u)) return u;
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(u)) return 'mailto:' + u;
+    if (/^\+?\d[\d\s-]{4,}$/.test(u)) return 'tel:' + u.replace(/[\s-]/g, '');
+    return 'https://' + u;
+  }
+  // 常见中文联系名在英文模式给英文显示(社交条目没有 i18n 结构,内置兜底几个高频词)
+  const SOCIAL_NAME_EN = { '邮箱': 'Email', '电子邮箱': 'Email', '电话': 'Phone', '手机': 'Phone', '微信': 'WeChat', '博客': 'Blog', '主页': 'Website', '网站': 'Website' };
+  function socialName(n) {
+    n = (n == null ? '' : String(n)).trim();
+    return (EN() && Object.hasOwn(SOCIAL_NAME_EN, n)) ? SOCIAL_NAME_EN[n] : n;
+  }
+  // mailto:/tel: 不开新标签(会多出一个空白页),只有 http(s) 才 target=_blank
+  function socialLink(s, suffix) {
+    const href = socialHref(s.url);
+    const blank = /^https?:/i.test(href) ? ' target="_blank" rel="noopener"' : '';
+    return `<a href="${esc(href)}"${blank}>${esc(socialName(s.name))}${suffix || ''}</a>`;
+  }
   // 把一个项目按当前语言"本地化":文字字段取对应语言,图集/视频说明取 caption_en;
   // 封面取 i18n.en.image、图集图取 url_en(英文没设的沿用中文图);
   // 标签保持中文 key(显示时再过 tagLabel),id/视频/链接/排序等共用字段原样保留
@@ -1851,7 +1873,7 @@ body.is-previewing { padding-top: 52px; }
         <footer class="mag-footer">
           <div>© ${new Date().getFullYear()} ${esc(getDisplayName())}</div>
           <div class="socials">
-            ${getSocials().map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join('')}
+            ${getSocials().map(s => socialLink(s)).join('')}
           </div>
         </footer>
       </div>
@@ -1915,7 +1937,7 @@ body.is-previewing { padding-top: 52px; }
           <footer class="studio-footer">
             <div class="copy">© ${new Date().getFullYear()} ${esc(getDisplayName())} — ALL WORK SHOWN HERE IS REAL</div>
             <div class="socials">
-              ${getSocials().map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)} ↗</a>`).join('')}
+              ${getSocials().map(s => socialLink(s, ' ↗')).join('')}
             </div>
           </footer>
         </div>
@@ -2227,7 +2249,7 @@ body.is-previewing { padding-top: 52px; }
         <footer class="gal-footer">
           <div class="copy">© ${new Date().getFullYear()} ${esc(name)}</div>
           <div class="socials">
-            ${getSocials().map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join('')}
+            ${getSocials().map(s => socialLink(s)).join('')}
           </div>
         </footer>
       </div>
@@ -2292,7 +2314,7 @@ body.is-previewing { padding-top: 52px; }
         ${tabContent}
         <footer class="warm-footer">
           <div class="socials">
-            ${getSocials().map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join('')}
+            ${getSocials().map(s => socialLink(s)).join('')}
           </div>
           <div class="copy">© ${new Date().getFullYear()} · made with care</div>
         </footer>
@@ -2315,7 +2337,7 @@ body.is-previewing { padding-top: 52px; }
             <div class="about-contact">
               <div class="about-contact-label">${EN() ? 'Contact / Elsewhere' : '联系方式'}</div>
               <div class="about-contact-list">
-                ${socials.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join('')}
+                ${socials.map(s => socialLink(s)).join('')}
               </div>
             </div>` : ''}
         </div>`;
