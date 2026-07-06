@@ -450,6 +450,8 @@ body[data-theme="studio"] .adminbar button:hover { color: #f4e409; }
     #0b0b0b;
 }
 .studio-constel svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+/* 触屏:星图不拖节点,手指落在图上也要能正常滚页面 */
+@media (pointer: coarse) { .studio-constel svg { touch-action: pan-y; } }
 .studio-constel-hint { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #555; letter-spacing: 0.06em; padding-bottom: 5rem; }
 
 .sc-edge { stroke: #2c2c2c; stroke-width: 1; }
@@ -1288,6 +1290,7 @@ body.is-previewing { padding-top: 52px; }
       techLabel: '技术 / 工具:', galleryTitle: '项目图集',
       magKicker: '作品集 · 个人主页', magSection: '作品 / Works', magCat: '随笔',
       studioHint: '— 拖动节点 · 点节点看详情 · 悬停高亮它的连线',
+      studioHintTouch: '— 点一个作品看详情',
       warmSection: '最近在做', warmGreeting: '你好,我是', warmDescFallback: '还没有描述,点开看看。',
       emptyWorks: '还没有作品。', aboutLabel: '关于', aboutEmpty: '暂无介绍。',
       rAbout: '关于我', rProjects: '作品 / 项目', rTech: '技术 / 工具：', rLink: '链接：', rUntitled: '(未命名项目)'
@@ -1298,6 +1301,7 @@ body.is-previewing { padding-top: 52px; }
       techLabel: 'Tools:', galleryTitle: 'Gallery',
       magKicker: 'Portfolio · Personal', magSection: 'Selected Works', magCat: 'Essay',
       studioHint: '— drag nodes · click to open · hover to highlight links',
+      studioHintTouch: '— tap a project to open',
       warmSection: 'Recent Work', warmGreeting: "Hi, I'm", warmDescFallback: 'No description yet — click to view.',
       emptyWorks: 'Nothing here yet.', aboutLabel: 'About', aboutEmpty: 'No bio yet.',
       rAbout: 'About', rProjects: 'Projects', rTech: 'Tools: ', rLink: 'Link: ', rUntitled: '(Untitled)'
@@ -1906,7 +1910,7 @@ body.is-previewing { padding-top: 52px; }
         ${state.isAdmin ? '<button class="add-btn" data-action="add">+ NEW PROJECT</button>' : ''}
       </div>
       ${filtered.length
-        ? `<div class="studio-constel" id="studio-constel" aria-label="作品关系网"></div><div class="studio-constel-hint">${esc(t('studioHint'))}</div>`
+        ? `<div class="studio-constel" id="studio-constel" aria-label="作品关系网"></div><div class="studio-constel-hint">${esc(t(window.matchMedia && matchMedia('(pointer: coarse)').matches ? 'studioHintTouch' : 'studioHint'))}</div>`
         : '<div class="studio-empty">— EMPTY / ADD YOUR FIRST PROJECT —</div>'}
     `;
 
@@ -2027,8 +2031,9 @@ body.is-previewing { padding-top: 52px; }
         if (n.fx != null) { n.x = n.fx; n.y = n.fy; n.vx = n.vy = 0; continue; }
         n.vx += (cx - n.x) * 0.0012; n.vy += (cy - n.y) * 0.0012;
         n.vx *= 0.86; n.vy *= 0.86; n.x += n.vx; n.y += n.vy;
-        n.x = Math.max(n.r + 6, Math.min(W - n.r - 6, n.x));
-        n.y = Math.max(n.r + 24, Math.min(H - n.r - 30, n.y));
+        const padX = Math.max(n.r + 6, 66);                    // 留出居中标签的半宽,别让文字被容器裁掉
+        n.x = Math.max(padX, Math.min(W - padX, n.x));
+        n.y = Math.max(n.r + 10, Math.min(H - n.r - 58, n.y)); // 底部留两行标题的高度
       }
     }
 
@@ -2042,6 +2047,22 @@ body.is-previewing { padding-top: 52px; }
       const t = document.createElementNS(SVGNS, 'text');
       t.setAttribute('class', cls); t.setAttribute('y', y); t.textContent = txt;
       return t;
+    }
+    // 标题拆成最多两行(CJK 按 2 个单位宽),两行还放不下才加省略号
+    function splitLabel(str, unitsPerLine = 22, maxLines = 2) {
+      const width = ch => (ch.charCodeAt(0) > 0x2e80 ? 2 : 1);
+      const chars = [...str];
+      const lines = [];
+      let i = 0;
+      while (i < chars.length && lines.length < maxLines) {
+        let line = '', used = 0;
+        while (i < chars.length && used + width(chars[i]) <= unitsPerLine) {
+          line += chars[i]; used += width(chars[i]); i++;
+        }
+        lines.push(line);
+      }
+      if (i < chars.length && lines.length) lines[lines.length - 1] = lines[lines.length - 1].replace(/[\s,·(（-]+$/, '') + '…';
+      return lines;
     }
     nodes.forEach(n => {
       const g = document.createElementNS(SVGNS, 'g');
@@ -2081,8 +2102,11 @@ body.is-previewing { padding-top: 52px; }
         ring.setAttribute('class', 'ring'); ring.setAttribute('r', n.r + 5);
         g.appendChild(ring);
         g.appendChild(svgText('cat', n.r + 16, (tagLabel((n.p.tags || [])[0]) || 'WORK')));
-        const _t = n.p.title || '';
-        g.appendChild(svgText('label', n.r + 32, _t.length > 10 ? _t.slice(0, 10) + '…' : _t));
+        splitLabel(n.p.title || '').forEach((ln, li) =>
+          g.appendChild(svgText('label', n.r + 32 + li * 15, ln)));
+        const tip = document.createElementNS(SVGNS, 'title');
+        tip.textContent = n.p.title || '';
+        g.appendChild(tip);
         g.addEventListener('mouseenter', () => n.edges.forEach(l => l.el.classList.add('hot')));
         g.addEventListener('mouseleave', () => n.edges.forEach(l => l.el.classList.remove('hot')));
       }
@@ -2098,24 +2122,29 @@ body.is-previewing { padding-top: 52px; }
     }
 
     // ── 拖拽 / 点击:用位移阈值区分(几乎没动=点击开详情,移动超 5px=拖拽)──
+    // 触屏(粗指针)不拖节点:拖拽会跟页面滚动打架,点按只当点击
+    const coarse = window.matchMedia && matchMedia('(pointer: coarse)').matches;
     let drag = null, downX = 0, downY = 0, moved = false;
     svg.addEventListener('pointerdown', e => {
       const g = e.target.closest('.sc-node'); if (!g) return;
       const n = nodes.find(x => x.el === g); if (!n || n.center) return;
       drag = n; moved = false; downX = e.clientX; downY = e.clientY;
-      n.fx = n.x; n.fy = n.y;
-      try { svg.setPointerCapture(e.pointerId); } catch (_) {}
+      if (!coarse) {
+        n.fx = n.x; n.fy = n.y;
+        try { svg.setPointerCapture(e.pointerId); } catch (_) {}
+      }
       startLoop();
     });
     svg.addEventListener('pointermove', e => {
       if (!drag) return;
       if (Math.hypot(e.clientX - downX, e.clientY - downY) > 5) moved = true;
+      if (coarse) return;               // 触屏:手指移动是页面滚动,不动节点
       const r = svg.getBoundingClientRect();
       drag.fx = e.clientX - r.left; drag.fy = e.clientY - r.top; startLoop();
     });
     svg.addEventListener('pointerup', () => {
       if (!drag) return;
-      const n = drag; n.fx = n.fy = null; drag = null;
+      const n = drag; if (!coarse) { n.fx = n.fy = null; } drag = null;
       if (!moved) openDetail(n.p.id);   // 几乎没动 = 点击,打开该项目详情
     });
     svg.addEventListener('pointercancel', () => { if (drag) { drag.fx = drag.fy = null; drag = null; } });
