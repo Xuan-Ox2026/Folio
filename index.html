@@ -227,6 +227,16 @@ button.is-loading { pointer-events: none; }
 body[data-theme="studio"] .studio-top,
 body[data-theme="warm"] .warm-top,
 body[data-theme="mag"] .mag-masthead { padding-right: var(--adminbar-w, 0px); }
+/* 窄屏:不给管理栏留整条宽度(会把 logo 挤成两行),改为收起头部右侧那截装饰性文字,
+   固定管理栏(仅"登录"/访客态)落在腾出的右上角,不再压住 logo */
+@media (max-width: 720px) {
+  body[data-theme="studio"] .studio-top,
+  body[data-theme="warm"] .warm-top,
+  body[data-theme="mag"] .mag-masthead { padding-right: 0; }
+  body[data-theme="studio"] .studio-top .meta,
+  body[data-theme="warm"] .warm-top .date,
+  body[data-theme="mag"] .mag-masthead .right { display: none; }
+}
 body.is-static .adminbar, body.is-static #preview-banner { display: none !important; }  /* 静态发布版:无管理栏/无登录 */
 
 .export-wrap { position: relative; display: inline-flex; }
@@ -1646,6 +1656,8 @@ body.is-previewing { padding-top: 52px; }
       $('bar-switch').style.display = state.isAdmin ? '' : 'none';
       $('bar-copy-link').style.display = state.isAdmin ? '' : 'none';
       $('bar-login').style.display  = state.user ? 'none' : '';
+      // 站主名只在自己登录后显示;访客看到"名字 + 登录"会误以为已登进站主账号
+      $('bar-user').style.display = state.isAdmin ? '' : 'none';
     }
     ['mag', 'studio', 'gallery', 'warm'].forEach(th =>
       $('root-' + th).style.display = 'none');
