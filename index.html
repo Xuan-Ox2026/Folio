@@ -709,14 +709,13 @@ body[data-theme="warm"] .adminbar button:hover { color: #2e1f10; background: rgb
 .tag-bar.tags-open .tag-chips { max-height: none; }
 .tag-toggle {
   flex: none; align-self: flex-start;
-  width: 30px; height: 28px;
+  min-width: 30px; height: 28px; padding: 0 9px;
   display: inline-flex; align-items: center; justify-content: center;
-  border: 1px solid currentColor; border-radius: 6px; opacity: 0.5;
-  font-size: 11px; line-height: 1; cursor: pointer;
-  transition: transform 0.2s ease, opacity 0.15s;
+  border: 1px solid currentColor; border-radius: 6px; opacity: 0.55;
+  font-size: 11px; line-height: 1; cursor: pointer; white-space: nowrap;
+  transition: opacity 0.15s;
 }
 .tag-toggle:hover { opacity: 1; }
-.tag-bar.tags-open .tag-toggle { transform: rotate(180deg); }
 .tag-toggle.is-hidden { display: none; }
 .mag-tools    .tag-chips { --chip-gap: 1.5rem; }
 .studio-tools .tag-chips { --chip-gap: 0.7rem; }
@@ -2568,6 +2567,13 @@ body.is-previewing { padding-top: 52px; }
     // scrollHeight 是完整内容高度(不受 max-height 影响),据此判断是否超过一行
     const overflowing = chips.scrollHeight > rowH + 4;
     toggle.classList.toggle('is-hidden', !overflowing);
+    if (overflowing) {
+      // 收起时按钮写明"+N 个被折叠",一个孤零零的箭头没人知道后面还有标签
+      const firstTop = first ? first.offsetTop : 0;
+      const hidden = [...chips.children].filter(c => c.offsetTop > firstTop + 4).length;
+      toggle.textContent = state.tagsExpanded ? (EN() ? 'Less ▴' : '收起 ▴') : '+' + hidden;
+      toggle.setAttribute('aria-label', state.tagsExpanded ? (EN() ? 'Collapse tags' : '收起标签') : (EN() ? hidden + ' more tags' : '还有 ' + hidden + ' 个标签'));
+    }
   }
 
   /* ── 拖动排序 ── */
@@ -2693,8 +2699,7 @@ body.is-previewing { padding-top: 52px; }
     if      (action === 'add')           openEditor(null);
     else if (action === 'toggle-tags') {
       state.tagsExpanded = !state.tagsExpanded;
-      const bar = document.querySelector('.tag-bar');
-      if (bar) bar.classList.toggle('tags-open', state.tagsExpanded);
+      setupTagCollapse();   // 统一走这里:更新展开态 + 按钮文字(+N / 收起)
     }
     else if (action === 'save-about')    saveAbout();
     else if (action === 'about-lang-zh' || action === 'about-lang-en') {
@@ -3766,9 +3771,37 @@ body.is-previewing { padding-top: 52px; }
     openHashDetail();
   }
 
+  // 首页/404 页是写死的中文 HTML,但线上默认语言是英文:英文环境把这两屏的文案换成英文
+  // (只动固定文案,不涉及用户数据;语言开关只在作品集页出现,所以启动时应用一次即可)
+  function applyLandingLang() {
+    if (!EN()) return;
+    const set = (sel, val, html) => {
+      const el = document.querySelector(sel);
+      if (el) { if (html) el.innerHTML = val; else el.textContent = val; }
+    };
+    set('#landing-signin', 'Sign in');
+    set('#landing .landing-hero .kicker', '— a lightweight portfolio for creators');
+    set('#landing .landing-hero h1', 'Your work,<br>on <em>one</em> beautiful page', true);
+    set('#landing .landing-hero .deck', 'Sign in with GitHub and have your own portfolio up in 3 minutes. Pick a style, add your projects, share it with anyone.');
+    set('#landing-cta-create', 'Sign in with GitHub · Create mine →');
+    set('#landing .landing-themes h2', 'Four <em>styles</em> — pick the one that feels like you', true);
+    set('#landing .landing-themes .sub', 'Each one is a finished design. Switch anytime after signing in.');
+    set('#landing .landing-footer', '© Folio · a little tool for creators');
+    const whos  = ['Writers / Researchers', 'Designers / Creatives', 'Photographers / Visual', 'Independent creators'];
+    const names = ['Magazine', 'Studio', 'Gallery', 'Warm'];
+    document.querySelectorAll('#landing .landing-theme-grid .picker-card').forEach((c, i) => {
+      const w = c.querySelector('.who'), h = c.querySelector('h3');
+      if (w && whos[i]) w.textContent = whos[i];
+      if (h && names[i]) h.textContent = names[i];
+    });
+    set('#notfound-screen p', "This portfolio doesn't exist — the link may be misspelled, or the user hasn't set it up yet.");
+    set('#notfound-home', 'Back to home →');
+  }
+
   async function init() {
     state.lang = resolveInitialLang(null);               // 线上默认英文(可被 ?lang= / localStorage 覆盖)
     document.documentElement.lang = state.lang === 'en' ? 'en' : 'zh-CN';
+    applyLandingLang();
     if (SNAPSHOT) { initStatic(SNAPSHOT); return; }
     const { data: { session } } = await sb.auth.getSession();
     state.user = session?.user ?? null;
