@@ -2786,6 +2786,7 @@ body.is-previewing { padding-top: 52px; }
   // 当前打开的详情项目 id(编辑器等其它弹窗不设);详情通过 #p=<id> 进历史,
   // 手机返回键关弹窗而不是退出整站,链接也能直接分享到某个项目
   let detailId = null;
+  let detailPushed = false;      // 当前详情是否由我们 pushState 压入了一条历史(可 back() 关);深链/popstate 进来的为 false
   let suppressNextPop = false;   // closeModal 自己 history.back() 时,吃掉那次 popstate 不触发整页重载
 
   function detailHash(id) { return '#p=' + encodeURIComponent(id); }
@@ -2848,11 +2849,14 @@ body.is-previewing { padding-top: 52px; }
       `<p style="line-height:1.7;white-space:pre-wrap;color:#333;">${esc(p.description || t('noDesc'))}</p>` +
       techHtml + linkHtml + galleryHtml + adminActions + navHtml);
     detailId = id;
-    if (!fromNav) {
+    if (fromNav) {
+      detailPushed = false;   // 深链/popstate 进来:没压新历史,关闭时只擦 hash,不能 back()(会退出本站)
+    } else {
       try {   // 静态发布版是 file:// 打开,history 万一不可用也不能影响弹窗本身
+        // replaceHash=上一个/下一个:只改 URL 不新增历史,detailPushed 保持不变(始终最多压一条)
         if (replaceHash && /^#p=/.test(location.hash)) history.replaceState({}, '', detailHash(id));
-        else if (location.hash !== detailHash(id))     history.pushState({}, '', detailHash(id));
-      } catch (_) {}
+        else { history.pushState({}, '', detailHash(id)); detailPushed = true; }
+      } catch (_) { detailPushed = false; }
     }
   }
 
@@ -3360,7 +3364,7 @@ body.is-previewing { padding-top: 52px; }
           ${body}
         </div>
       </div>`;
-    $('modal-close').onclick = closeModal;
+    $('modal-close').onclick = () => closeModal();   // 包一层:别把 click 事件对象当 viaHistory 传进去
     // 防误触:编辑器等有未保存内容的弹窗锁住背景点击,只能用右上角 × 或保存退出;
     // 普通详情弹窗(无未保存数据)保留点击背景关闭的便捷行为。
     if (opts.lockBackdrop) {
@@ -3397,13 +3401,20 @@ body.is-previewing { padding-top: 52px; }
   function closeModal(viaHistory) {
     if (editorCleanup) { const fn = editorCleanup; editorCleanup = null; fn(); }
     editorSession = null;
+    const wasPushed = detailPushed;
     detailId = null;
+    detailPushed = false;
     modalLocked = false;
     $('modal-container').innerHTML = '';
-    // 详情是 pushState 进来的:用户主动关掉时把那条历史退掉,否则点返回会"重新弹出来"
-    if (!viaHistory && /^#p=/.test(location.hash)) {
+    // viaHistory=popstate 已经在退历史了,别再动;=== true 防误把 click 事件对象当真值
+    if (viaHistory === true || !/^#p=/.test(location.hash)) return;
+    if (wasPushed) {
+      // 我们压过一条历史:退掉它,回到作品集页(popstate 被 suppress 吃掉,不重载)
       suppressNextPop = true;
       try { history.back(); } catch (_) { suppressNextPop = false; }
+    } else {
+      // 深链/外站直达进来的:没有可退的历史,back() 会离开本站——只把 hash 擦掉
+      try { history.replaceState({}, '', location.pathname + location.search); } catch (_) {}
     }
   }
 
