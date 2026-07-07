@@ -3,7 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>作品集</title>
+<title>Folio · 作品集</title>
+<meta name="description" content="Folio — 轻量个人作品集 / a lightweight personal portfolio.">
+<meta property="og:title" content="Folio · Portfolio">
+<meta property="og:description" content="轻量个人作品集 / a lightweight personal portfolio.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e0e0e'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23f4e409'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,700;1,9..144,400&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,700;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -217,6 +222,11 @@ button.is-loading { pointer-events: none; }
 }
 .adminbar button { font-size: 12px; padding: 4px 8px; border-radius: 4px; }
 .adminbar .user { opacity: 0.55; }
+/* 固定右上角的管理栏会压住主题自己的右上角文字(studio 的 PORTFOLIO·年份、warm 的日期、mag 的刊头日期),
+   enterMain 把管理栏实测宽度写进 --adminbar-w,这里给三个主题头部让出来 */
+body[data-theme="studio"] .studio-top,
+body[data-theme="warm"] .warm-top,
+body[data-theme="mag"] .mag-masthead { padding-right: var(--adminbar-w, 0px); }
 body.is-static .adminbar, body.is-static #preview-banner { display: none !important; }  /* 静态发布版:无管理栏/无登录 */
 
 .export-wrap { position: relative; display: inline-flex; }
@@ -1278,6 +1288,7 @@ body.is-previewing { padding-top: 52px; }
     document.documentElement.lang = (l === 'en' ? 'en' : 'zh-CN');
     syncLangToggle();
     $('bar-user').textContent = getDisplayName();
+    syncChrome();
     renderTheme();
   }
   function syncLangToggle() {
@@ -1295,7 +1306,7 @@ body.is-previewing { padding-top: 52px; }
       studioHintTouch: '— 点一个作品看详情',
       warmSection: '最近在做', warmGreeting: '你好,我是', warmDescFallback: '还没有描述,点开看看。',
       emptyWorks: '还没有作品。', aboutLabel: '关于', aboutEmpty: '暂无介绍。',
-      prevProj: '上一个', nextProj: '下一个',
+      prevProj: '上一个', nextProj: '下一个', signIn: 'GitHub 登录',
       rAbout: '关于我', rProjects: '作品 / 项目', rTech: '技术 / 工具：', rLink: '链接：', rUntitled: '(未命名项目)'
     },
     en: {
@@ -1307,7 +1318,7 @@ body.is-previewing { padding-top: 52px; }
       studioHintTouch: '— tap a project to open',
       warmSection: 'Recent Work', warmGreeting: "Hi, I'm", warmDescFallback: 'No description yet — click to view.',
       emptyWorks: 'Nothing here yet.', aboutLabel: 'About', aboutEmpty: 'No bio yet.',
-      prevProj: 'Prev', nextProj: 'Next',
+      prevProj: 'Prev', nextProj: 'Next', signIn: 'Sign in with GitHub',
       rAbout: 'About', rProjects: 'Projects', rTech: 'Tools: ', rLink: 'Link: ', rUntitled: '(Untitled)'
     }
   };
@@ -1641,12 +1652,23 @@ body.is-previewing { padding-top: 52px; }
       $('root-' + th).style.display = 'none');
     $('root-' + state.theme).style.display = 'block';
     showScreen('main');
+    syncChrome();
     renderTheme();
     const banner = $('preview-banner');
     if (banner) banner.classList.toggle('show', !!state.previewing);
     const lt = $('lang-toggle');                       // 预览模式不显示语言开关
     if (lt) lt.style.display = state.previewing ? 'none' : 'flex';
     syncLangToggle();
+  }
+
+  // 登录按钮文案跟语言走;把管理栏实测宽度写进 --adminbar-w 供主题头部避让;标签页标题带上名字
+  function syncChrome() {
+    const login = $('bar-login');
+    if (login) login.textContent = t('signIn');
+    const bar = document.querySelector('.adminbar');
+    if (bar) document.documentElement.style.setProperty('--adminbar-w', (bar.offsetWidth || 0) + 'px');
+    const n = loc(state.profile.name, enProfile().name) || '';
+    document.title = n ? (EN() ? n + ' — Portfolio' : n + ' · 作品集') : 'Folio · 作品集';
   }
 
   /* ── PREVIEW MODE ── */
