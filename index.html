@@ -59,6 +59,8 @@ img { display: block; max-width: 100%; }
 .modal-head h3 { font-size: 20px; font-weight: 500; }
 .modal-close { font-size: 26px; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; color: #888; border-radius: 6px; }
 .modal-close:hover { background: #f3f3f0; color: #000; }
+.modal-nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.6rem; padding-top: 1.1rem; border-top: 1px solid #ececea; }
+.modal-nav-pos { font-size: 12px; color: #999; font-family: 'Inter', sans-serif; }
 
 .form-row { margin-bottom: 1rem; }
 .form-row .label { display: block; font-size: 12px; color: #777; margin-bottom: 6px; letter-spacing: 0.02em; text-transform: uppercase; }
@@ -1293,6 +1295,7 @@ body.is-previewing { padding-top: 52px; }
       studioHintTouch: '— 点一个作品看详情',
       warmSection: '最近在做', warmGreeting: '你好,我是', warmDescFallback: '还没有描述,点开看看。',
       emptyWorks: '还没有作品。', aboutLabel: '关于', aboutEmpty: '暂无介绍。',
+      prevProj: '上一个', nextProj: '下一个',
       rAbout: '关于我', rProjects: '作品 / 项目', rTech: '技术 / 工具：', rLink: '链接：', rUntitled: '(未命名项目)'
     },
     en: {
@@ -1304,6 +1307,7 @@ body.is-previewing { padding-top: 52px; }
       studioHintTouch: '— tap a project to open',
       warmSection: 'Recent Work', warmGreeting: "Hi, I'm", warmDescFallback: 'No description yet — click to view.',
       emptyWorks: 'Nothing here yet.', aboutLabel: 'About', aboutEmpty: 'No bio yet.',
+      prevProj: 'Prev', nextProj: 'Next',
       rAbout: 'About', rProjects: 'Projects', rTech: 'Tools: ', rLink: 'Link: ', rUntitled: '(Untitled)'
     }
   };
@@ -1540,6 +1544,16 @@ body.is-previewing { padding-top: 52px; }
       return;
     }
     enterMain();
+    openHashDetail();
+  }
+
+  // 地址带 #p=<id> 直达某个项目详情(分享链接/刷新还原);无效 id 静默清掉
+  function openHashDetail() {
+    const m = (location.hash || '').match(/^#p=(.+)$/);
+    if (!m) return;
+    const id = decodeURIComponent(m[1]);
+    if (state.projects.some(p => p.id === id)) openDetail(id, true);
+    else try { history.replaceState({}, '', location.pathname + location.search); } catch (_) {}
   }
 
   async function persistProfile() {
@@ -2730,7 +2744,14 @@ body.is-previewing { padding-top: 52px; }
   }
 
   /* ── DETAIL / EDITOR ── */
-  function openDetail(id) {
+  // 当前打开的详情项目 id(编辑器等其它弹窗不设);详情通过 #p=<id> 进历史,
+  // 手机返回键关弹窗而不是退出整站,链接也能直接分享到某个项目
+  let detailId = null;
+  let suppressNextPop = false;   // closeModal 自己 history.back() 时,吃掉那次 popstate 不触发整页重载
+
+  function detailHash(id) { return '#p=' + encodeURIComponent(id); }
+
+  function openDetail(id, fromNav, replaceHash) {
     const praw = state.projects.find(x => x.id === id);
     if (!praw) return;
     const p = viewProject(praw);   // 按当前语言取文字/图说;标签仍是中文 key,显示时过 tagLabel
@@ -2774,10 +2795,35 @@ body.is-previewing { padding-top: 52px; }
           <button class="btn-line" data-modal-action="edit:${p.id}">编辑</button>
          </div>`
       : '';
+    const list = getFilteredProjects().filtered;
+    const idx  = list.findIndex(x => x.id === p.id);
+    const navHtml = (idx >= 0 && list.length > 1)
+      ? `<div class="modal-nav">
+          <button class="btn-line" data-modal-action="step:-1">← ${esc(t('prevProj'))}</button>
+          <span class="modal-nav-pos">${idx + 1} / ${list.length}</span>
+          <button class="btn-line" data-modal-action="step:1">${esc(t('nextProj'))} →</button>
+         </div>`
+      : '';
     openModal(p.title,
       imgHtml + tagHtml + videoHtml +
       `<p style="line-height:1.7;white-space:pre-wrap;color:#333;">${esc(p.description || t('noDesc'))}</p>` +
-      techHtml + linkHtml + galleryHtml + adminActions);
+      techHtml + linkHtml + galleryHtml + adminActions + navHtml);
+    detailId = id;
+    if (!fromNav) {
+      try {   // 静态发布版是 file:// 打开,history 万一不可用也不能影响弹窗本身
+        if (replaceHash && /^#p=/.test(location.hash)) history.replaceState({}, '', detailHash(id));
+        else if (location.hash !== detailHash(id))     history.pushState({}, '', detailHash(id));
+      } catch (_) {}
+    }
+  }
+
+  // 详情里的上一个/下一个:跟当前筛选后的列表走;换项目用 replace,返回键一次退出详情
+  function stepDetail(dir) {
+    if (!detailId) return;
+    const list = getFilteredProjects().filtered;
+    const i = list.findIndex(p => p.id === detailId);
+    if (i < 0 || list.length < 2) return;
+    openDetail(list[(i + dir + list.length) % list.length].id, false, true);
   }
 
   function openEditor(p) {
@@ -3262,7 +3308,9 @@ body.is-previewing { padding-top: 52px; }
     });
   }
 
+  let modalLocked = false;   // 当前弹窗是否锁背景(编辑器类,有未保存内容)
   function openModal(title, body, opts = {}) {
+    modalLocked = !!opts.lockBackdrop;
     $('modal-container').innerHTML = `
       <div class="modal-bg" id="modal-bg">
         <div class="modal-box">
@@ -3300,16 +3348,36 @@ body.is-previewing { padding-top: 52px; }
           state.projects = state.projects.filter(x => x.id !== id);
           closeModal(); renderTheme();
         };
+      } else if (a.startsWith('step:')) {
+        el.onclick = () => stepDetail(a === 'step:1' ? 1 : -1);
       }
     });
   }
 
   let editorCleanup = null;  // 编辑器关闭时跑的清理(如删未保存的孤儿图)
-  function closeModal() {
+  function closeModal(viaHistory) {
     if (editorCleanup) { const fn = editorCleanup; editorCleanup = null; fn(); }
     editorSession = null;
+    detailId = null;
+    modalLocked = false;
     $('modal-container').innerHTML = '';
+    // 详情是 pushState 进来的:用户主动关掉时把那条历史退掉,否则点返回会"重新弹出来"
+    if (!viaHistory && /^#p=/.test(location.hash)) {
+      suppressNextPop = true;
+      try { history.back(); } catch (_) { suppressNextPop = false; }
+    }
   }
+
+  // Esc 关详情;编辑器有未保存内容,Esc 只提示(跟点背景一致);←/→ 在详情里翻上一个/下一个
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      if (!$('modal-container').firstElementChild) return;
+      if (modalLocked) { toast('修改未保存 · 点右上角 × 退出,或先保存'); return; }
+      closeModal();
+    } else if (detailId && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+      stepDetail(e.key === 'ArrowRight' ? 1 : -1);
+    }
+  });
 
   /* ── IMAGE COMPRESSION ── */
   function compressImage(file, maxDim, q) {
@@ -3411,8 +3479,17 @@ body.is-previewing { padding-top: 52px; }
   $('landing-cta-create').onclick = loginWithGitHub;
   $('notfound-home').onclick = () => { navigateTo('/', false); loadPortfolio(); };
 
-  /* Back/forward button support */
-  window.addEventListener('popstate', () => { loadPortfolio(); });
+  /* Back/forward button support(含 #p=<id> 详情深链:返回键只关弹窗,不重载整页) */
+  window.addEventListener('popstate', () => {
+    if (suppressNextPop) { suppressNextPop = false; return; }
+    const m = (location.hash || '').match(/^#p=(.+)$/);
+    if (m) {
+      const id = decodeURIComponent(m[1]);
+      if (state.projects.some(p => p.id === id)) { openDetail(id, true); return; }
+    }
+    if (detailId) { closeModal(true); return; }
+    loadPortfolio();
+  });
 
   /* ── EXPORT: dropdown menu ── */
   $('bar-export').onclick = (e) => {
@@ -3664,6 +3741,7 @@ body.is-previewing { padding-top: 52px; }
     state.lang = resolveInitialLang(snap.defaultLang);   // 静态站默认语言 = 导出时所看的语言
     document.documentElement.lang = state.lang === 'en' ? 'en' : 'zh-CN';
     enterMain();
+    openHashDetail();
   }
 
   async function init() {
