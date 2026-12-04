@@ -186,13 +186,41 @@ button.is-loading { pointer-events: none; }
 .preview-mag .pm-rule { height: 1px; background: rgba(22,20,18,0.22); margin: 8px 0; }
 .preview-mag .pm-meta { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.12em; color: #6a635b; display: flex; justify-content: space-between; }
 
-.preview-studio { background: #0e0e0e; padding: 0; height: 100%; position: relative; overflow: hidden; }
-.preview-studio .ps-yellow { position: absolute; top: 12px; left: 12px; width: 38px; height: 38px; background: #f4e409; border-radius: 50%; }
-.preview-studio .ps-name { position: absolute; bottom: 50px; left: 14px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 28px; color: #fff; letter-spacing: -0.04em; line-height: 0.9; }
-.preview-studio .ps-tag { position: absolute; bottom: 14px; left: 14px; font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #888; letter-spacing: 0.1em; text-transform: uppercase; }
-.preview-studio .ps-grid { position: absolute; top: 14px; right: 14px; display: grid; grid-template-columns: 22px 22px; gap: 4px; }
-.preview-studio .ps-grid span { aspect-ratio: 1; background: #2a2a2a; }
-.preview-studio .ps-grid span:nth-child(2) { background: #f4e409; }
+.preview-studio {
+  background:
+    radial-gradient(130px 95px at 78% 28%, rgba(232, 200, 114, 0.16), transparent 72%),
+    radial-gradient(rgba(255, 255, 255, 0.075) 1px, transparent 1px),
+    #0b0b0f;
+  background-size: auto, 14px 14px, auto;
+  padding: 0; height: 100%; position: relative; overflow: hidden;
+}
+.preview-studio .ps-yellow {
+  position: absolute; top: 16px; left: 16px; width: 10px; height: 10px;
+  background: #e8c872; border-radius: 50%;
+  box-shadow: 0 0 12px rgba(232, 200, 114, 0.55);
+}
+.preview-studio .ps-name {
+  position: absolute; bottom: 38px; left: 16px;
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px;
+  color: #f3f2ee; letter-spacing: -0.04em; line-height: 0.94;
+}
+.preview-studio .ps-tag {
+  position: absolute; bottom: 14px; left: 16px;
+  font-family: 'JetBrains Mono', monospace; font-size: 9px;
+  color: #8b8b99; letter-spacing: 0.12em; text-transform: uppercase;
+}
+.preview-studio .ps-grid {
+  position: absolute; top: 16px; right: 16px;
+  display: grid; grid-template-columns: 20px 20px; gap: 5px;
+}
+.preview-studio .ps-grid span {
+  aspect-ratio: 1; background: #16161d;
+  border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 4px;
+}
+.preview-studio .ps-grid span:nth-child(2) {
+  background: rgba(232, 200, 114, 0.22);
+  border-color: rgba(232, 200, 114, 0.65);
+}
 
 .preview-gallery { background: #fff; height: 100%; display: grid; grid-template-rows: 1fr auto; padding: 0; }
 .preview-gallery .pg-img { background: linear-gradient(135deg, #e8e6e0 0%, #c9c5b8 100%); position: relative; }
@@ -661,140 +689,636 @@ body[data-theme="mag"] .about-panel .about-bio { font-family: 'Inter', -apple-sy
 /* ============================================================
    STYLE 2: DESIGN STUDIO
    ============================================================ */
-body[data-theme="studio"] { background: #0e0e0e; color: #f0f0ec; font-family: 'Space Grotesk', sans-serif; }
-body[data-theme="studio"] .adminbar { color: #777; }
-body[data-theme="studio"] .adminbar button:hover { color: #f4e409; }
+body[data-theme="studio"] {
+  --st-bg: #0b0b0f;
+  --st-surface: #121218;
+  --st-surface-hi: #191922;
+  --st-ink: #f3f2ee;
+  --st-body: #b4b4c0;
+  --st-muted: #8b8b99;
+  --st-accent: #e8c872;
+  --st-accent-soft: rgba(232, 200, 114, 0.13);
+  --st-accent-glow: rgba(232, 200, 114, 0.34);
+  --st-rule: rgba(255, 255, 255, 0.085);
+  --st-rule-strong: rgba(255, 255, 255, 0.15);
+  background: var(--st-bg);
+  color: var(--st-ink);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+body[data-theme="studio"] .adminbar {
+  color: var(--st-muted);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+body[data-theme="studio"] .adminbar button:hover {
+  color: var(--st-ink);
+  background: rgba(255, 255, 255, 0.07);
+}
+body[data-theme="studio"] .lang-toggle {
+  background: rgba(18, 18, 24, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.5);
+}
 
-.studio-wrap { padding: 0; position: relative; min-height: 100vh; }
+.studio-wrap {
+  padding: 0;
+  position: relative;
+  min-height: 100vh;
+  overflow-x: clip;
+  background:
+    radial-gradient(64% 38% at 78% 0%, rgba(232, 200, 114, 0.048), transparent 65%),
+    radial-gradient(56% 42% at 14% 92%, rgba(92, 108, 156, 0.045), transparent 68%),
+    radial-gradient(ellipse 85% 44% at 50% 0%, rgba(255, 255, 255, 0.03), transparent 70%),
+    var(--st-bg);
+}
 .studio-grain {
   position: fixed; inset: 0; pointer-events: none; z-index: 1;
-  opacity: 0.04;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.28;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.045) 0.75px, transparent 0.75px),
+    radial-gradient(rgba(232, 200, 114, 0.03) 0.75px, transparent 0.75px);
+  background-size: 24px 24px, 37px 37px;
+  background-position: 0 0, 11px 17px;
 }
-.studio-frame { max-width: 1280px; margin: 0 auto; padding: 0 2rem; position: relative; z-index: 2; }
+.studio-frame { max-width: 1220px; margin: 0 auto; padding: 0 2.5rem; position: relative; z-index: 2; }
 
-.studio-top { display: flex; justify-content: space-between; align-items: center; padding: 24px 0 18px; }
-.studio-top .logo {
-  font-family: 'Space Grotesk', sans-serif; font-weight: 700;
-  font-size: 16px; letter-spacing: -0.02em;
-  display: flex; align-items: center; gap: 8px;
+body[data-theme="studio"] .studio-top {
+  display: flex; justify-content: space-between; align-items: center; gap: 1.5rem;
+  padding: 22px 0 16px;
+  padding-right: max(0px, calc(var(--adminbar-w, 0px) - (100vw - 100%) / 2));
+  border-bottom: 1px solid var(--st-rule);
 }
-.studio-top .logo .dot { width: 10px; height: 10px; background: #f4e409; border-radius: 50%; }
-.studio-top .meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #777; letter-spacing: 0.1em; text-transform: uppercase; }
+.studio-top .logo {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 600;
+  font-size: 14.5px; letter-spacing: -0.015em; color: var(--st-ink);
+  display: flex; align-items: center; gap: 9px;
+  min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.studio-top .logo .dot {
+  width: 7px; height: 7px; flex: none;
+  background: var(--st-accent); border-radius: 50%;
+  box-shadow: 0 0 10px rgba(232, 200, 114, 0.55);
+}
+.studio-top .logo .logo-sub {
+  color: var(--st-muted); font-weight: 400; font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.1em;
+}
+.studio-top .meta {
+  font-family: 'JetBrains Mono', monospace; font-size: 11px;
+  color: var(--st-muted); letter-spacing: 0.14em; text-transform: uppercase;
+  white-space: nowrap;
+}
 
 .studio-hero {
-  padding: 4rem 0 5rem;
-  display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: end;
+  padding: 2.75rem 0 2.35rem;
+  display: grid; grid-template-columns: minmax(0, 1fr) 168px; gap: 3.25rem; align-items: center;
   position: relative;
 }
-.studio-hero .left { max-width: 880px; }
+.studio-hero .left { min-width: 0; }
 .studio-hero .label {
   font-family: 'JetBrains Mono', monospace; font-size: 11px;
-  color: #f4e409; letter-spacing: 0.2em; text-transform: uppercase;
-  margin-bottom: 1.5rem; display: flex; align-items: center; gap: 10px;
+  color: var(--st-muted); letter-spacing: 0.2em; text-transform: uppercase;
+  margin-bottom: 0.95rem; display: inline-flex; align-items: center; gap: 10px;
 }
-.studio-hero .label::before { content: ''; width: 24px; height: 1px; background: #f4e409; }
+.studio-hero .label::before {
+  content: ''; width: 20px; height: 1px; background: var(--st-accent);
+}
 .studio-hero h1 {
-  font-family: 'Space Grotesk', sans-serif;
-  font-weight: 700; font-size: clamp(56px, 11vw, 152px);
-  line-height: 0.86; letter-spacing: -0.05em;
-  color: #f0f0ec; margin-bottom: 2rem;
+  font-family: 'Space Grotesk', 'Inter', -apple-system, sans-serif;
+  font-weight: 700; font-size: clamp(50px, 7.2vw, 94px);
+  line-height: 0.94; letter-spacing: -0.042em;
+  color: var(--st-ink); margin-bottom: 1.05rem;
+  word-break: normal; overflow-wrap: break-word; hyphens: none;
 }
-.studio-hero h1 .accent { color: #f4e409; }
-.studio-hero h1 .slash { color: #555; font-weight: 400; }
+.studio-hero h1 .accent { color: var(--st-accent); font-weight: 500; }
 .studio-hero .deck {
-  font-family: 'Space Grotesk', sans-serif; font-size: 18px;
-  line-height: 1.5; color: #aaa; max-width: 48ch;
+  font-family: 'Space Grotesk', 'Inter', -apple-system, sans-serif;
+  font-size: clamp(17px, 1.65vw, 20px); font-weight: 400;
+  line-height: 1.48; color: #cbc9d4; max-width: 46ch;
+  letter-spacing: -0.01em;
+}
+.studio-hero .bio {
+  margin-top: 0.7rem;
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 14px; line-height: 1.66; color: var(--st-muted);
+  max-width: 54ch;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
 
-.studio-hero .right { display: flex; flex-direction: column; align-items: flex-end; gap: 1rem; }
-.studio-hero .portrait {
-  width: 200px; aspect-ratio: 4/5;
-  background: #1a1a1a; overflow: hidden;
-  border: 2px solid #f4e409;
-  transform: rotate(2deg);
+.studio-hero .right { display: flex; flex-direction: column; align-items: stretch; gap: 0.55rem; }
+.studio-hero .portrait-plate {
+  padding: 6px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.015) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transform: none;
 }
-.studio-hero .portrait img { width: 100%; height: 100%; object-fit: cover; }
-.studio-hero .portrait.geo { display: flex; align-items: center; justify-content: center; background: #1a1a1a; }
-.studio-hero .portrait.geo svg { width: 70%; height: 70%; }
-.studio-hero .marker { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #777; letter-spacing: 0.15em; }
+.studio-hero .portrait {
+  width: 100%; aspect-ratio: 1/1;
+  background: #0e0e14; overflow: hidden;
+  border-radius: 9px;
+  position: relative;
+}
+.studio-hero .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.studio-hero .portrait.geo { display: flex; align-items: center; justify-content: center; background: #13131b; }
+.studio-hero .portrait.geo svg { width: 72%; height: 72%; }
+.studio-hero .marker {
+  display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
+  font-family: 'JetBrains Mono', monospace; font-size: 9.5px;
+  color: var(--st-muted); letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 0 2px;
+}
+.studio-hero .marker .marker-id { color: var(--st-accent); opacity: 0.85; flex: none; }
+.studio-hero .marker .marker-name {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+.studio-nav-bar {
+  display: flex; justify-content: space-between; align-items: center; gap: 1.5rem;
+  border-top: 1px solid var(--st-rule);
+  border-bottom: 1px solid var(--st-rule);
+}
+.studio-nav-meta {
+  font-family: 'JetBrains Mono', monospace; font-size: 11px;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--st-muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
 
 .studio-divider {
-  display: flex; align-items: center; gap: 1rem;
-  padding: 0 0 2rem;
-  font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #f4e409;
-  letter-spacing: 0.2em; text-transform: uppercase;
+  display: flex; align-items: center; gap: 0.9rem;
+  padding: 1.85rem 0 1.15rem;
+  font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--st-ink);
+  letter-spacing: 0.18em; text-transform: uppercase;
 }
-.studio-divider .line { flex: 1; height: 1px; background: #333; }
-.studio-divider .count { color: #777; }
+.studio-divider .num { color: var(--st-accent); font-weight: 500; flex: none; }
+.studio-divider .title { color: var(--st-ink); font-weight: 500; white-space: nowrap; }
+.studio-divider .line { flex: 1; height: 1px; background: var(--st-rule); min-width: 16px; }
+.studio-divider .count {
+  color: var(--st-muted); font-variant-numeric: tabular-nums; white-space: nowrap; flex: none;
+}
 
-.studio-tools { display: flex; gap: 0.7rem; align-items: center; flex-wrap: wrap; padding-bottom: 2rem; }
+/* ── View Switch (Graph / List) ── */
+.studio-view-switch {
+  display: inline-flex; align-items: center; gap: 2px;
+  padding: 3px;
+  background: var(--st-surface);
+  border: 1px solid var(--st-rule-strong);
+  border-radius: 999px;
+  flex: none;
+}
+.studio-view-switch button {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 26px; padding: 0 12px;
+  border-radius: 999px;
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 12px; font-weight: 500; letter-spacing: 0.01em; text-transform: none;
+  color: var(--st-muted);
+  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+  white-space: nowrap;
+}
+.studio-view-switch button svg {
+  width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 1.65;
+  flex: none;
+}
+.studio-view-switch button:hover { color: var(--st-ink); }
+.studio-view-switch button.active {
+  background: #23232f;
+  color: var(--st-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+.studio-view-switch button.active svg { color: var(--st-accent); }
+
+.studio-tools {
+  display: flex; gap: 0.65rem; align-items: flex-start;
+  padding-bottom: 1.4rem;
+}
 .studio-tools .chip {
-  font-family: 'JetBrains Mono', monospace; font-size: 11px;
-  padding: 6px 13px; border: 1px solid #333; color: #aaa;
-  letter-spacing: 0.08em; text-transform: uppercase;
-  transition: all 0.15s;
+  display: inline-flex; align-items: center;
+  height: 30px; padding: 0 13px;
+  border-radius: 999px;
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 12.5px; font-weight: 450; line-height: 1;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--st-body);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
 }
-.studio-tools .chip:hover { color: #f4e409; border-color: #f4e409; }
-.studio-tools .chip.active { background: #f4e409; color: #0e0e0e; border-color: #f4e409; font-weight: 500; }
+.studio-tools .chip:hover {
+  color: var(--st-ink);
+  border-color: rgba(255, 255, 255, 0.26);
+  background: rgba(255, 255, 255, 0.07);
+}
+.studio-tools .chip.active {
+  background: var(--st-ink);
+  color: #0b0b0f;
+  border-color: var(--st-ink);
+  font-weight: 500;
+}
+.studio-tools .tag-toggle {
+  height: 30px; min-width: 40px; padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--st-surface);
+  color: #c8c8d4; opacity: 1;
+  font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.04em;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+.studio-tools .tag-toggle:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: var(--st-ink);
+}
 .studio-tools .add-btn {
-  margin-left: auto; background: #f4e409; color: #0e0e0e;
-  font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px;
-  padding: 10px 20px; letter-spacing: 0.02em;
+  margin-left: auto; flex: none;
+  display: inline-flex; align-items: center;
+  height: 30px; padding: 0 14px; border-radius: 999px;
+  background: var(--st-accent-soft);
+  border: 1px solid rgba(232, 200, 114, 0.55);
+  color: var(--st-accent);
+  font-family: 'Inter', -apple-system, sans-serif; font-weight: 500; font-size: 12.5px;
+  letter-spacing: 0.01em; white-space: nowrap;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
 }
-.studio-tools .add-btn:hover { background: #fff; }
+.studio-tools .add-btn:hover {
+  background: var(--st-accent); color: #0b0b0f; border-color: var(--st-accent);
+}
 
 /* ── 作品关系网(星座力导向图)── */
 .studio-constel {
-  position: relative; width: 100%; height: clamp(500px, 70vh, 740px);
-  margin-bottom: 1rem; border: 1px solid #1c1c1c; border-radius: 10px; overflow: hidden;
+  position: relative; width: 100%; height: clamp(540px, 68vh, 700px);
+  margin-bottom: 0.85rem;
+  border: 1px solid var(--st-rule);
+  border-radius: 16px; overflow: hidden;
   background:
-    radial-gradient(1100px 560px at 50% 42%, rgba(244,228,9,0.05), transparent 62%),
-    #0b0b0b;
+    radial-gradient(640px 420px at 50% 47%, rgba(232, 200, 114, 0.06), transparent 68%),
+    radial-gradient(circle at 50% 50%, transparent 50%, rgba(5, 5, 8, 0.58) 100%),
+    radial-gradient(rgba(255, 255, 255, 0.065) 1px, transparent 1px),
+    #0e0e14;
+  background-size: auto, auto, 26px 26px, auto;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.055), 0 20px 54px rgba(0, 0, 0, 0.4);
 }
 .studio-constel svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
 /* 触屏:星图不拖节点,手指落在图上也要能正常滚页面 */
 @media (pointer: coarse) { .studio-constel svg { touch-action: pan-y; } }
-.studio-constel-hint { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #555; letter-spacing: 0.06em; padding-bottom: 5rem; }
+.studio-constel-foot {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding-bottom: 3.25rem;
+}
+.studio-constel-hint {
+  font-family: 'JetBrains Mono', monospace; font-size: 11px;
+  color: var(--st-muted); letter-spacing: 0.04em;
+}
 
-.sc-edge { stroke: #2c2c2c; stroke-width: 1; }
-.sc-edge.tag { stroke: #242424; stroke-dasharray: 2 4; }
-.sc-edge.hot { stroke: #f4e409; stroke-width: 1.5; stroke-dasharray: none; opacity: 0.85; }
+.sc-orbit { fill: none; stroke: rgba(255, 255, 255, 0.045); stroke-width: 1; pointer-events: none; }
+.sc-orbit.dash { stroke-dasharray: 3 7; }
+.sc-cross { stroke: rgba(255, 255, 255, 0.05); stroke-width: 1; pointer-events: none; }
+.sc-hud {
+  font-family: 'JetBrains Mono', monospace; font-size: 9.5px;
+  fill: rgba(255, 255, 255, 0.34); letter-spacing: 0.14em; pointer-events: none;
+}
 
-.sc-node { cursor: grab; }
+.sc-edge {
+  stroke: rgba(255, 255, 255, 0.095); stroke-width: 1;
+  transition: stroke 0.2s ease, opacity 0.2s ease, stroke-width 0.2s ease;
+}
+.sc-edge.tag { stroke: rgba(255, 255, 255, 0.06); stroke-dasharray: 2 5; }
+.studio-constel svg.has-hover .sc-edge { opacity: 0.18; }
+.studio-constel svg.has-hover .sc-edge.hot {
+  stroke: var(--st-accent); stroke-width: 1.5; stroke-dasharray: none; opacity: 0.92;
+}
+
+.sc-node { cursor: grab; transition: opacity 0.2s ease; outline: none; }
 .sc-node:active { cursor: grabbing; }
-.sc-node .disc { fill: #1a1a1a; stroke: #333; stroke-width: 1.5; transition: stroke 0.15s; }
-.sc-node .pic { clip-path: circle(50%); }
-.sc-node .ph { fill: none; stroke: #f4e409; stroke-width: 1.5; opacity: 0.5; }
-.sc-node .ring { fill: none; stroke: #f4e409; stroke-width: 1.5; opacity: 0; transition: opacity 0.15s; }
-.sc-node:hover .disc { stroke: #f4e409; }
-.sc-node:hover .ring { opacity: 0.5; }
-.sc-node .label { font-family: 'Space Grotesk', 'Noto Serif SC', sans-serif; font-size: 13px; font-weight: 600; fill: #cfcfca; text-anchor: middle; paint-order: stroke; stroke: #0b0b0b; stroke-width: 4px; stroke-linejoin: round; }
-.sc-node:hover .label { fill: #fff; }
-.sc-node .cat { font-family: 'JetBrains Mono', monospace; font-size: 9px; fill: #f4e409; letter-spacing: 0.12em; text-anchor: middle; paint-order: stroke; stroke: #0b0b0b; stroke-width: 3px; }
+.sc-node .sc-visual {
+  transition: transform 0.22s cubic-bezier(.16, 1, .3, 1);
+  transform-origin: 0 0;
+}
+.sc-node:hover .sc-visual,
+.sc-node:focus-visible .sc-visual,
+.sc-node.is-hot .sc-visual { transform: scale(1.045); }
+.studio-constel svg.has-hover .sc-node:not(.center):not(.is-hot):not(.is-neighbor) { opacity: 0.32; }
+.sc-node .card-bg {
+  fill: #16161f; stroke: rgba(255, 255, 255, 0.15); stroke-width: 1;
+  transition: stroke 0.18s ease, fill 0.18s ease;
+}
+.sc-node .card-frame {
+  fill: none; stroke: rgba(255, 255, 255, 0.14); stroke-width: 1;
+  pointer-events: none; transition: stroke 0.18s ease;
+}
+.sc-node .ring {
+  fill: none; stroke: var(--st-accent); stroke-width: 1.5;
+  opacity: 0; pointer-events: none;
+  filter: drop-shadow(0 0 8px rgba(232, 200, 114, 0.45));
+  transition: opacity 0.18s ease;
+}
+.sc-node .ph-ring { fill: none; stroke: rgba(232, 200, 114, 0.42); stroke-width: 1.25; }
+.sc-node .ph-dot { fill: rgba(232, 200, 114, 0.72); }
+.sc-node:hover .card-frame,
+.sc-node:focus-visible .card-frame,
+.sc-node.is-hot .card-frame { stroke: var(--st-accent); }
+.sc-node:hover .ring,
+.sc-node:focus-visible .ring,
+.sc-node.is-hot .ring { opacity: 0.75; }
+.sc-node .cat {
+  font-family: 'Inter', -apple-system, sans-serif; font-size: 9.5px; font-weight: 500;
+  fill: #9898a8; letter-spacing: 0.08em; text-transform: uppercase; text-anchor: middle;
+  paint-order: stroke; stroke: #0e0e14; stroke-width: 4px; stroke-linejoin: round;
+  transition: fill 0.18s ease;
+}
+.sc-node:hover .cat,
+.sc-node:focus-visible .cat,
+.sc-node.is-hot .cat { fill: var(--st-accent); }
+.sc-node .label {
+  font-family: 'Space Grotesk', 'Inter', -apple-system, sans-serif;
+  font-size: 12px; font-weight: 500; fill: #dedee6; text-anchor: middle;
+  word-break: normal; overflow-wrap: normal; hyphens: none;
+  paint-order: stroke; stroke: #0e0e14; stroke-width: 4.5px; stroke-linejoin: round;
+  transition: fill 0.18s ease;
+}
+.sc-node:hover .label,
+.sc-node:focus-visible .label,
+.sc-node.is-hot .label { fill: #ffffff; }
+
 /* 中心(你) */
 .sc-node.center { cursor: default; }
-.sc-node.center .disc { fill: #141414; stroke: #f4e409; stroke-width: 2; }
-.sc-node.center .name { font-family: 'Space Grotesk', 'Noto Serif SC', sans-serif; font-weight: 700; font-size: 17px; fill: #f0f0ec; text-anchor: middle; }
-.sc-node.center .name.below { font-size: 13px; paint-order: stroke; stroke: #0b0b0b; stroke-width: 4px; stroke-linejoin: round; }
-.sc-node.center .sub { font-family: 'JetBrains Mono', monospace; font-size: 9px; fill: #888; letter-spacing: 0.2em; text-anchor: middle; }
+.sc-node.center .disc-halo-outer {
+  fill: none; stroke: rgba(232, 200, 114, 0.14); stroke-width: 1; stroke-dasharray: 2 5;
+}
+.sc-node.center .disc-halo {
+  fill: none; stroke: rgba(232, 200, 114, 0.28); stroke-width: 1;
+}
+.sc-node.center .disc {
+  fill: #13131b; stroke: rgba(232, 200, 114, 0.8); stroke-width: 1.75;
+}
+.sc-node.center .name {
+  font-family: 'Space Grotesk', 'Inter', sans-serif; font-weight: 700;
+  font-size: 16px; fill: var(--st-ink); text-anchor: middle;
+}
+.sc-node.center .name.below {
+  font-size: 12.5px; font-weight: 600; letter-spacing: -0.01em;
+  paint-order: stroke; stroke: #0e0e14; stroke-width: 4.5px; stroke-linejoin: round;
+}
+.sc-node.center .sub {
+  font-family: 'JetBrains Mono', monospace; font-size: 8.5px;
+  fill: var(--st-muted); letter-spacing: 0.18em; text-anchor: middle;
+}
 
-.studio-empty { text-align: center; padding: 6rem 1rem; color: #777; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; }
+/* ── Studio Index List View ── */
+.studio-feed { padding-bottom: 3rem; }
+.studio-index-head {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) 204px;
+  gap: 0 2rem;
+  padding: 0 0 0.65rem;
+  border-bottom: 1px solid var(--st-rule-strong);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--st-muted);
+}
+.studio-list { display: flex; flex-direction: column; }
+.studio-row {
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) 204px;
+  gap: 0 2rem;
+  align-items: center;
+  padding: 1.4rem 0.85rem;
+  margin: 0 -0.85rem;
+  border-bottom: 1px solid var(--st-rule);
+  border-radius: 10px;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+.studio-row:last-child { border-bottom: none; }
 
-.studio-footer { padding: 3rem 0 4rem; border-top: 1px solid #222; margin-top: 4rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; }
-.studio-footer .socials { display: flex; gap: 1rem; flex-wrap: wrap; }
-.studio-footer .socials a { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #aaa; letter-spacing: 0.1em; text-transform: uppercase; padding: 8px 14px; border: 1px solid #333; }
-.studio-footer .socials a:hover { color: #f4e409; border-color: #f4e409; }
-.studio-footer .copy { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #555; letter-spacing: 0.1em; }
+@media (hover: hover) {
+  .studio-list:hover .studio-row:not(:hover):not(.drag-over) { opacity: 0.62; }
+  .studio-row:hover { background-color: rgba(255, 255, 255, 0.032); }
+}
+
+.studio-row-no {
+  align-self: start;
+  padding-top: 3px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px; font-weight: 500;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: var(--st-muted);
+  transition: color 0.18s ease;
+}
+.studio-row:hover .studio-row-no { color: var(--st-accent); }
+
+.studio-row-main { min-width: 0; }
+.studio-row-head { min-width: 0; }
+.studio-row-meta {
+  display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;
+  margin-bottom: 0.35rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--st-muted);
+}
+.studio-row-no-inline {
+  display: none;
+  color: var(--st-accent);
+  font-weight: 500;
+}
+.studio-row-dot-inline { display: none; }
+.studio-dot {
+  width: 3px; height: 3px; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  flex: none;
+}
+
+.studio-row-head h3 {
+  font-family: 'Space Grotesk', 'Inter', -apple-system, sans-serif;
+  font-weight: 600; font-size: clamp(19px, 1.65vw, 22px);
+  line-height: 1.28; letter-spacing: -0.02em;
+  color: var(--st-ink);
+  word-break: normal; overflow-wrap: break-word; hyphens: none;
+  transition: color 0.18s ease;
+}
+.studio-row:hover .studio-row-head h3 { color: #ffffff; }
+
+.studio-row-desc {
+  margin-top: 0.42rem;
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 14px; line-height: 1.62; color: var(--st-body);
+  max-width: 58ch;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+
+.studio-row-foot {
+  margin-top: 0.65rem;
+  display: flex; align-items: center; gap: 1rem;
+}
+.studio-row-foot .readmore {
+  display: inline-block;
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 12.5px; font-weight: 500;
+  letter-spacing: 0.01em; color: var(--st-muted);
+  padding-bottom: 2px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  transition: color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+.studio-row:hover .studio-row-foot .readmore {
+  color: var(--st-accent);
+  border-bottom-color: var(--st-accent);
+  transform: translateX(3px);
+}
+
+.studio-row-thumb {
+  width: 100%;
+  aspect-ratio: 16/10;
+  background: var(--st-surface);
+  overflow: hidden; position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+.studio-row:hover .studio-row-thumb {
+  border-color: rgba(232, 200, 114, 0.35);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48);
+}
+.studio-row-thumb img {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+  transition: transform 0.5s cubic-bezier(.16, 1, .3, 1);
+}
+.studio-row:hover .studio-row-thumb img { transform: scale(1.035); }
+.studio-row-thumb.empty {
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace; font-size: 10.5px;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--st-muted);
+}
+
+@media (max-width: 960px) {
+  .studio-index-head,
+  .studio-row {
+    grid-template-columns: 42px minmax(0, 1fr) 172px;
+    gap: 0 1.4rem;
+  }
+}
+
+.studio-empty {
+  text-align: center; padding: 5.5rem 1rem;
+  color: var(--st-muted); font-family: 'JetBrains Mono', monospace;
+  font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase;
+}
+
+.studio-footer {
+  padding: 2.25rem 0 4.5rem;
+  border-top: 1px solid var(--st-rule-strong);
+  margin-top: 0;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 1.25rem;
+}
+.studio-footer .socials { display: flex; gap: 0.7rem; flex-wrap: wrap; }
+.studio-footer .socials a {
+  font-family: 'JetBrains Mono', monospace; font-size: 11px;
+  color: var(--st-body); letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 7px 14px; border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.025);
+  transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+.studio-footer .socials a:hover {
+  color: var(--st-ink);
+  border-color: rgba(232, 200, 114, 0.55);
+  background: rgba(232, 200, 114, 0.08);
+}
+.studio-footer .copy {
+  font-family: 'JetBrains Mono', monospace; font-size: 11px;
+  color: var(--st-muted); letter-spacing: 0.1em;
+}
+
+body[data-theme="studio"] .about-panel { max-width: 720px; padding: 3.25rem 0 5rem; margin: 0; }
+body[data-theme="studio"] .about-panel .about-bio {
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 15.5px; line-height: 1.82; color: var(--st-body);
+}
+body[data-theme="studio"] .about-panel .btn-solid {
+  background: var(--st-accent); color: #0b0b0f; font-weight: 600;
+}
+body[data-theme="studio"] .about-panel .btn-solid:hover { background: #f2d586; }
+body[data-theme="studio"] .about-panel .btn-line {
+  border-color: rgba(255, 255, 255, 0.18); color: var(--st-ink);
+}
+body[data-theme="studio"] .about-panel .btn-line:hover { background: rgba(255, 255, 255, 0.08); }
+body[data-theme="studio"] .about-panel .btn-danger {
+  color: #f08080; border-color: rgba(240, 128, 128, 0.45);
+}
+body[data-theme="studio"] .about-panel .btn-danger:hover { background: rgba(240, 128, 128, 0.1); }
 
 @media (max-width: 720px) {
-  .studio-frame { padding: 0 1.2rem; }
-  .studio-hero { grid-template-columns: 1fr; padding: 2rem 0 3rem; gap: 2rem; }
-  .studio-hero .right { align-items: flex-start; }
-  .studio-hero h1 { font-size: 60px; }
-  .studio-constel { height: clamp(380px, 72vh, 540px); }
-  .sc-node .label { font-size: 11px; }
-  .sc-node .cat { font-size: 8px; }
+  .studio-frame { padding: 0 1.25rem; }
+  body[data-theme="studio"] .studio-top { padding: 18px 0 14px; padding-right: 0; }
+  body[data-theme="studio"]:not(.is-static):not(.is-previewing) .studio-top .logo {
+    max-width: calc(100% - 135px);
+  }
+  .studio-top .logo { font-size: 13.5px; }
+  .studio-top .logo .logo-sub { display: none; }
+  .studio-hero {
+    grid-template-columns: minmax(0, 1fr) 86px;
+    gap: 1.1rem; align-items: end;
+    padding: 1.6rem 0 1.55rem;
+  }
+  .studio-hero .label { font-size: 10px; letter-spacing: 0.14em; margin-bottom: 0.5rem; }
+  .studio-hero .label::before { width: 14px; }
+  .studio-hero h1 { font-size: clamp(34px, 9.5vw, 48px); margin-bottom: 0.5rem; }
+  .studio-hero .deck { font-size: 15px; line-height: 1.45; }
+  .studio-hero .bio { font-size: 13px; margin-top: 0.5rem; }
+  .studio-hero .portrait-plate { padding: 4px; border-radius: 11px; }
+  .studio-hero .portrait { border-radius: 7px; }
+  .studio-hero .marker { justify-content: center; font-size: 8.5px; letter-spacing: 0.08em; }
+  .studio-hero .marker .marker-name { display: none; }
+  .studio-nav-bar { gap: 1rem; }
+  .studio-nav-meta { font-size: 10px; }
+  .studio-divider {
+    padding: 1.5rem 0 0.95rem; gap: 0.55rem; font-size: 10.5px; letter-spacing: 0.13em;
+    flex-wrap: wrap;
+  }
+  .studio-divider .line,
+  .studio-divider .count { display: none; }
+  .studio-view-switch { margin-left: auto; }
+  .studio-view-switch button { padding: 0 10px; font-size: 11.5px; gap: 5px; }
+  .studio-tools { gap: 0.5rem; padding-bottom: 1.2rem; }
+  .studio-constel { height: clamp(420px, 64vh, 520px); border-radius: 12px; }
+  .studio-constel-foot { padding-bottom: 2.5rem; }
+  .sc-node .label { font-size: 10.5px; }
+  .sc-node .cat { font-size: 8.5px; }
+  .studio-feed { padding-bottom: 2.5rem; }
+  .studio-index-head { display: none; }
+  .studio-list { border-top: 1px solid var(--st-rule-strong); }
+  .studio-row {
+    grid-template-columns: minmax(0, 1fr) 110px;
+    grid-template-areas:
+      "head thumb"
+      "desc desc"
+      "foot foot";
+    gap: 0.5rem 0.9rem;
+    align-items: start;
+    padding: 1.25rem 0;
+    margin: 0;
+    border-radius: 0;
+  }
+  .studio-row-no { display: none; }
+  .studio-row-no-inline { display: inline; }
+  .studio-row-dot-inline { display: inline-block; }
+  .studio-cat-extra { display: none; }
+  .studio-row-main { display: contents; }
+  .studio-row-head { grid-area: head; min-width: 0; }
+  .studio-row-meta { font-size: 10px; letter-spacing: 0.1em; margin-bottom: 0.3rem; gap: 0.4rem; }
+  .studio-row-head h3 { font-size: 17.5px; line-height: 1.3; }
+  .studio-row-thumb { grid-area: thumb; width: 110px; margin-top: 2px; border-radius: 7px; }
+  .studio-row-desc { grid-area: desc; margin-top: 0.1rem; font-size: 13.5px; line-height: 1.6; max-width: none; }
+  .studio-row-foot { grid-area: foot; margin-top: 0.1rem; }
+  .studio-footer { padding: 2rem 0 5rem; }
 }
 
 /* ============================================================
@@ -1009,7 +1533,7 @@ body[data-theme="warm"] .adminbar button:hover { color: #2e1f10; background: rgb
 .tag-toggle:hover { opacity: 1; }
 .tag-toggle.is-hidden { display: none; }
 .mag-tools    .tag-chips { --chip-gap: 0.5rem 0.5rem; }
-.studio-tools .tag-chips { --chip-gap: 0.7rem; }
+.studio-tools .tag-chips { --chip-gap: 0.5rem 0.5rem; }
 .gal-tools    .tag-chips { --chip-gap: 1.5rem; }
 .warm-tools   .tag-chips { --chip-gap: 0.6rem; }
 
@@ -1054,7 +1578,7 @@ body[data-theme="warm"] .adminbar button:hover { color: #2e1f10; background: rgb
 .about-panel { padding: 4rem 2rem 6rem; max-width: 640px; margin: 0 auto; }
 .about-panel h2 { margin-bottom: 1.5rem; font-size: 22px; }
 body[data-theme="mag"] .about-panel h2 { font-family: 'Fraunces', 'Noto Serif SC', serif; font-style: normal; font-weight: 400; font-size: 32px; letter-spacing: -0.02em; color: #161412; }
-body[data-theme="studio"] .about-panel h2 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #f0f0ec; }
+body[data-theme="studio"] .about-panel h2 { font-family: 'Space Grotesk', 'Inter', sans-serif; font-weight: 600; font-size: 28px; letter-spacing: -0.02em; color: var(--st-ink); }
 body[data-theme="gallery"] .about-panel h2 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-style: italic; color: #1a1a1a; font-size: 40px; }
 body[data-theme="warm"] .about-panel h2 { font-family: 'Noto Serif SC', serif; font-weight: 700; color: #2e1f10; }
 
@@ -1068,7 +1592,7 @@ body[data-theme="warm"] .about-panel h2 { font-family: 'Noto Serif SC', serif; f
 }
 body[data-theme="studio"] .about-panel input,
 body[data-theme="studio"] .about-panel textarea {
-  background: rgba(255,255,255,0.04); border: 1px solid #333; color: #f0f0ec;
+  background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.12); color: var(--st-ink);
 }
 .about-panel textarea { min-height: 90px; resize: vertical; line-height: 1.55; }
 .about-panel input:focus, .about-panel textarea:focus { outline: none; border-color: currentColor; }
@@ -1090,7 +1614,7 @@ body[data-theme="studio"] .about-panel textarea {
 .about-langbtn:hover { opacity: 1; }
 .about-langbtn.active { background: currentColor; opacity: 1; }
 .about-langbtn.active { color: inherit; }
-body[data-theme="studio"] .about-langbtn.active { background: #f4e409; color: #0e0e0e; border-color: #f4e409; }
+body[data-theme="studio"] .about-langbtn.active { background: var(--st-accent); color: #0b0b0f; border-color: var(--st-accent); }
 body[data-theme="mag"] .about-langbtn.active,
 body[data-theme="gallery"] .about-langbtn.active,
 body[data-theme="warm"] .about-langbtn.active { background: #1a1a1a; color: #fff; border-color: #1a1a1a; }
@@ -1114,7 +1638,20 @@ body[data-theme="mag"] .tab-nav button {
 }
 body[data-theme="mag"] .tab-nav button:hover { color: #161412; }
 body[data-theme="mag"] .tab-nav button.active { color: #161412; border-bottom-color: #8c2d23; }
-body[data-theme="studio"] .tab-nav { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; }
+body[data-theme="studio"] .tab-nav {
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 12.5px; font-weight: 500;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  gap: 2rem; padding: 0;
+}
+body[data-theme="studio"] .tab-nav button {
+  padding: 0.9rem 0; margin-bottom: -1px;
+  color: var(--st-muted); opacity: 1;
+  border-bottom: 2px solid transparent;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+body[data-theme="studio"] .tab-nav button:hover { color: var(--st-ink); }
+body[data-theme="studio"] .tab-nav button.active { color: var(--st-ink); border-bottom-color: var(--st-accent); }
 body[data-theme="gallery"] .tab-nav { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; }
 body[data-theme="warm"] .tab-nav { font-family: 'Noto Serif SC', serif; font-size: 14px; }
 .tab-nav button { padding: 6px 0; opacity: 0.55; border-bottom: 1px solid transparent; }
@@ -2250,33 +2787,119 @@ body.is-previewing { padding-top: 52px; }
   }
 
   /* ── STUDIO ── */
+  const STUDIO_VIEW_KEY = 'folio_studio_view';
+  let studioConstelSeq = 0;
+  function getStudioView() {
+    try {
+      const saved = localStorage.getItem(STUDIO_VIEW_KEY);
+      if (saved === 'graph' || saved === 'list') return saved;
+    } catch (_) {}
+    return window.innerWidth <= 720 ? 'list' : 'graph';
+  }
+
   function renderStudio() {
     const root = $('root-studio');
     const { allTags, filtered } = getFilteredProjects();
-    const portrait = state.profile.avatar
-      ? `<div class="portrait"><img src="${state.profile.avatar}" alt=""></div>`
-      : `<div class="portrait geo">${geoPlaceholder('studio')}</div>`;
+    const totalCount = state.projects.length;
+    const view = getStudioView();
+    const bio = getBio();
     const name = getDisplayName();
-    const namePart1  = name.length > 1 ? name.slice(0, -1) : name;
-    const nameAccent = name.length > 1 ? name.slice(-1) : '';
+    const fmtIdx = n => String(n).padStart(2, '0');
+    const initial = (name || 'S').trim().charAt(0).toUpperCase();
+    const studioEmblem = `<svg viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(232,200,114,0.28)" stroke-width="1" stroke-dasharray="2 5"/>
+      <circle cx="50" cy="50" r="28" fill="none" stroke="#e8c872" stroke-width="1.25" opacity="0.82"/>
+      <line x1="12" y1="50" x2="22" y2="50" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+      <line x1="78" y1="50" x2="88" y2="50" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+      <line x1="50" y1="12" x2="50" y2="22" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+      <line x1="50" y1="78" x2="50" y2="88" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+      <text x="50" y="57" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-weight="600" font-size="22" fill="#f3f2ee">${esc(initial)}</text>
+    </svg>`;
+    const portrait = state.profile.avatar
+      ? `<div class="portrait"><img src="${esc(state.profile.avatar)}" alt=""></div>`
+      : `<div class="portrait geo">${studioEmblem}</div>`;
+
+    const iconGraph = `<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.2"/><circle cx="3" cy="4" r="1.4"/><circle cx="13" cy="4.5" r="1.4"/><circle cx="4" cy="12.5" r="1.4"/><circle cx="12.5" cy="12" r="1.4"/><line x1="6.3" y1="6.6" x2="4.1" y2="4.9"/><line x1="9.8" y1="6.8" x2="11.8" y2="5.3"/><line x1="6.6" y1="9.6" x2="5" y2="11.4"/><line x1="9.6" y1="9.4" x2="11.4" y2="11"/></svg>`;
+    const iconList = `<svg viewBox="0 0 16 16" aria-hidden="true"><line x1="2.5" y1="4" x2="13.5" y2="4"/><line x1="2.5" y1="8" x2="13.5" y2="8"/><line x1="2.5" y1="12" x2="13.5" y2="12"/></svg>`;
+
+    const renderStudioRow = (p, i) => {
+      const idx = fmtIdx(i + 1);
+      const cats = (p.tags || []).slice(0, 2).map(tg => tagLabel(tg)).filter(Boolean);
+      const catList = cats.length ? cats : [EN() ? 'Work' : '作品'];
+      const catHtml = catList.map((c, idxCat) =>
+        idxCat === 0
+          ? `<span class="cat">${esc(c)}</span>`
+          : `<span class="studio-dot studio-cat-extra" aria-hidden="true"></span><span class="cat studio-cat-extra">${esc(c)}</span>`
+      ).join('');
+      const img = safeImg(p.image);
+      const desc = (p.description || '').trim();
+      return `
+        <article class="studio-row" data-proj="${esc(p.id)}">
+          <div class="studio-row-no">${idx}</div>
+          <div class="studio-row-main">
+            <div class="studio-row-head">
+              <div class="studio-row-meta">
+                <span class="studio-row-no-inline">${idx}</span>
+                <span class="studio-dot studio-row-dot-inline" aria-hidden="true"></span>
+                ${catHtml}
+              </div>
+              <h3>${esc(p.title)}</h3>
+            </div>
+            ${desc ? `<p class="studio-row-desc">${esc(desc)}</p>` : ''}
+            <div class="studio-row-foot">
+              <span class="readmore">${esc(t('readMore'))}</span>
+            </div>
+          </div>
+          <div class="studio-row-thumb ${img ? '' : 'empty'}">
+            ${img ? `<img src="${esc(img)}" alt="">` : `<span>${esc(t('noImg'))}</span>`}
+          </div>
+        </article>`;
+    };
+
+    const worksBody = !filtered.length
+      ? `<div class="studio-empty">— ${EN() ? 'NO MATCHING PROJECTS' : '暂无作品'} —</div>`
+      : (view === 'list'
+        ? `
+          <div class="studio-feed">
+            <div class="studio-index-head" aria-hidden="true">
+              <span>NO.</span>
+              <span>${EN() ? 'PROJECT / SUMMARY' : '作品 / 摘要'}</span>
+              <span>${EN() ? 'PREVIEW' : '封面'}</span>
+            </div>
+            <div class="studio-list">
+              ${filtered.map(renderStudioRow).join('')}
+            </div>
+          </div>`
+        : `
+          <div class="studio-constel" id="studio-constel" aria-label="${EN() ? 'Project constellation' : '作品关系网'}"></div>
+          <div class="studio-constel-foot">
+            <div class="studio-constel-hint">${esc(t(window.matchMedia && matchMedia('(pointer: coarse)').matches ? 'studioHintTouch' : 'studioHint'))}</div>
+          </div>`);
+
+    const countLabel = filtered.length === totalCount
+      ? `${fmtIdx(totalCount)} ${EN() ? 'PROJECTS' : '项作品'}`
+      : `${fmtIdx(filtered.length)} / ${fmtIdx(totalCount)} ${EN() ? 'PROJECTS' : '项作品'}`;
 
     const tabContent = state.tab === 'about' ? renderAboutPanel() : `
       <div class="studio-divider">
-        <span>SELECTED WORKS</span>
+        <span class="num">01</span>
+        <span class="title">${EN() ? 'SELECTED WORKS' : '精选作品'}</span>
         <span class="line"></span>
-        <span class="count">${String(filtered.length).padStart(3, '0')} PROJECTS</span>
+        <span class="count">${fmtIdx(filtered.length)} / ${fmtIdx(totalCount)}</span>
+        <div class="studio-view-switch" role="group" aria-label="${EN() ? 'View mode' : '视图切换'}">
+          <button type="button" data-studio-view="graph" class="${view === 'graph' ? 'active' : ''}" aria-pressed="${view === 'graph'}">${iconGraph}<span>${EN() ? 'Graph' : '星图'}</span></button>
+          <button type="button" data-studio-view="list" class="${view === 'list' ? 'active' : ''}" aria-pressed="${view === 'list'}">${iconList}<span>${EN() ? 'List' : '列表'}</span></button>
+        </div>
       </div>
       <div class="studio-tools tag-bar">
         <div class="tag-chips">
-          <button class="chip ${state.filterTag === 'all' ? 'active' : ''}" data-tag="all">${esc(t('all').toUpperCase())}</button>
-          ${allTags.map(tg => `<button class="chip ${state.filterTag === tg ? 'active' : ''}" data-tag="${esc(tg)}">${esc(String(tagLabel(tg)).toUpperCase())}</button>`).join('')}
+          <button class="chip ${state.filterTag === 'all' ? 'active' : ''}" data-tag="all">${esc(t('all'))}</button>
+          ${allTags.map(tg => `<button class="chip ${state.filterTag === tg ? 'active' : ''}" data-tag="${esc(tg)}">${esc(tagLabel(tg))}</button>`).join('')}
         </div>
         <button class="tag-toggle" data-action="toggle-tags" aria-label="展开标签" title="展开/收起标签">▾</button>
-        ${state.isAdmin ? '<button class="add-btn" data-action="add">+ NEW PROJECT</button>' : ''}
+        ${state.isAdmin ? '<button class="add-btn" data-action="add">+ 新项目</button>' : ''}
       </div>
-      ${filtered.length
-        ? `<div class="studio-constel" id="studio-constel" aria-label="作品关系网"></div><div class="studio-constel-hint">${esc(t(window.matchMedia && matchMedia('(pointer: coarse)').matches ? 'studioHintTouch' : 'studioHint'))}</div>`
-        : '<div class="studio-empty">— EMPTY / ADD YOUR FIRST PROJECT —</div>'}
+      ${worksBody}
     `;
 
     root.innerHTML = `
@@ -2284,27 +2907,31 @@ body.is-previewing { padding-top: 52px; }
       <div class="studio-wrap">
         <div class="studio-frame">
           <div class="studio-top">
-            <div class="logo"><span class="dot"></span><span>${esc(getDisplayName())} / STUDIO</span></div>
+            <div class="logo"><span class="dot"></span><span>${esc(name)}</span><span class="logo-sub">/ STUDIO</span></div>
             <div class="meta">PORTFOLIO · ${new Date().getFullYear()}</div>
           </div>
           <div class="studio-hero">
             <div class="left">
               <div class="label">PORTFOLIO — INDEX</div>
-              <h1>${esc(namePart1)}<span class="accent">${esc(nameAccent || '.')}</span></h1>
+              <h1>${esc(name)}<span class="accent">.</span></h1>
               <div class="deck">${esc(getTagline())}</div>
-              <div class="tab-nav" style="margin-top:2rem;">
-                <button data-tab="projects" class="${state.tab === 'projects' ? 'active' : ''}">${esc(t('navWorks').toUpperCase())}</button>
-                <button data-tab="about" class="${state.tab === 'about' ? 'active' : ''}">${esc(t('navAbout').toUpperCase())}</button>
-              </div>
+              ${bio ? `<p class="bio">${esc(bio)}</p>` : ''}
             </div>
             <div class="right">
-              ${portrait}
-              <div class="marker">— BASED ON EARTH</div>
+              <div class="portrait-plate">${portrait}</div>
+              <div class="marker"><span class="marker-id">ID // 00</span><span class="marker-name">${esc(name)}</span></div>
             </div>
+          </div>
+          <div class="studio-nav-bar">
+            <div class="tab-nav">
+              <button data-tab="projects" class="${state.tab === 'projects' ? 'active' : ''}">${esc(t('navWorks'))}</button>
+              <button data-tab="about" class="${state.tab === 'about' ? 'active' : ''}">${esc(t('navAbout'))}</button>
+            </div>
+            <div class="studio-nav-meta">${countLabel}</div>
           </div>
           ${tabContent}
           <footer class="studio-footer">
-            <div class="copy">© ${new Date().getFullYear()} ${esc(getDisplayName())} — ALL WORK SHOWN HERE IS REAL</div>
+            <div class="copy">© ${new Date().getFullYear()} ${esc(name)}</div>
             <div class="socials">
               ${getSocials().map(s => socialLink(s, ' ↗')).join('')}
             </div>
@@ -2313,7 +2940,19 @@ body.is-previewing { padding-top: 52px; }
       </div>
     `;
 
-    if (state.tab === 'projects' && filtered.length) initStudioConstellation(filtered);
+    root.querySelectorAll('[data-studio-view]').forEach(btn => {
+      btn.onclick = () => {
+        const next = btn.dataset.studioView;
+        if (next !== 'graph' && next !== 'list') return;
+        try { localStorage.setItem(STUDIO_VIEW_KEY, next); } catch (_) {}
+        if (next === view) return;
+        if (view === 'graph') teardownStudioConstellation();
+        renderStudio();
+        attachTabHandlers();
+      };
+    });
+
+    if (state.tab === 'projects' && filtered.length && view === 'graph') initStudioConstellation(filtered);
     else teardownStudioConstellation();
   }
 
@@ -2323,6 +2962,9 @@ body.is-previewing { padding-top: 52px; }
     if (!studioConstel) return;
     cancelAnimationFrame(studioConstel.raf);
     window.removeEventListener('resize', studioConstel.onResize);
+    if (studioConstel.ro) {
+      try { studioConstel.ro.disconnect(); } catch (_) {}
+    }
     studioConstel = null;
   }
   function initStudioConstellation(projects) {
@@ -2330,152 +2972,454 @@ body.is-previewing { padding-top: 52px; }
     const stage = document.getElementById('studio-constel');
     if (!stage) return;
     const SVGNS = 'http://www.w3.org/2000/svg';
+    const uid = 'sc' + (++studioConstelSeq);
     const svg = document.createElementNS(SVGNS, 'svg');
     stage.innerHTML = '';
     stage.appendChild(svg);
 
-    let W = stage.clientWidth || 900;
-    let H = stage.clientHeight || 560;
-    let cx = W / 2, cy = H / 2;
-    const minDim = () => Math.min(W, H);
+    let W = stage.clientWidth || 1080;
+    let H = stage.clientHeight || 620;
+    const isCompact = W < 680;
+    const centerR = isCompact ? 29 : 42;
+    const nw = isCompact ? 72 : 108;
+    const nh = isCompact ? 46 : 68;
+    const nrx = isCompact ? 7 : 10;
+    const maxNodeHx = isCompact ? 62 : 94;
+    const centerHx = centerR + (isCompact ? 16 : 24);
+    const centerHy = centerR + (isCompact ? 20 : 28);
+    const maxLabelUnits = isCompact ? 15 : 22;
+    const catY = nh / 2 + (isCompact ? 14 : 16);
+    const lblY = nh / 2 + (isCompact ? 27 : 31);
+    const lineStep = isCompact ? 13 : 15;
 
-    // ── 节点:中心(你) + 每个项目 ──
-    const center = { id: '__center', center: true, x: cx, y: cy, vx: 0, vy: 0, r: 40, fx: cx, fy: cy };
-    const nodes = [center];
+    // 按词边界换行(英文/数字整词不断裂,CJK 按字符),超出行数加省略号
+    function charUnits(ch) {
+      const c = ch.charCodeAt(0);
+      if (c > 0x2e80) return 1.85;
+      if ('ilI1.,:·|!'.includes(ch)) return 0.55;
+      if ('mwMW'.includes(ch)) return 1.32;
+      if (c >= 65 && c <= 90) return 1.1;
+      return 0.94;
+    }
+    function strUnits(s) {
+      let u = 0;
+      for (const ch of s) u += charUnits(ch);
+      return u;
+    }
+    function wrapLabel(raw, maxUnits = 22, maxLines = 2) {
+      const clean = String(raw || '').trim().replace(/\s+/g, ' ');
+      if (!clean) return [];
+      const tokens = [];
+      let buf = '';
+      for (const ch of clean) {
+        if (ch === ' ') {
+          if (buf) { tokens.push({ text: buf, isSpace: false }); buf = ''; }
+          tokens.push({ text: ' ', isSpace: true });
+        } else if (ch.charCodeAt(0) > 0x2e80) {
+          if (buf) { tokens.push({ text: buf, isSpace: false }); buf = ''; }
+          tokens.push({ text: ch, isSpace: false });
+        } else {
+          buf += ch;
+        }
+      }
+      if (buf) tokens.push({ text: buf, isSpace: false });
+
+      const lines = [];
+      let lineTokens = [];
+      let used = 0;
+      let truncated = false;
+
+      for (let ti = 0; ti < tokens.length; ti++) {
+        const tok = tokens[ti];
+        if (tok.isSpace) {
+          if (!lineTokens.length) continue;
+          const next = tokens[ti + 1];
+          if (!next) continue;
+          const spW = 0.55;
+          const nextW = strUnits(next.text);
+          if (used + spW + nextW <= maxUnits) {
+            lineTokens.push(tok); used += spW;
+          } else {
+            lines.push(lineTokens);
+            lineTokens = []; used = 0;
+            if (lines.length >= maxLines) { truncated = true; break; }
+          }
+          continue;
+        }
+        const tw = strUnits(tok.text);
+        if (!lineTokens.length) {
+          if (tw <= maxUnits) {
+            lineTokens.push(tok); used = tw;
+          } else {
+            // 极端超长单 token(如无空格长串)才按字符截断
+            let part = '', pu = 0;
+            for (const ch of tok.text) {
+              const cu = charUnits(ch);
+              if (pu + cu > maxUnits - 1.2) break;
+              part += ch; pu += cu;
+            }
+            lineTokens.push({ text: part, isSpace: false });
+            lines.push(lineTokens);
+            lineTokens = []; used = 0;
+            truncated = true;
+            break;
+          }
+        } else if (used + tw <= maxUnits) {
+          lineTokens.push(tok); used += tw;
+        } else {
+          lines.push(lineTokens);
+          lineTokens = []; used = 0;
+          if (lines.length >= maxLines) { truncated = true; break; }
+          ti--; // 重新放到下一行
+        }
+      }
+      if (lineTokens.length && lines.length < maxLines) lines.push(lineTokens);
+      else if (lineTokens.length) truncated = true;
+
+      const out = lines.map(lt => lt.map(x => x.text).join('').trim());
+      if (truncated && out.length) {
+        let last = out[out.length - 1].replace(/[\s,·(（:：+\-—]+$/, '');
+        while (strUnits(last) > maxUnits - 1.1 && last.includes(' ')) {
+          last = last.replace(/\s+\S+$/, '').replace(/[\s,·(（:：+\-—]+$/, '');
+        }
+        if (strUnits(last) > maxUnits - 1.1 && /[\u2e80-\uffff][A-Za-z0-9]+$/.test(last)) {
+          last = last.replace(/[A-Za-z0-9]+$/, '').replace(/[\s,·(（:：+\-—]+$/, '');
+        }
+        while (strUnits(last) > maxUnits - 1.1 && last.length > 1) {
+          last = last.slice(0, -1).replace(/[\s,·(（:：+\-—]+$/, '');
+        }
+        out[out.length - 1] = last + '…';
+      }
+      return out;
+    }
+
     const N = projects.length;
+    const orbitScale = N <= 2 ? 0.62 : N <= 4 ? 0.76 : N <= 6 ? 0.88 : 1;
+    let cx = W / 2, cy = H * 0.475;
+    let Rx = 0, Ry = 0;
+    function calcMetrics() {
+      cx = W / 2;
+      cy = H * 0.475;
+      const maxRx = Math.max(76, W / 2 - maxNodeHx - (isCompact ? 10 : 20));
+      const maxRy = Math.max(68, Math.min(cy - nh / 2 - (isCompact ? 26 : 36), H - cy - lblY - lineStep - 12));
+      Rx = Math.min(maxRx, W * 0.4) * orbitScale;
+      Ry = Math.min(maxRy, H * 0.39) * orbitScale;
+    }
+    calcMetrics();
+
+    // ── SVG defs (clip paths) ──
+    const defs = document.createElementNS(SVGNS, 'defs');
+    const centerClip = document.createElementNS(SVGNS, 'clipPath');
+    centerClip.setAttribute('id', uid + '-cc');
+    const ccCircle = document.createElementNS(SVGNS, 'circle');
+    ccCircle.setAttribute('r', centerR);
+    centerClip.appendChild(ccCircle);
+    defs.appendChild(centerClip);
+
+    const cardClip = document.createElementNS(SVGNS, 'clipPath');
+    cardClip.setAttribute('id', uid + '-rc');
+    const rcRect = document.createElementNS(SVGNS, 'rect');
+    rcRect.setAttribute('x', -nw / 2); rcRect.setAttribute('y', -nh / 2);
+    rcRect.setAttribute('width', nw); rcRect.setAttribute('height', nh);
+    rcRect.setAttribute('rx', nrx); rcRect.setAttribute('ry', nrx);
+    cardClip.appendChild(rcRect);
+    defs.appendChild(cardClip);
+
+    svg.appendChild(defs);
+
+    // ── 背景轨道与坐标参考线 ──
+    const bgLayer = document.createElementNS(SVGNS, 'g');
+    const orbitInner = document.createElementNS(SVGNS, 'ellipse');
+    orbitInner.setAttribute('class', 'sc-orbit dash');
+    const orbitOuter = document.createElementNS(SVGNS, 'ellipse');
+    orbitOuter.setAttribute('class', 'sc-orbit');
+    const crossH = document.createElementNS(SVGNS, 'line');
+    crossH.setAttribute('class', 'sc-cross');
+    const crossV = document.createElementNS(SVGNS, 'line');
+    crossV.setAttribute('class', 'sc-cross');
+    const hudTL = document.createElementNS(SVGNS, 'text');
+    hudTL.setAttribute('class', 'sc-hud');
+    hudTL.textContent = `INDEX // ${String(N).padStart(2, '0')} ${N === 1 ? 'NODE' : 'NODES'}`;
+    const hudTR = document.createElementNS(SVGNS, 'text');
+    hudTR.setAttribute('class', 'sc-hud');
+    hudTR.setAttribute('text-anchor', 'end');
+    hudTR.textContent = 'CONSTELLATION VIEW';
+    bgLayer.append(orbitOuter, orbitInner, crossH, crossV, hudTL, hudTR);
+    svg.appendChild(bgLayer);
+
+    function syncBackdrop() {
+      orbitOuter.setAttribute('cx', cx); orbitOuter.setAttribute('cy', cy);
+      orbitOuter.setAttribute('rx', Math.max(40, Rx).toFixed(1)); orbitOuter.setAttribute('ry', Math.max(40, Ry).toFixed(1));
+      orbitInner.setAttribute('cx', cx); orbitInner.setAttribute('cy', cy);
+      orbitInner.setAttribute('rx', Math.max(28, Rx * 0.54).toFixed(1)); orbitInner.setAttribute('ry', Math.max(28, Ry * 0.54).toFixed(1));
+      const cLen = isCompact ? 16 : 26;
+      crossH.setAttribute('x1', cx - centerR - cLen); crossH.setAttribute('x2', cx + centerR + cLen);
+      crossH.setAttribute('y1', cy); crossH.setAttribute('y2', cy);
+      crossV.setAttribute('x1', cx); crossV.setAttribute('x2', cx);
+      crossV.setAttribute('y1', cy - centerR - cLen); crossV.setAttribute('y2', cy + centerR + cLen);
+      hudTL.setAttribute('x', isCompact ? 14 : 20); hudTL.setAttribute('y', isCompact ? 22 : 25);
+      hudTR.setAttribute('x', W - (isCompact ? 14 : 20)); hudTR.setAttribute('y', isCompact ? 22 : 25);
+    }
+    syncBackdrop();
+
+    // ── 节点:中心(你) + 每个项目(确定性椭圆初始分布,按实际标签尺寸算包围盒避免重叠)──
+    const center = {
+      id: '__center', center: true,
+      x: cx, y: cy, vx: 0, vy: 0,
+      r: centerR, hx: centerHx, hy: centerHy, cyOff: 6,
+      fx: cx, fy: cy
+    };
+    const nodes = [center];
+    const charPx = isCompact ? 6.0 : 6.9;
     projects.forEach((p, i) => {
-      const a = (i / N) * Math.PI * 2 - Math.PI / 2;
-      const R = minDim() * 0.34;
+      const a = (i / Math.max(N, 1)) * Math.PI * 2 - Math.PI / 2;
+      const band = N >= 8 ? (i % 2 === 0 ? 1.04 : 0.87) : 1;
+      const lines = wrapLabel(p.title || '', maxLabelUnits, 2);
+      const maxLineU = lines.reduce((m, ln) => Math.max(m, strUnits(ln)), 0);
+      const labelHalfW = Math.ceil((maxLineU * charPx) / 2) + 8;
+      const hx = Math.max(nw / 2 + (isCompact ? 8 : 12), Math.min(maxNodeHx, labelHalfW));
+      const topExtent = -(nh / 2 + 5);
+      const botExtent = lblY + Math.max(0, lines.length - 1) * lineStep + 6;
+      const hy = Math.ceil((botExtent - topExtent) / 2);
+      const cyOff = Math.round((topExtent + botExtent) / 2);
       nodes.push({
-        id: p.id, p, r: 26,
-        x: cx + Math.cos(a) * R + (Math.random() - 0.5) * 30,
-        y: cy + Math.sin(a) * R + (Math.random() - 0.5) * 30,
+        id: p.id, p, lines,
+        r: Math.max(nw, nh) / 2,
+        hx, hy, cyOff,
+        band,
+        x: cx + Math.cos(a) * Rx * band,
+        y: cy + Math.sin(a) * Ry * band,
         vx: 0, vy: 0
       });
     });
     const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
 
-    // ── 边:中心→每个项目;同标签项目「串成链」(不两两全连,避免某标签项目多时拧成团) ──
+    // ── 边:中心→每个项目;同标签项目「串成链」──
     const links = [];
-    projects.forEach(p => links.push({ s: center, t: byId[p.id], dist: minDim() * 0.44, k: 0.028, tag: false }));
-    const byTag = Object.create(null);  // 无原型,防 tag 名为 constructor/__proto__ 时踩原型属性
+    projects.forEach(p => links.push({ s: center, t: byId[p.id], tag: false }));
+    const byTag = Object.create(null);
     projects.forEach(p => (p.tags || []).forEach(tg => (byTag[tg] = byTag[tg] || []).push(p.id)));
     const seen = new Set();
     Object.values(byTag).forEach(ids => {
       for (let i = 0; i + 1 < ids.length; i++) {
         const a = ids[i], b = ids[i + 1];
-        if (a === b) continue;            // 同项目重复标签会让相邻 id 相同,跳过自连
+        if (a === b) continue;
         const key = a < b ? a + '|' + b : b + '|' + a;
         if (seen.has(key)) continue; seen.add(key);
-        links.push({ s: byId[a], t: byId[b], dist: 250, k: 0.004, tag: true });
+        links.push({ s: byId[a], t: byId[b], dist: isCompact ? 155 : 265, k: 0.002, tag: true });
       }
     });
-    // 记录每个节点关联的边,供 hover 高亮
-    nodes.forEach(n => n.edges = []);
+    nodes.forEach(n => { n.edges = []; });
     links.forEach(l => { l.s.edges.push(l); l.t.edges.push(l); });
 
-    // ── 力模拟一步 ──
+    // ── 力模拟一步(椭圆轨道 + 矩形包围盒防重叠碰撞)──
     function step() {
-      for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
-        const a = nodes[i], b = nodes[j];
-        let dx = b.x - a.x, dy = b.y - a.y; let d2 = dx * dx + dy * dy || 0.01; let d = Math.sqrt(d2);
-        const min = a.r + b.r + 58;
-        let rep = 15500 / d2;
-        if (d < min) rep += (min - d) * 0.18;
-        const fx = (dx / d) * rep, fy = (dy / d) * rep;
-        if (a.fx == null) { a.vx -= fx; a.vy -= fy; }
-        if (b.fx == null) { b.vx += fx; b.vy += fy; }
+      for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+          const a = nodes[i], b = nodes[j];
+          const dx = b.x - a.x;
+          const dy = (b.y + b.cyOff) - (a.y + a.cyOff);
+          const d2 = dx * dx + dy * dy + 0.01;
+          const d = Math.sqrt(d2);
+          // 柔和的全局斥力
+          const rep = (isCompact ? 4500 : 10200) / (d2 + 900);
+          let fx = (dx / d) * rep;
+          let fy = (dy / d) * rep;
+
+          // 包围盒碰撞分离(确保缩略图与两行标题永不重叠)
+          const minX = a.hx + b.hx + (isCompact ? 6 : 12);
+          const minY = a.hy + b.hy + (isCompact ? 6 : 10);
+          const adx = Math.abs(dx), ady = Math.abs(dy);
+          if (adx < minX && ady < minY) {
+            const ox = minX - adx;
+            const oy = minY - ady;
+            const sx = dx >= 0 ? 1 : -1;
+            const sy = dy >= 0 ? 1 : -1;
+            if (ox < oy) {
+              fx += sx * ox * 0.22;
+              fy += sy * oy * 0.04;
+            } else {
+              fy += sy * oy * 0.22;
+              fx += sx * ox * 0.04;
+            }
+          }
+          if (a.fx == null) { a.vx -= fx; a.vy -= fy; }
+          if (b.fx == null) { b.vx += fx; b.vy += fy; }
+        }
       }
+
+      // 同标签轻弹簧
       for (const l of links) {
-        let dx = l.t.x - l.s.x, dy = l.t.y - l.s.y; let d = Math.hypot(dx, dy) || 0.01;
-        const f = (d - l.dist) * l.k; const fx = (dx / d) * f, fy = (dy / d) * f;
+        if (!l.tag) continue;
+        const dx = l.t.x - l.s.x, dy = l.t.y - l.s.y;
+        const d = Math.hypot(dx, dy) || 0.01;
+        const f = (d - l.dist) * l.k;
+        const fx = (dx / d) * f, fy = (dy / d) * f;
         if (l.s.fx == null) { l.s.vx += fx; l.s.vy += fy; }
         if (l.t.fx == null) { l.t.vx -= fx; l.t.vy -= fy; }
       }
+
+      // 椭圆轨道回拉 + 边界约束
+      const padTop = nh / 2 + (isCompact ? 26 : 36);
+      const padBot = lblY + lineStep + 10;
       for (const n of nodes) {
         if (n.fx != null) { n.x = n.fx; n.y = n.fy; n.vx = n.vy = 0; continue; }
-        n.vx += (cx - n.x) * 0.0012; n.vy += (cy - n.y) * 0.0012;
-        n.vx *= 0.86; n.vy *= 0.86; n.x += n.vx; n.y += n.vy;
-        const padX = Math.max(n.r + 6, 66);                    // 留出居中标签的半宽,别让文字被容器裁掉
+        const ang = Math.atan2(n.y - cy, n.x - cx);
+        const tx = cx + Math.cos(ang) * Rx * n.band;
+        const ty = cy + Math.sin(ang) * Ry * n.band;
+        n.vx += (tx - n.x) * 0.028;
+        n.vy += (ty - n.y) * 0.028;
+        n.vx *= 0.8; n.vy *= 0.8;
+        n.x += n.vx; n.y += n.vy;
+        const padX = n.hx + (isCompact ? 8 : 14);
         n.x = Math.max(padX, Math.min(W - padX, n.x));
-        n.y = Math.max(n.r + 10, Math.min(H - n.r - 58, n.y)); // 底部留两行标题的高度
+        n.y = Math.max(padTop, Math.min(H - padBot, n.y));
       }
     }
 
     // ── 建 DOM(SVG createElementNS + textContent,user 数据不进 innerHTML) ──
+    const edgeLayer = document.createElementNS(SVGNS, 'g');
+    const nodeLayer = document.createElementNS(SVGNS, 'g');
+    svg.append(edgeLayer, nodeLayer);
+
     links.forEach(l => {
       const e = document.createElementNS(SVGNS, 'line');
       e.setAttribute('class', 'sc-edge' + (l.tag ? ' tag' : ''));
-      l.el = e; svg.appendChild(e);
+      l.el = e; edgeLayer.appendChild(e);
     });
     function svgText(cls, y, txt) {
-      const t = document.createElementNS(SVGNS, 'text');
-      t.setAttribute('class', cls); t.setAttribute('y', y); t.textContent = txt;
-      return t;
+      const el = document.createElementNS(SVGNS, 'text');
+      el.setAttribute('class', cls); el.setAttribute('y', y); el.textContent = txt;
+      return el;
     }
-    // 标题拆成最多两行(CJK 按 2 个单位宽),两行还放不下才加省略号
-    function splitLabel(str, unitsPerLine = 22, maxLines = 2) {
-      const width = ch => (ch.charCodeAt(0) > 0x2e80 ? 2 : 1);
-      const chars = [...str];
-      const lines = [];
-      let i = 0;
-      while (i < chars.length && lines.length < maxLines) {
-        let line = '', used = 0;
-        while (i < chars.length && used + width(chars[i]) <= unitsPerLine) {
-          line += chars[i]; used += width(chars[i]); i++;
-        }
-        lines.push(line);
+
+    let activeNode = null;
+    function setHover(targetNode) {
+      if (activeNode === targetNode) return;
+      if (activeNode) {
+        activeNode.el.classList.remove('is-hot');
+        activeNode.edges.forEach(l => {
+          l.el.classList.remove('hot');
+          const other = l.s === activeNode ? l.t : l.s;
+          if (other && other.el) other.el.classList.remove('is-neighbor');
+        });
       }
-      if (i < chars.length && lines.length) lines[lines.length - 1] = lines[lines.length - 1].replace(/[\s,·(（-]+$/, '') + '…';
-      return lines;
+      activeNode = targetNode || null;
+      svg.classList.toggle('has-hover', !!activeNode);
+      if (activeNode) {
+        activeNode.el.classList.add('is-hot');
+        activeNode.edges.forEach(l => {
+          l.el.classList.add('hot');
+          const other = l.s === activeNode ? l.t : l.s;
+          if (other && other.el) other.el.classList.add('is-neighbor');
+        });
+      }
     }
+    svg.addEventListener('mouseleave', () => setHover(null));
+
+    let justOpenedAt = 0;
     nodes.forEach(n => {
       const g = document.createElementNS(SVGNS, 'g');
       g.setAttribute('class', 'sc-node' + (n.center ? ' center' : ''));
-      const disc = document.createElementNS(SVGNS, 'circle');
-      disc.setAttribute('class', 'disc'); disc.setAttribute('r', n.r);
-      g.appendChild(disc);
       if (n.center) {
+        const haloOuter = document.createElementNS(SVGNS, 'circle');
+        haloOuter.setAttribute('class', 'disc-halo-outer'); haloOuter.setAttribute('r', centerR + 17);
+        g.appendChild(haloOuter);
+        const halo = document.createElementNS(SVGNS, 'circle');
+        halo.setAttribute('class', 'disc-halo'); halo.setAttribute('r', centerR + 8);
+        g.appendChild(halo);
+        const disc = document.createElementNS(SVGNS, 'circle');
+        disc.setAttribute('class', 'disc'); disc.setAttribute('r', centerR);
+        g.appendChild(disc);
         const av = safeImg(state.profile.avatar);
         if (av) {
           const im = document.createElementNS(SVGNS, 'image');
-          im.setAttribute('class', 'pic'); im.setAttribute('href', av);
-          im.setAttribute('x', -n.r); im.setAttribute('y', -n.r);
-          im.setAttribute('width', n.r * 2); im.setAttribute('height', n.r * 2);
+          im.setAttribute('href', av);
+          im.setAttribute('x', -centerR); im.setAttribute('y', -centerR);
+          im.setAttribute('width', centerR * 2); im.setAttribute('height', centerR * 2);
           im.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+          im.setAttribute('clip-path', `url(#${uid}-cc)`);
           g.appendChild(im);
-          g.appendChild(svgText('name below', n.r + 18, getDisplayName()));
+          const rim = document.createElementNS(SVGNS, 'circle');
+          rim.setAttribute('class', 'disc'); rim.setAttribute('r', centerR);
+          rim.setAttribute('style', 'fill:none;pointer-events:none;');
+          g.appendChild(rim);
+          g.appendChild(svgText('name below', centerR + 19, getDisplayName()));
         } else {
-          g.appendChild(svgText('name', -1, (getDisplayName() || '我')));
+          g.appendChild(svgText('name', -1, getDisplayName() || '我'));
           g.appendChild(svgText('sub', 14, 'PORTFOLIO'));
         }
       } else {
+        g.setAttribute('tabindex', '0');
+        g.setAttribute('role', 'button');
+        g.setAttribute('aria-label', n.p.title || 'Project');
+        g.dataset.nodeProj = n.p.id;
+
+        const visual = document.createElementNS(SVGNS, 'g');
+        visual.setAttribute('class', 'sc-visual');
+
+        const ring = document.createElementNS(SVGNS, 'rect');
+        ring.setAttribute('class', 'ring');
+        ring.setAttribute('x', -nw / 2 - 4); ring.setAttribute('y', -nh / 2 - 4);
+        ring.setAttribute('width', nw + 8); ring.setAttribute('height', nh + 8);
+        ring.setAttribute('rx', nrx + 3); ring.setAttribute('ry', nrx + 3);
+        visual.appendChild(ring);
+
+        const bg = document.createElementNS(SVGNS, 'rect');
+        bg.setAttribute('class', 'card-bg');
+        bg.setAttribute('x', -nw / 2); bg.setAttribute('y', -nh / 2);
+        bg.setAttribute('width', nw); bg.setAttribute('height', nh);
+        bg.setAttribute('rx', nrx); bg.setAttribute('ry', nrx);
+        visual.appendChild(bg);
+
         const img = safeImg(n.p.image);
         if (img) {
           const im = document.createElementNS(SVGNS, 'image');
-          im.setAttribute('class', 'pic'); im.setAttribute('href', img);
-          im.setAttribute('x', -n.r); im.setAttribute('y', -n.r);
-          im.setAttribute('width', n.r * 2); im.setAttribute('height', n.r * 2);
+          im.setAttribute('href', img);
+          im.setAttribute('x', -nw / 2); im.setAttribute('y', -nh / 2);
+          im.setAttribute('width', nw); im.setAttribute('height', nh);
           im.setAttribute('preserveAspectRatio', 'xMidYMid slice');
-          g.appendChild(im);
+          im.setAttribute('clip-path', `url(#${uid}-rc)`);
+          visual.appendChild(im);
         } else {
           const ph = document.createElementNS(SVGNS, 'circle');
-          ph.setAttribute('class', 'ph'); ph.setAttribute('r', n.r * 0.42);
-          g.appendChild(ph);
+          ph.setAttribute('class', 'ph-ring'); ph.setAttribute('r', nh * 0.24);
+          const pd = document.createElementNS(SVGNS, 'circle');
+          pd.setAttribute('class', 'ph-dot'); pd.setAttribute('r', 2.5);
+          visual.append(ph, pd);
         }
-        const ring = document.createElementNS(SVGNS, 'circle');
-        ring.setAttribute('class', 'ring'); ring.setAttribute('r', n.r + 5);
-        g.appendChild(ring);
-        g.appendChild(svgText('cat', n.r + 16, (tagLabel((n.p.tags || [])[0]) || 'WORK')));
-        splitLabel(n.p.title || '').forEach((ln, li) =>
-          g.appendChild(svgText('label', n.r + 32 + li * 15, ln)));
+
+        const frame = document.createElementNS(SVGNS, 'rect');
+        frame.setAttribute('class', 'card-frame');
+        frame.setAttribute('x', -nw / 2); frame.setAttribute('y', -nh / 2);
+        frame.setAttribute('width', nw); frame.setAttribute('height', nh);
+        frame.setAttribute('rx', nrx); frame.setAttribute('ry', nrx);
+        visual.appendChild(frame);
+        g.appendChild(visual);
+
+        const catTxt = tagLabel((n.p.tags || [])[0]) || (EN() ? 'Work' : '作品');
+        g.appendChild(svgText('cat', catY, catTxt.length > 18 ? catTxt.slice(0, 17) + '…' : catTxt));
+        n.lines.forEach((ln, li) =>
+          g.appendChild(svgText('label', lblY + li * lineStep, ln)));
+
         const tip = document.createElementNS(SVGNS, 'title');
         tip.textContent = n.p.title || '';
         g.appendChild(tip);
-        g.addEventListener('mouseenter', () => n.edges.forEach(l => l.el.classList.add('hot')));
-        g.addEventListener('mouseleave', () => n.edges.forEach(l => l.el.classList.remove('hot')));
+
+        g.addEventListener('mouseenter', () => setHover(n));
+        g.addEventListener('mouseleave', () => { if (activeNode === n) setHover(null); });
+        g.addEventListener('focus', () => setHover(n));
+        g.addEventListener('blur', () => { if (activeNode === n) setHover(null); });
+        g.addEventListener('click', () => {
+          if (moved || Date.now() - justOpenedAt < 400) return;
+          justOpenedAt = Date.now();
+          openDetail(n.p.id);
+        });
+        g.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDetail(n.p.id); }
+        });
       }
-      n.el = g; svg.appendChild(g);
+      n.el = g; nodeLayer.appendChild(g);
     });
 
     function paint() {
@@ -2487,7 +3431,6 @@ body.is-previewing { padding-top: 52px; }
     }
 
     // ── 拖拽 / 点击:用位移阈值区分(几乎没动=点击开详情,移动超 5px=拖拽)──
-    // 触屏(粗指针)不拖节点:拖拽会跟页面滚动打架,点按只当点击
     const coarse = window.matchMedia && matchMedia('(pointer: coarse)').matches;
     let drag = null, downX = 0, downY = 0, moved = false;
     svg.addEventListener('pointerdown', e => {
@@ -2503,26 +3446,36 @@ body.is-previewing { padding-top: 52px; }
     svg.addEventListener('pointermove', e => {
       if (!drag) return;
       if (Math.hypot(e.clientX - downX, e.clientY - downY) > 5) moved = true;
-      if (coarse) return;               // 触屏:手指移动是页面滚动,不动节点
+      if (coarse) return;
       const r = svg.getBoundingClientRect();
       drag.fx = e.clientX - r.left; drag.fy = e.clientY - r.top; startLoop();
     });
     svg.addEventListener('pointerup', () => {
       if (!drag) return;
       const n = drag; if (!coarse) { n.fx = n.fy = null; } drag = null;
-      if (!moved) openDetail(n.p.id);   // 几乎没动 = 点击,打开该项目详情
+      if (!moved) { justOpenedAt = Date.now(); openDetail(n.p.id); }
     });
     svg.addEventListener('pointercancel', () => { if (drag) { drag.fx = drag.fy = null; drag = null; } });
 
-    // ── 窗口缩放:更新尺寸与中心,重新收敛 ──
+    // ── 窗口/容器缩放:更新尺寸与中心,重新收敛 ──
     const onResize = () => {
-      W = stage.clientWidth || W; H = stage.clientHeight || H; cx = W / 2; cy = H / 2;
+      const nextW = stage.clientWidth || W;
+      const nextH = stage.clientHeight || H;
+      if (nextW === W && nextH === H) return;
+      W = nextW; H = nextH;
+      calcMetrics();
       svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-      center.fx = cx; center.fy = cy; startLoop();
+      syncBackdrop();
+      center.fx = cx; center.fy = cy;
+      startLoop();
     };
     window.addEventListener('resize', onResize);
-    // 本次会话实例:teardown 或下一次渲染会把 studioConstel 换掉,旧闭包据此自停,绝不空引用
-    const ctx = { raf: 0, onResize };
+    let ro = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(onResize);
+      ro.observe(stage);
+    }
+    const ctx = { raf: 0, onResize, ro };
     studioConstel = ctx;
 
     // ── 主循环:实例失效/无连接/切主题/切 tab 即自停;静止后停转省电,交互再唤醒 ──
@@ -2533,7 +3486,7 @@ body.is-previewing { padding-top: 52px; }
         running = false; return;
       }
       step(); paint(); settle++;
-      if (settle > 900 && !drag) { running = false; return; }
+      if (settle > 240 && !drag) { running = false; return; }
       ctx.raf = requestAnimationFrame(frame);
     }
     function startLoop() {
@@ -2543,7 +3496,7 @@ body.is-previewing { padding-top: 52px; }
     }
 
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    for (let i = 0; i < 60; i++) step();   // 先预热,首帧不至于乱飞
+    for (let i = 0; i < 160; i++) step();   // 充分预热,首帧即舒展落位
     paint();
     startLoop();
   }
