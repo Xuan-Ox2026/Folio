@@ -3518,7 +3518,9 @@ body.is-previewing { padding-top: 52px; }
   $('bar-copy-link').onclick = () => {
     const slug = ownSlug();
     if (!slug) return;
-    const url = window.location.origin + '/' + slug;
+    // 分享链接固定用自定义主域名;本地调试(localhost/127.0.0.1)仍用当前地址
+    const isLocal = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+    const url = (isLocal ? location.origin : 'https://folio.demogorgon.cn') + '/' + slug;
     navigator.clipboard.writeText(url).then(
       () => toast('链接已复制 · ' + url),
       () => { prompt('复制下面的链接:', url); }
