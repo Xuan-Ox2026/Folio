@@ -222,12 +222,32 @@ button.is-loading { pointer-events: none; }
   border-color: rgba(232, 200, 114, 0.65);
 }
 
-.preview-gallery { background: #fff; height: 100%; display: grid; grid-template-rows: 1fr auto; padding: 0; }
-.preview-gallery .pg-img { background: linear-gradient(135deg, #e8e6e0 0%, #c9c5b8 100%); position: relative; }
-.preview-gallery .pg-img::after { content: ''; position: absolute; top: 30%; left: 25%; width: 50%; height: 40%; background: rgba(255,255,255,0.4); border-radius: 50%; filter: blur(20px); }
-.preview-gallery .pg-foot { padding: 12px 14px; display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid #f0f0f0; }
-.preview-gallery .pg-foot .name { font-family: 'Cormorant Garamond', serif; font-size: 17px; font-weight: 400; color: #1a1a1a; letter-spacing: 0.02em; }
-.preview-gallery .pg-foot .n { font-family: 'DM Mono', monospace; font-size: 9px; color: #999; letter-spacing: 0.1em; }
+.preview-gallery {
+  background: #fcfcfb; height: 100%; padding: 14px 14px 0;
+  display: grid; grid-template-rows: 1fr auto; gap: 10px;
+}
+.preview-gallery .pg-img {
+  background: linear-gradient(135deg, #eae7e0 0%, #d2cdc1 100%);
+  position: relative;
+  border: 6px solid #fff;
+  outline: 1px solid rgba(23, 22, 20, 0.12);
+  box-shadow: 0 3px 10px rgba(23, 22, 20, 0.05);
+}
+.preview-gallery .pg-img::after {
+  content: ''; position: absolute; top: 26%; left: 22%; width: 56%; height: 46%;
+  background: rgba(255, 255, 255, 0.45); border-radius: 50%; filter: blur(18px);
+}
+.preview-gallery .pg-foot {
+  padding: 6px 2px 11px; display: flex; justify-content: space-between; align-items: baseline;
+  border-top: 1px solid rgba(23, 22, 20, 0.09);
+}
+.preview-gallery .pg-foot .name {
+  font-family: 'Cormorant Garamond', serif; font-size: 16px; font-weight: 500;
+  color: #171614; letter-spacing: 0.01em;
+}
+.preview-gallery .pg-foot .n {
+  font-family: 'DM Mono', monospace; font-size: 9px; color: #66625a; letter-spacing: 0.1em;
+}
 
 .preview-warm { background: #f3eadb; padding: 16px; height: 100%; display: flex; flex-direction: column; gap: 8px; }
 .preview-warm .pw-top { display: flex; align-items: center; gap: 10px; }
@@ -746,7 +766,8 @@ body[data-theme="studio"] .lang-toggle {
 body[data-theme="studio"] .studio-top {
   display: flex; justify-content: space-between; align-items: center; gap: 1.5rem;
   padding: 22px 0 16px;
-  padding-right: max(0px, calc(var(--adminbar-w, 0px) - (100vw - 100%) / 2));
+  /* +24px 留缝:100vw 含滚动条,算出的边距偏大,不加会和右上角登录按钮贴在一起 */
+  padding-right: max(0px, calc(var(--adminbar-w, 0px) - (100vw - 100%) / 2 + 24px));
   border-bottom: 1px solid var(--st-rule);
 }
 .studio-top .logo {
@@ -1322,121 +1343,387 @@ body[data-theme="studio"] .about-panel .btn-danger:hover { background: rgba(240,
 }
 
 /* ============================================================
-   STYLE 3: MINIMALIST GALLERY
+   STYLE 3: MINIMALIST GALLERY (WHITE-CUBE EXHIBITION)
    ============================================================ */
-body[data-theme="gallery"] { background: #ffffff; color: #1a1a1a; font-family: 'Cormorant Garamond', 'Noto Serif SC', serif; font-weight: 400; }
-body[data-theme="gallery"] .adminbar { color: #b0b0b0; font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; }
-body[data-theme="gallery"] .adminbar button { font-family: inherit; font-size: 10px; }
-body[data-theme="gallery"] .adminbar button:hover { color: #1a1a1a; }
+body[data-theme="gallery"] {
+  --gal-bg: #fcfcfb;
+  --gal-wall: #ffffff;
+  --gal-surface: #f4f2ed;
+  --gal-ink: #171614;
+  --gal-body: #3e3b36;
+  --gal-muted: #66625a;
+  --gal-rule: rgba(23, 22, 20, 0.10);
+  --gal-rule-strong: rgba(23, 22, 20, 0.22);
+  background: var(--gal-bg);
+  color: var(--gal-ink);
+  font-family: 'Cormorant Garamond', 'Noto Serif SC', serif;
+  font-weight: 400;
+}
+body[data-theme="gallery"] .adminbar {
+  color: var(--gal-muted);
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+body[data-theme="gallery"] .adminbar button { font-family: inherit; font-size: 11px; }
+body[data-theme="gallery"] .adminbar button:hover {
+  color: var(--gal-ink);
+  background: rgba(23, 22, 20, 0.05);
+}
 
-.gal-frame { padding: 0; max-width: none; }
+.gal-page {
+  min-height: 100vh;
+  background: var(--gal-bg);
+}
+.gal-frame {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2.5rem;
+  overflow-x: clip;
+}
 
-/* ── 始终置顶导航:品牌 + Works/About/Contact(左对齐,把右上角让给 adminbar,不打架)── */
+/* ── 置顶画廊导航:对齐 1200px 内容轴,右侧留给固定 adminbar ── */
 .gal-nav {
   position: sticky; top: 0; z-index: 40;
-  display: flex; align-items: center; gap: 24px 40px; flex-wrap: wrap;
-  padding: 17px 60px;
-  background: rgba(252,252,250,0.82);
+  background: rgba(252, 252, 251, 0.88);
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid #ececea;
+  border-bottom: 1px solid var(--gal-rule);
+  overflow-x: clip;
 }
-.gal-nav .brand { font-family: 'Cormorant Garamond', 'Noto Serif SC', serif; font-size: 20px; letter-spacing: 0.01em; color: #1a1a1a; cursor: pointer; display: flex; align-items: center; }
-.gal-nav .brand .dot { width: 5px; height: 5px; border-radius: 50%; background: #1a1a1a; margin-right: 10px; }
-.gal-nav .links { display: flex; align-items: center; gap: 26px; }
-.gal-nav .links button, .gal-nav .links a {
-  font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
-  color: #9a9a96; padding: 4px 0; border-bottom: 1px solid transparent; cursor: pointer;
+body.is-previewing .gal-nav { top: 52px; }
+.gal-nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 15px 2.5rem;
+  padding-right: max(2.5rem, calc(var(--adminbar-w, 0px) - max(0px, (100vw - 1200px) / 2) + 24px));
+  display: flex; align-items: center; gap: 14px 36px; flex-wrap: wrap;
 }
-.gal-nav .links button:hover, .gal-nav .links a:hover { color: #1a1a1a; }
-.gal-nav .links button.active { color: #1a1a1a; border-bottom-color: #1a1a1a; }
-.gal-nav .links a.contact { color: #1a1a1a; }
+.gal-nav .brand {
+  font-family: 'Cormorant Garamond', 'Noto Serif SC', serif;
+  font-size: 21px; font-weight: 500; letter-spacing: 0.01em;
+  color: var(--gal-ink); cursor: pointer;
+  display: inline-flex; align-items: center; min-width: 0;
+}
+.gal-nav .brand .dot {
+  width: 5px; height: 5px; flex: none; border-radius: 50%;
+  background: var(--gal-ink); margin-right: 10px;
+}
+.gal-nav .brand .brand-name {
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.gal-nav .links { display: flex; align-items: center; gap: 24px; }
+.gal-nav .links button,
+.gal-nav .links a {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--gal-muted); padding: 4px 0;
+  border-bottom: 1px solid transparent; cursor: pointer;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+.gal-nav .links button:hover,
+.gal-nav .links a:hover { color: var(--gal-ink); }
+.gal-nav .links button.active {
+  color: var(--gal-ink);
+  border-bottom-color: var(--gal-ink);
+}
+.gal-nav .links a.contact { color: var(--gal-ink); }
 
-/* ── Hero:克制高度,让作品露头;大号衬线名 + 斜体一句话 + 一张竖图 ── */
-.gal-hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center; padding: 70px 60px 60px; }
-.gal-hero .marker { font-family: 'DM Mono', monospace; font-size: 10px; color: #b0b0b0; letter-spacing: 0.22em; text-transform: uppercase; margin-bottom: 1.6rem; }
+/* ── Hero:展墙主标题 + 精致装裱小画框头像,首屏直出作品第一排 ── */
+.gal-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 186px;
+  gap: 3.25rem;
+  align-items: center;
+  padding: 36px 0 32px;
+}
+.gal-hero .left { min-width: 0; }
+.gal-hero .marker {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; color: var(--gal-muted);
+  letter-spacing: 0.18em; text-transform: uppercase;
+  margin-bottom: 0.9rem;
+}
+.gal-hero .marker::before {
+  content: ''; width: 18px; height: 1px; background: var(--gal-rule-strong);
+}
 .gal-hero h1 {
   font-family: 'Cormorant Garamond', 'Noto Serif SC', serif;
-  font-weight: 400; font-size: clamp(52px, 8vw, 108px);
-  line-height: 0.98; letter-spacing: -0.015em; color: #1a1a1a; margin-bottom: 1.4rem;
+  font-weight: 400; font-size: clamp(46px, 6vw, 76px);
+  line-height: 0.98; letter-spacing: -0.02em;
+  color: var(--gal-ink); margin-bottom: 0.85rem;
+  overflow-wrap: break-word;
 }
 .gal-hero h1 em { font-style: italic; font-weight: 400; }
 .gal-hero .deck {
   font-family: 'Cormorant Garamond', 'Noto Serif SC', serif;
-  font-weight: 400; font-size: 20px; font-style: italic;
-  line-height: 1.5; color: #555; max-width: 34ch;
+  font-weight: 400; font-size: clamp(18px, 1.8vw, 22px); font-style: italic;
+  line-height: 1.48; color: var(--gal-body); max-width: 44ch;
 }
-.gal-hero .right { display: flex; justify-content: flex-end; }
-.gal-hero .portrait { width: 100%; max-width: 380px; aspect-ratio: 3/4; background: #ece9e2; overflow: hidden; }
-.gal-hero .portrait img { width: 100%; height: 100%; object-fit: cover; }
+.gal-hero .right {
+  display: flex; flex-direction: column; align-items: stretch;
+}
+.gal-hero .portrait-mat {
+  width: 100%;
+  padding: 9px;
+  background: var(--gal-wall);
+  border: 1px solid rgba(23, 22, 20, 0.13);
+  box-shadow: 0 1px 3px rgba(23, 22, 20, 0.04), 0 10px 26px rgba(23, 22, 20, 0.05);
+}
+.gal-hero .portrait {
+  width: 100%; aspect-ratio: 4/5;
+  background: var(--gal-surface);
+  overflow: hidden;
+  border: 1px solid rgba(23, 22, 20, 0.05);
+}
+.gal-hero .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .gal-hero .portrait.geo { display: flex; align-items: center; justify-content: center; }
-.gal-hero .portrait.geo svg { width: 64%; height: 64%; }
+.gal-hero .portrait.geo svg { width: 78%; height: 78%; }
+.gal-hero .portrait-plate {
+  margin-top: 8px; padding: 0 2px;
+  display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem;
+  font-family: 'DM Mono', monospace; font-size: 11px;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--gal-muted); font-variant-numeric: tabular-nums;
+}
 
-/* ── 区块标题:Selected Works + 序号区间(001 — 0NN)── */
-.gal-section { padding: 34px 60px 24px; display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid #ececea; }
-.gal-section .title { font-family: 'DM Mono', monospace; font-size: 11px; color: #1a1a1a; letter-spacing: 0.22em; text-transform: uppercase; }
-.gal-section .count { font-family: 'DM Mono', monospace; font-size: 10px; color: #b0b0b0; letter-spacing: 0.18em; }
+/* ── 展厅目录栏:Selected Works + 细线 + 编目区间 ── */
+.gal-section {
+  padding: 22px 0 14px;
+  display: flex; align-items: center; gap: 1rem;
+  border-top: 1px solid var(--gal-rule);
+}
+.gal-section .title {
+  font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 500;
+  color: var(--gal-ink); letter-spacing: 0.2em; text-transform: uppercase;
+  white-space: nowrap;
+}
+.gal-section .line { flex: 1; height: 1px; background: var(--gal-rule); min-width: 16px; }
+.gal-section .count {
+  font-family: 'DM Mono', monospace; font-size: 11px;
+  color: var(--gal-muted); letter-spacing: 0.14em;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
 
-.gal-tools { display: flex; gap: 1.5rem; padding: 0 60px 48px; align-items: flex-start; flex-wrap: wrap; }
-.gal-tools .chip { font-family: 'DM Mono', monospace; font-size: 10px; color: #b0b0b0; letter-spacing: 0.16em; text-transform: uppercase; padding: 2px 0; border-bottom: 1px solid transparent; }
-.gal-tools .chip:hover { color: #1a1a1a; }
-.gal-tools .chip.active { color: #1a1a1a; border-bottom-color: #1a1a1a; }
-.gal-tools .add-btn { margin-left: auto; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 18px; color: #1a1a1a; padding-bottom: 2px; border-bottom: 1px solid #1a1a1a; }
-.gal-tools .add-btn:hover { color: #999; border-bottom-color: #999; }
+/* ── 筛选栏:小型大写等宽文字链 + 清晰展开计数按钮 ── */
+.gal-tools {
+  display: flex; gap: 0.75rem 1rem; padding: 0 0 28px;
+  align-items: flex-start; flex-wrap: nowrap;
+}
+body[data-theme="gallery"] .gal-tools .tag-chips { --chip-gap: 0.5rem 1.35rem; }
+.gal-tools .chip {
+  display: inline-flex; align-items: center; height: 28px;
+  font-family: 'DM Mono', monospace; font-size: 11.5px; font-weight: 400;
+  color: var(--gal-muted); letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 0 0 2px; border-bottom: 1.5px solid transparent;
+  white-space: nowrap; cursor: pointer;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+.gal-tools .chip:hover { color: var(--gal-ink); }
+.gal-tools .chip.active {
+  color: var(--gal-ink);
+  border-bottom-color: var(--gal-ink);
+  font-weight: 500;
+}
+body[data-theme="gallery"] .gal-tools .tag-toggle {
+  flex: none; align-self: flex-start;
+  height: 28px; min-width: 42px; padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--gal-rule-strong);
+  background: var(--gal-surface);
+  color: var(--gal-ink); opacity: 1;
+  font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 400;
+  letter-spacing: 0.04em; line-height: 1;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+body[data-theme="gallery"] .gal-tools .tag-toggle:hover {
+  background: var(--gal-ink); color: var(--gal-wall); border-color: var(--gal-ink);
+}
+.gal-tools .add-btn {
+  margin-left: auto; flex: none;
+  display: inline-flex; align-items: center; height: 28px; padding: 0 13px;
+  font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--gal-ink); background: transparent;
+  border: 1px solid var(--gal-ink); border-radius: 999px;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+.gal-tools .add-btn:hover { background: var(--gal-ink); color: var(--gal-wall); }
 
-/* ── 开篇大图(第一个作品当杂志开篇)── */
-.gal-feature { padding: 0 60px 88px; cursor: pointer; }
-.gal-feature-img { width: 100%; aspect-ratio: 16/10; background: #ece9e2; overflow: hidden; }
-.gal-feature-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.65s cubic-bezier(.2,.7,.2,1), filter 0.4s ease; }
-.gal-feature:hover .gal-feature-img img { transform: scale(1.025); filter: brightness(0.94); }
-.gal-feature-img.empty { display: flex; align-items: center; justify-content: center; }
-.gal-feature-img.empty .ph { width: 120px; height: 120px; border: 1px solid #d0cdc4; border-radius: 50%; }
-.gal-feature-body { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; margin-top: 22px; }
-.gal-feature-body h2 { font-family: 'Cormorant Garamond', 'Noto Serif SC', serif; font-weight: 400; font-size: clamp(30px, 4vw, 46px); line-height: 1.05; letter-spacing: -0.01em; }
-.gal-feature:hover .gal-feature-body h2 { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
-.gal-feature-body .meta { font-family: 'DM Mono', monospace; font-size: 10px; color: #9a9a96; letter-spacing: 0.16em; text-transform: uppercase; text-align: right; white-space: nowrap; }
-.gal-feature-body .meta .n { display: block; color: #c8c5bd; margin-bottom: 6px; }
+/* ── 展墙作品网格:平齐挂画、16:10 原生横幅、桌面 3 列 / 平板 2 列 / 移动 1 列 ── */
+.gal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 44px 30px;
+  padding: 0 0 76px;
+  align-items: start;
+}
+.gal-card {
+  cursor: pointer;
+  min-width: 0;
+  display: flex; flex-direction: column;
+}
+.gal-card-mat {
+  padding: 8px;
+  background: var(--gal-wall);
+  border: 1px solid rgba(23, 22, 20, 0.10);
+  box-shadow: 0 1px 2px rgba(23, 22, 20, 0.03), 0 6px 18px rgba(23, 22, 20, 0.035);
+  transition: transform 0.28s cubic-bezier(.2, .7, .2, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+}
+.gal-card:hover .gal-card-mat {
+  transform: translateY(-3px);
+  border-color: rgba(23, 22, 20, 0.22);
+  box-shadow: 0 4px 10px rgba(23, 22, 20, 0.05), 0 14px 30px rgba(23, 22, 20, 0.08);
+}
+.gal-card-img {
+  width: 100%;
+  aspect-ratio: 16/10;
+  background: var(--gal-surface);
+  overflow: hidden;
+  position: relative;
+  border: 1px solid rgba(23, 22, 20, 0.05);
+}
+.gal-card-img img {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+  transition: transform 0.55s cubic-bezier(.2, .7, .2, 1);
+}
+.gal-card:hover .gal-card-img img { transform: scale(1.028); }
+.gal-card-img.empty {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+}
+.gal-card-img.empty .ph {
+  width: 44px; height: 44px; border: 1px solid rgba(23, 22, 20, 0.18); border-radius: 50%;
+}
+.gal-card-img.empty .ph-label {
+  font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--gal-muted);
+}
 
-/* ── 其余作品:双列错位编辑网格(右列下移做韵律,比例 4:5/3:4/1:1 循环)── */
-.gal-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 64px 56px; padding: 0 60px 110px; align-items: start; }
-.gal-grid .gal-card:nth-child(2n) { margin-top: 84px; }
-.gal-card { cursor: pointer; }
-.gal-card-img { background: #ece9e2; overflow: hidden; margin-bottom: 18px; aspect-ratio: 4/5; }
-.gal-card.ar-mid .gal-card-img { aspect-ratio: 3/4; }
-.gal-card.ar-sq  .gal-card-img { aspect-ratio: 1/1; }
-.gal-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.65s cubic-bezier(.2,.7,.2,1), filter 0.4s ease; }
-.gal-card:hover .gal-card-img img { transform: scale(1.03); filter: brightness(0.94); }
-.gal-card-img.empty { display: flex; align-items: center; justify-content: center; }
-.gal-card-img.empty .ph { width: 46%; height: 46%; border: 1px solid #d0cdc4; border-radius: 50%; }
-.gal-card-body { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
-.gal-card-body .left h3 { font-family: 'Cormorant Garamond', 'Noto Serif SC', serif; font-weight: 400; font-size: 26px; line-height: 1.12; letter-spacing: -0.01em; color: #1a1a1a; margin-bottom: 5px; }
-.gal-card:hover .gal-card-body .left h3 { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-.gal-card-body .left .cat { font-family: 'DM Mono', monospace; font-size: 9px; color: #b0b0b0; letter-spacing: 0.2em; text-transform: uppercase; }
-.gal-card-body .num { font-family: 'DM Mono', monospace; font-size: 10px; color: #b0b0b0; letter-spacing: 0.16em; white-space: nowrap; }
+/* ── 展签(Exhibition Label)── */
+.gal-card-body {
+  margin-top: 14px;
+  padding: 0 2px;
+  min-width: 0;
+}
+.gal-card-meta {
+  display: flex; align-items: baseline; gap: 0.45rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; line-height: 1.4;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--gal-muted);
+  min-width: 0;
+}
+.gal-card-meta .num {
+  flex: none; font-variant-numeric: tabular-nums; color: var(--gal-muted);
+}
+.gal-card-meta .sep { flex: none; color: rgba(23, 22, 20, 0.32); }
+.gal-card-meta .cat {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.gal-card-body h3 {
+  margin-top: 5px;
+  font-family: 'Cormorant Garamond', 'Noto Serif SC', serif;
+  font-weight: 500; font-size: 21px;
+  line-height: 1.26; letter-spacing: -0.01em;
+  color: var(--gal-ink);
+  overflow-wrap: break-word;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  transition: color 0.18s ease;
+}
+.gal-card:hover .gal-card-body h3 {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgba(23, 22, 20, 0.45);
+}
 
-.gal-empty { text-align: center; padding: 6rem 1rem; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 22px; color: #b0b0b0; }
+.gal-empty {
+  text-align: center; padding: 5.5rem 1rem;
+  font-family: 'Cormorant Garamond', 'Noto Serif SC', serif;
+  font-style: italic; font-size: 22px; color: var(--gal-muted);
+}
 
-.gal-footer { padding: 54px 60px; border-top: 1px solid #ececea; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2rem; align-items: baseline; }
-.gal-footer .socials { display: flex; gap: 2rem; flex-wrap: wrap; }
-.gal-footer .socials a { font-family: 'DM Mono', monospace; font-size: 10px; color: #1a1a1a; letter-spacing: 0.18em; text-transform: uppercase; border-bottom: 1px solid transparent; }
-.gal-footer .socials a:hover { border-bottom-color: #1a1a1a; }
-.gal-footer .copy { font-family: 'DM Mono', monospace; font-size: 10px; color: #b0b0b0; letter-spacing: 0.16em; }
+.gal-footer {
+  padding: 36px 0 64px;
+  border-top: 1px solid var(--gal-rule);
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1.25rem 2rem;
+  align-items: baseline;
+}
+.gal-footer .socials { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+.gal-footer .socials a {
+  font-family: 'DM Mono', monospace; font-size: 11px;
+  color: var(--gal-ink); letter-spacing: 0.14em; text-transform: uppercase;
+  padding-bottom: 2px; border-bottom: 1px solid rgba(23, 22, 20, 0.25);
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+.gal-footer .socials a:hover { border-bottom-color: var(--gal-ink); }
+.gal-footer .copy {
+  font-family: 'DM Mono', monospace; font-size: 11px;
+  color: var(--gal-muted); letter-spacing: 0.12em; text-transform: uppercase;
+}
 
-body[data-theme="gallery"] .about-panel { max-width: 760px; padding: 56px 60px 90px; }
-body[data-theme="gallery"] .about-panel h2 { margin-bottom: 1.6rem; }
+body[data-theme="gallery"] .about-panel {
+  max-width: 720px; padding: 3rem 0 5rem; margin: 0;
+}
+body[data-theme="gallery"] .about-panel h2 { margin-bottom: 1.5rem; }
+body[data-theme="gallery"] .about-panel .about-bio {
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 15.5px; line-height: 1.82; color: var(--gal-body);
+}
+body[data-theme="gallery"] .about-panel .about-contact-label {
+  font-family: 'DM Mono', monospace; font-size: 11px; color: var(--gal-muted); opacity: 1;
+}
+body[data-theme="gallery"] .about-panel .about-contact-list a {
+  font-family: 'Inter', -apple-system, sans-serif; font-size: 14px; color: var(--gal-ink);
+}
 
-@media (max-width: 720px) {
-  .gal-nav { padding: 13px 24px; gap: 22px; }
-  .gal-nav .links { gap: 18px; }
-  .gal-hero { grid-template-columns: 1fr; gap: 26px; padding: 40px 24px 44px; }
-  .gal-hero h1 { font-size: 54px; }
-  .gal-hero .right { justify-content: flex-start; }
-  .gal-hero .portrait { max-width: 220px; }
-  .gal-section, .gal-tools, .gal-feature, .gal-grid, .gal-footer { padding-left: 24px; padding-right: 24px; }
-  .gal-feature { padding-bottom: 56px; }
-  .gal-feature-body h2 { font-size: 30px; }
-  .gal-grid { grid-template-columns: 1fr; gap: 44px; }
-  .gal-grid .gal-card:nth-child(2n) { margin-top: 0; }
-  body[data-theme="gallery"] .about-panel { padding: 40px 24px 60px; }
+@media (max-width: 1099px) {
+  .gal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 38px 26px;
+  }
+}
+
+@media (max-width: 719px) {
+  .gal-frame { padding: 0 1.25rem; }
+  .gal-nav-inner {
+    padding: 12px 1.25rem;
+    padding-right: 1.25rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  body[data-theme="gallery"]:not(.is-static):not(.is-previewing) .gal-nav .brand {
+    max-width: calc(100% - 140px);
+  }
+  .gal-nav .brand { font-size: 19px; }
+  .gal-nav .links { gap: 18px; flex-wrap: wrap; }
+  .gal-hero {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 24px 0 24px;
+  }
+  .gal-hero .marker { margin-bottom: 0.65rem; }
+  .gal-hero h1 { font-size: clamp(38px, 11vw, 50px); margin-bottom: 0.6rem; }
+  .gal-hero .deck { font-size: 17px; }
+  .gal-hero .right { align-items: flex-start; }
+  .gal-hero .portrait-mat { width: 132px; padding: 6px; }
+  .gal-hero .portrait-plate { width: 132px; }
+  .gal-section { padding: 18px 0 12px; }
+  .gal-tools { gap: 0.55rem 0.75rem; padding-bottom: 22px; }
+  body[data-theme="gallery"] .gal-tools .tag-chips { --chip-gap: 0.45rem 1rem; }
+  .gal-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-bottom: 56px;
+  }
+  .gal-card-mat { padding: 7px; }
+  .gal-card-body h3 { font-size: 19.5px; }
+  .gal-footer { padding: 28px 0 5.25rem; }
+  body[data-theme="gallery"] .about-panel { padding: 2.25rem 0 4.5rem; }
 }
 
 /* ============================================================
@@ -1534,7 +1821,7 @@ body[data-theme="warm"] .adminbar button:hover { color: #2e1f10; background: rgb
 .tag-toggle.is-hidden { display: none; }
 .mag-tools    .tag-chips { --chip-gap: 0.5rem 0.5rem; }
 .studio-tools .tag-chips { --chip-gap: 0.5rem 0.5rem; }
-.gal-tools    .tag-chips { --chip-gap: 1.5rem; }
+.gal-tools    .tag-chips { --chip-gap: 0.5rem 1.35rem; }
 .warm-tools   .tag-chips { --chip-gap: 0.6rem; }
 
 .warm-list { display: flex; flex-direction: column; gap: 1.2rem; padding-bottom: 4rem; }
@@ -3502,14 +3789,79 @@ body.is-previewing { padding-top: 52px; }
   }
 
   /* ── GALLERY ── */
+  let galEventsBound = false;
+  function syncGalleryTags() {
+    if (state.theme !== 'gallery') return;
+    const root = $('root-gallery');
+    if (!root) return;
+    const bar = root.querySelector('.tag-bar');
+    if (!bar) return;
+    const chips  = bar.querySelector('.tag-chips');
+    const toggle = bar.querySelector('.tag-toggle');
+    if (!chips || !toggle) return;
+    const first = chips.firstElementChild;
+    const rowH  = first ? first.offsetHeight : 28;
+    if (!rowH) return;
+    chips.style.setProperty('--tag-one-row', (rowH + 2) + 'px');
+    bar.classList.toggle('tags-open', !!state.tagsExpanded);
+    const overflowing = chips.scrollHeight > rowH + 4;
+    toggle.classList.toggle('is-hidden', !overflowing);
+    if (overflowing) {
+      const firstTop = first ? first.offsetTop : 0;
+      const countHidden = () => [...chips.children].filter(c => c.offsetTop > firstTop + 4).length;
+      let hidden = countHidden();
+      if (hidden > 0 || state.tagsExpanded) {
+        toggle.textContent = state.tagsExpanded ? (EN() ? 'Less ▴' : '收起 ▴') : '+' + hidden;
+        if (!state.tagsExpanded) {
+          const updated = countHidden();
+          if (updated !== hidden) {
+            hidden = updated;
+            toggle.textContent = '+' + hidden;
+          }
+        }
+        toggle.setAttribute('aria-label', state.tagsExpanded
+          ? (EN() ? 'Collapse tags' : '收起标签')
+          : (EN() ? hidden + ' more tags' : '还有 ' + hidden + ' 个标签'));
+      } else {
+        toggle.classList.add('is-hidden');
+      }
+    }
+  }
+  function ensureGalleryEvents() {
+    if (galEventsBound) return;
+    galEventsBound = true;
+    const root = $('root-gallery');
+    if (root) {
+      root.addEventListener('click', e => {
+        if (e.target.closest('[data-action="toggle-tags"]')) syncGalleryTags();
+      });
+    }
+    window.addEventListener('resize', () => {
+      if (state.theme === 'gallery') syncGalleryTags();
+    });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        if (state.theme === 'gallery') syncGalleryTags();
+      });
+    }
+  }
+
   function renderGallery() {
     const root = $('root-gallery');
     const { allTags, filtered } = getFilteredProjects();
+    const totalCount = state.projects.length;
     const name = getDisplayName();
+    const year = new Date().getFullYear();
     const avatar = safeImg(state.profile.avatar);
+    const initial = (name || 'G').trim().charAt(0).toUpperCase();
+    const galleryEmblem = `<svg viewBox="0 0 100 125" aria-hidden="true">
+      <rect x="10" y="10" width="80" height="105" fill="none" stroke="rgba(23,22,20,0.16)" stroke-width="0.9"/>
+      <circle cx="50" cy="62" r="24" fill="none" stroke="rgba(23,22,20,0.22)" stroke-width="0.8"/>
+      <text x="50" y="71" text-anchor="middle" font-family="'Cormorant Garamond', 'Noto Serif SC', serif" font-style="italic" font-size="28" fill="#3e3b36">${esc(initial)}</text>
+    </svg>`;
     const portrait = avatar
       ? `<div class="portrait"><img src="${esc(avatar)}" alt=""></div>`
-      : `<div class="portrait geo">${geoPlaceholder('gallery')}</div>`;
+      : `<div class="portrait geo">${galleryEmblem}</div>`;
     // 顶部"联系"入口:挑一个邮箱类社交直接 mailto(招聘方最想要的联系方式,始终可见)
     // 只认 mailto: 链接或裸邮箱地址,避免 url 路径里含 @ 的普通链接被误判
     const mail = getSocials().find(s => {
@@ -3517,90 +3869,95 @@ body.is-previewing { padding-top: 52px; }
       return /^mailto:/i.test(u) || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(u);
     });
     const mailHref = mail ? (/^mailto:/i.test(mail.url.trim()) ? mail.url.trim() : 'mailto:' + mail.url.trim()) : '';
-    const arClass = i => ['', 'ar-mid', 'ar-sq'][i % 3];   // 卡片比例循环:4/5 → 3/4 → 1/1
 
-    let worksContent;
-    if (!filtered.length) {
-      worksContent = `<div class="gal-empty">${esc(t('emptyWorks'))}</div>`;
-    } else {
-      const f = filtered[0];
-      const fimg = safeImg(f.image);
-      const feature = `
-        <article class="gal-feature" data-proj="${f.id}">
-          <div class="gal-feature-img ${fimg ? '' : 'empty'}">
-            ${fimg ? `<img src="${esc(fimg)}" alt="">` : '<div class="ph"></div>'}
+    const fmtNo = n => String(n).padStart(3, '0');
+    const renderCard = (p, i) => {
+      const pimg = safeImg(p.image);
+      const catText = tagLabel((p.tags || [])[0]) || (EN() ? 'Selected' : '作品');
+      return `
+        <article class="gal-card" data-proj="${esc(p.id)}">
+          <div class="gal-card-mat">
+            <div class="gal-card-img ${pimg ? '' : 'empty'}">
+              ${pimg
+                ? `<img src="${esc(pimg)}" alt="">`
+                : `<div class="ph" aria-hidden="true"></div><span class="ph-label">${esc(t('noImg'))}</span>`}
+            </div>
           </div>
-          <div class="gal-feature-body">
-            <h2>${esc(f.title)}</h2>
-            <div class="meta"><span class="n">— 001</span>${esc(tagLabel((f.tags || [])[0]) || (EN() ? 'Selected' : '精选'))}</div>
+          <div class="gal-card-body">
+            <div class="gal-card-meta">
+              <span class="num">No. ${fmtNo(i + 1)}</span>
+              <span class="sep" aria-hidden="true">·</span>
+              <span class="cat">${esc(catText)}</span>
+            </div>
+            <h3>${esc(p.title)}</h3>
           </div>
         </article>`;
-      const grid = filtered.length > 1 ? `
-        <div class="gal-grid">
-          ${filtered.slice(1).map((p, i) => {
-            const pimg = safeImg(p.image);
-            return `
-            <article class="gal-card ${arClass(i)}" data-proj="${p.id}">
-              <div class="gal-card-img ${pimg ? '' : 'empty'}">
-                ${pimg ? `<img src="${esc(pimg)}" alt="">` : '<div class="ph"></div>'}
-              </div>
-              <div class="gal-card-body">
-                <div class="left">
-                  <h3>${esc(p.title)}</h3>
-                  <div class="cat">${esc(tagLabel((p.tags || [])[0]) || 'untitled')}</div>
-                </div>
-                <div class="num">— ${String(i + 2).padStart(3, '0')}</div>
-              </div>
-            </article>
-          `;
-          }).join('')}
-        </div>` : '';
-      worksContent = feature + grid;
-    }
+    };
+
+    const worksContent = !filtered.length
+      ? `<div class="gal-empty">${esc(t('emptyWorks'))}</div>`
+      : `<div class="gal-grid">${filtered.map(renderCard).join('')}</div>`;
+
+    const countLabel = !filtered.length
+      ? `${fmtNo(0)} / ${fmtNo(totalCount)}`
+      : (filtered.length === totalCount
+        ? `001 — ${fmtNo(totalCount)}`
+        : `${fmtNo(filtered.length)} / ${fmtNo(totalCount)}`);
 
     const tabContent = state.tab === 'about' ? renderAboutPanel() : `
       <div class="gal-section">
         <span class="title">${EN() ? 'Selected Works' : '精选作品'}</span>
-        <span class="count">${filtered.length ? '001 — ' : ''}${String(filtered.length).padStart(3, '0')}</span>
+        <span class="line" aria-hidden="true"></span>
+        <span class="count">${countLabel}</span>
       </div>
       <div class="gal-tools tag-bar">
         <div class="tag-chips">
-          <button class="chip ${state.filterTag === 'all' ? 'active' : ''}" data-tag="all">${esc(t('all'))}</button>
-          ${allTags.map(tg => `<button class="chip ${state.filterTag === tg ? 'active' : ''}" data-tag="${esc(tg)}">${esc(tagLabel(tg))}</button>`).join('')}
+          <button type="button" class="chip ${state.filterTag === 'all' ? 'active' : ''}" data-tag="all">${esc(t('all'))}</button>
+          ${allTags.map(tg => `<button type="button" class="chip ${state.filterTag === tg ? 'active' : ''}" data-tag="${esc(tg)}">${esc(tagLabel(tg))}</button>`).join('')}
         </div>
-        <button class="tag-toggle" data-action="toggle-tags" aria-label="展开标签" title="展开/收起标签">▾</button>
-        ${state.isAdmin ? '<button class="add-btn" data-action="add">+ add a piece</button>' : ''}
+        <button type="button" class="tag-toggle" data-action="toggle-tags" aria-label="${EN() ? 'Expand tags' : '展开标签'}" title="${EN() ? 'Expand / collapse tags' : '展开/收起标签'}">▾</button>
+        ${state.isAdmin ? `<button type="button" class="add-btn" data-action="add">+ ${EN() ? 'Add piece' : '添加作品'}</button>` : ''}
       </div>
       ${worksContent}
     `;
 
     root.innerHTML = `
-      <div class="gal-frame">
+      <div class="gal-page">
         <nav class="gal-nav">
-          <div class="brand" data-tab="projects"><span class="dot"></span>${esc(name)}</div>
-          <div class="links">
-            <button data-tab="projects" class="${state.tab === 'projects' ? 'active' : ''}">${esc(t('navWorks'))}</button>
-            <button data-tab="about" class="${state.tab === 'about' ? 'active' : ''}">${esc(t('navAbout'))}</button>
-            ${mailHref ? `<a class="contact" href="${esc(mailHref)}">${EN() ? 'Contact' : '联系'}</a>` : ''}
+          <div class="gal-nav-inner">
+            <div class="brand" data-tab="projects"><span class="dot"></span><span class="brand-name">${esc(name)}</span></div>
+            <div class="links">
+              <button type="button" data-tab="projects" class="${state.tab === 'projects' ? 'active' : ''}">${esc(t('navWorks'))}</button>
+              <button type="button" data-tab="about" class="${state.tab === 'about' ? 'active' : ''}">${esc(t('navAbout'))}</button>
+              ${mailHref ? `<a class="contact" href="${esc(mailHref)}">${EN() ? 'Contact' : '联系'}</a>` : ''}
+            </div>
           </div>
         </nav>
-        <div class="gal-hero">
-          <div class="left">
-            <div class="marker">— ${EN() ? 'Portfolio' : '作品集'} · ${new Date().getFullYear()}</div>
-            <h1>${esc(name)}</h1>
-            <div class="deck">${esc(getTagline())}</div>
-          </div>
-          <div class="right">${portrait}</div>
+        <div class="gal-frame">
+          <header class="gal-hero">
+            <div class="left">
+              <div class="marker">${EN() ? 'Exhibition' : '作品展'} · ${year}</div>
+              <h1>${esc(name)}</h1>
+              <p class="deck">${esc(getTagline())}</p>
+            </div>
+            <div class="right">
+              <div class="portrait-mat">${portrait}</div>
+              <div class="portrait-plate"><span>PL. 00</span><span>${year}</span></div>
+            </div>
+          </header>
+          ${tabContent}
+          <footer class="gal-footer">
+            <div class="copy">© ${year} ${esc(name)}</div>
+            <div class="socials">
+              ${getSocials().map(s => socialLink(s)).join('')}
+            </div>
+          </footer>
         </div>
-        ${tabContent}
-        <footer class="gal-footer">
-          <div class="copy">© ${new Date().getFullYear()} ${esc(name)}</div>
-          <div class="socials">
-            ${getSocials().map(s => socialLink(s)).join('')}
-          </div>
-        </footer>
       </div>
     `;
+
+    ensureGalleryEvents();
+    requestAnimationFrame(syncGalleryTags);
   }
 
   /* ── WARM ── */
