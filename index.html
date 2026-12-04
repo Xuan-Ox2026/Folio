@@ -1835,6 +1835,9 @@ body.is-previewing { padding-top: 52px; }
     state.ownerId = prof.id;
     state.theme   = prof.theme;
     state.isAdmin = state.user?.id === prof.id;
+    // ?theme=mag 等:仅访客临时换风格预览,不写库(站主登录时忽略,免得保存资料时把风格一并存掉)
+    const qTheme = new URLSearchParams(location.search).get('theme');
+    if (!state.isAdmin && ['mag', 'studio', 'gallery', 'warm'].includes(qTheme)) state.theme = qTheme;
     state.profile = {
       name:    prof.name,
       tagline: prof.tagline,
