@@ -287,11 +287,11 @@ body[data-theme="mag"] {
 body[data-theme="mag"] .adminbar { color: var(--mag-muted); font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.04em; }
 body[data-theme="mag"] .adminbar button:hover { background: rgba(22,20,18,0.06); color: var(--mag-ink); }
 
-.mag-frame { max-width: 1160px; margin: 0 auto; padding: 0 2.75rem; }
+.mag-frame { max-width: 1120px; margin: 0 auto; padding: 0 2.75rem; }
 
 body[data-theme="mag"] .mag-masthead {
   display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem;
-  padding: 26px 0 16px;
+  padding: 24px 0 15px;
   padding-right: max(0px, calc(var(--adminbar-w, 0px) - (100vw - 100%) / 2));
   border-bottom: 1.5px solid var(--mag-ink);
   box-shadow: 0 3px 0 0 var(--mag-paper), 0 4px 0 0 rgba(22, 20, 18, 0.22);
@@ -309,26 +309,27 @@ body[data-theme="mag"] .mag-masthead {
 }
 
 .mag-hero {
-  padding: 3.1rem 0 2.75rem;
-  display: grid; grid-template-columns: minmax(0, 1fr) 196px;
-  gap: 3.5rem; align-items: center;
+  padding: 2.35rem 0 2.15rem;
+  display: grid; grid-template-columns: minmax(0, 1fr) 164px;
+  gap: 3rem; align-items: center;
 }
 .mag-hero .left { min-width: 0; }
 .mag-hero .left .kicker {
   display: inline-flex; align-items: center; gap: 10px;
   font-family: 'DM Mono', monospace; font-size: 11px;
   letter-spacing: 0.2em; text-transform: uppercase;
-  color: var(--mag-accent); margin-bottom: 1rem;
+  color: var(--mag-accent); margin-bottom: 0.85rem;
 }
 .mag-hero .left .kicker::before {
   content: ''; width: 20px; height: 1px; background: var(--mag-accent);
 }
 .mag-hero h1 {
   font-family: 'Fraunces', 'Noto Serif SC', serif;
-  font-weight: 400; font-size: clamp(64px, 9vw, 124px);
+  font-weight: 400; font-size: clamp(58px, 8.2vw, 112px);
   line-height: 0.92; letter-spacing: -0.04em;
-  color: var(--mag-ink); margin-bottom: 1.35rem;
+  color: var(--mag-ink); margin-bottom: 1.15rem;
   font-variation-settings: "opsz" 144;
+  overflow-wrap: break-word;
 }
 .mag-hero h1 em {
   font-family: 'Fraunces', serif; font-style: normal; font-weight: 400;
@@ -336,22 +337,22 @@ body[data-theme="mag"] .mag-masthead {
 }
 .mag-hero .deck {
   font-family: 'Fraunces', 'Noto Serif SC', serif;
-  font-size: clamp(19px, 2vw, 24px); font-weight: 400;
+  font-size: clamp(18px, 1.9vw, 23px); font-weight: 400;
   line-height: 1.45; color: #24201c;
-  max-width: 34ch; letter-spacing: -0.01em;
+  max-width: 36ch; letter-spacing: -0.01em;
 }
 .mag-hero .bio {
-  margin-top: 0.85rem;
+  margin-top: 0.75rem;
   font-family: 'Inter', -apple-system, sans-serif;
-  font-size: 15px; line-height: 1.65; color: var(--mag-body);
-  max-width: 52ch;
+  font-size: 14.5px; line-height: 1.65; color: var(--mag-body);
+  max-width: 54ch;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
 .mag-hero .right { display: flex; flex-direction: column; align-items: stretch; }
 .mag-hero .portrait-plate {
-  padding: 8px; background: #fff;
+  padding: 7px; background: #fff;
   border: 1px solid rgba(22, 20, 18, 0.12);
-  box-shadow: 0 10px 28px rgba(22, 20, 18, 0.05);
+  box-shadow: 0 8px 24px rgba(22, 20, 18, 0.05);
 }
 .mag-hero .portrait {
   aspect-ratio: 4/5; width: 100%;
@@ -361,9 +362,9 @@ body[data-theme="mag"] .mag-masthead {
 .mag-hero .portrait.geo { display: flex; align-items: center; justify-content: center; background: var(--mag-surface); }
 .mag-hero .portrait.geo svg { width: 68%; height: 68%; }
 .mag-hero .portrait-cap {
-  margin-top: 0.65rem;
-  display: flex; justify-content: space-between; gap: 0.75rem;
-  font-family: 'DM Mono', monospace; font-size: 10px;
+  margin-top: 0.55rem;
+  display: flex; justify-content: space-between; gap: 0.5rem;
+  font-family: 'DM Mono', monospace; font-size: 9.5px;
   letter-spacing: 0.14em; text-transform: uppercase; color: var(--mag-muted);
 }
 
@@ -380,11 +381,11 @@ body[data-theme="mag"] .mag-masthead {
 
 .mag-section-rule {
   display: flex; align-items: baseline; gap: 1rem;
-  padding: 3rem 0 1.4rem;
+  padding: 2.25rem 0 1.2rem;
 }
 .mag-section-rule .num {
   font-family: 'Instrument Serif', serif; font-style: italic;
-  font-size: 34px; line-height: 1; color: var(--mag-accent);
+  font-size: 32px; line-height: 1; color: var(--mag-accent);
 }
 .mag-section-rule .title {
   font-family: 'DM Mono', monospace; font-size: 11.5px; font-weight: 500;
@@ -398,7 +399,7 @@ body[data-theme="mag"] .mag-masthead {
 
 .mag-tools {
   display: flex; gap: 0.85rem; align-items: flex-start;
-  padding: 0 0 2.5rem;
+  padding: 0 0 1.75rem;
   font-family: 'Inter', -apple-system, sans-serif;
 }
 .mag-tools .filter-label {
@@ -437,139 +438,145 @@ body[data-theme="mag"] .mag-masthead {
 }
 .mag-tools .add-btn:hover { background: var(--mag-accent); color: var(--mag-paper); }
 
-.mag-feed { padding-bottom: 5rem; }
+.mag-feed { padding-bottom: 2.5rem; }
 
-/* Cover story: asymmetric two-column editorial spread */
-.mag-card {
+/* Editorial Index Table Header */
+.mag-index-head {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) 208px;
+  gap: 0 2.25rem;
+  padding: 0 0 0.65rem;
+  border-bottom: 1.5px solid var(--mag-ink);
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mag-muted);
+}
+.mag-index-head .col-thumb { text-align: left; }
+
+/* Editorial Index List */
+.mag-list { display: flex; flex-direction: column; }
+.mag-row {
   cursor: pointer;
-  display: grid; grid-template-columns: 0.9fr 1fr;
-  gap: 3.25rem; align-items: center;
-  padding-bottom: 3.5rem;
-  border-bottom: 1px solid rgba(22, 20, 18, 0.18);
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) 208px;
+  gap: 0 2.25rem;
+  align-items: center;
+  padding: 1.55rem 0.75rem;
+  margin: 0 -0.75rem;
+  border-bottom: 1px solid var(--mag-rule);
+  border-radius: 3px;
+  transition: background-color 0.22s ease, opacity 0.22s ease;
 }
-.mag-card:last-child { border-bottom: none; padding-bottom: 0; }
-.mag-feature { margin-bottom: 3.5rem; }
-.mag-feature:last-child { margin-bottom: 0; }
+.mag-row:last-child { border-bottom: none; }
 
-.mag-card-img {
-  aspect-ratio: 16/10; width: 100%;
-  background: var(--mag-surface); overflow: hidden; position: relative;
-  border: 1px solid rgba(22, 20, 18, 0.08);
-  box-shadow: 0 14px 36px rgba(22, 20, 18, 0.06);
-}
-.mag-card-img img {
-  width: 100%; height: 100%;
-  object-fit: cover; object-position: center;
-  transition: transform 0.65s cubic-bezier(.16, 1, .3, 1);
-}
-.mag-card:hover .mag-card-img img { transform: scale(1.03); }
-.mag-card-img.empty {
-  display: flex; align-items: center; justify-content: center;
-  font-family: 'Instrument Serif', serif; font-style: italic;
-  color: var(--mag-muted); font-size: 15px;
+@media (hover: hover) {
+  .mag-list:hover .mag-row:not(:hover):not(.drag-over) { opacity: 0.62; }
+  .mag-row:hover { background-color: rgba(22, 20, 18, 0.028); }
 }
 
-.mag-card-meta {
-  display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
-  margin-bottom: 0.85rem;
+.mag-row-no {
+  align-self: start;
+  padding-top: 2px;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px; font-weight: 500;
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
+  color: var(--mag-muted);
+  transition: color 0.2s ease;
 }
-.mag-card-meta .mag-no {
-  font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 500;
-  letter-spacing: 0.14em; color: var(--mag-accent); text-transform: uppercase;
+.mag-row:hover .mag-row-no { color: var(--mag-accent); }
+
+.mag-row-main { min-width: 0; }
+.mag-row-head { min-width: 0; }
+
+.mag-row-meta {
+  display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;
+  margin-bottom: 0.35rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 10.5px; letter-spacing: 0.13em;
+  text-transform: uppercase; color: var(--mag-muted);
 }
-.mag-card-meta .mag-dot {
+.mag-row-no-inline {
+  display: none;
+  color: var(--mag-accent);
+  font-weight: 500;
+}
+.mag-row-dot-inline { display: none; }
+.mag-dot {
   width: 3px; height: 3px; border-radius: 50%;
   background: rgba(22, 20, 18, 0.28);
-}
-.mag-card-meta .cat {
-  font-family: 'DM Mono', monospace; font-size: 11px;
-  letter-spacing: 0.12em; text-transform: uppercase;
-  color: var(--mag-muted); margin-bottom: 0;
+  flex: none;
 }
 
-.mag-card-body { min-width: 0; }
-.mag-card-body h2 {
+.mag-row-head h3 {
   font-family: 'Fraunces', 'Noto Serif SC', serif;
-  font-weight: 500; font-size: clamp(28px, 3vw, 39px);
-  line-height: 1.2; letter-spacing: -0.02em;
-  margin-bottom: 1.05rem; color: var(--mag-ink);
+  font-weight: 500; font-size: clamp(20px, 1.8vw, 24px);
+  line-height: 1.26; letter-spacing: -0.018em;
+  color: var(--mag-ink);
   transition: color 0.2s ease;
 }
-.mag-card:hover .mag-card-body h2 { color: var(--mag-accent); }
-.mag-card-body p {
-  font-family: 'Inter', -apple-system, sans-serif;
-  font-size: 15.5px; line-height: 1.72; color: var(--mag-body);
-  max-width: 48ch;
-  display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
-}
-.mag-card-body .readmore {
-  display: inline-block; margin-top: 1.4rem;
-  font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500;
-  letter-spacing: 0.04em; color: var(--mag-ink);
-  padding-bottom: 3px; border-bottom: 1px solid rgba(22, 20, 18, 0.35);
-  transition: color 0.2s ease, border-color 0.2s ease;
-}
-.mag-card:hover .mag-card-body .readmore { color: var(--mag-accent); border-bottom-color: var(--mag-accent); }
+.mag-row:hover .mag-row-head h3 { color: var(--mag-accent); }
 
-/* Editorial two-column index grid */
-.mag-grid {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 3rem 2.25rem;
+.mag-row-desc {
+  margin-top: 0.45rem;
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 14.5px; line-height: 1.62; color: var(--mag-body);
+  max-width: 58ch;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
-@media (max-width: 1000px) {
-  .mag-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.mag-row-foot {
+  margin-top: 0.7rem;
+  display: flex; align-items: center; gap: 1rem;
 }
-.mag-grid-card {
-  cursor: pointer; display: flex; flex-direction: column;
-  padding-bottom: 2.25rem;
-  border-bottom: 1px solid rgba(22, 20, 18, 0.12);
+.mag-row-foot .readmore {
+  display: inline-block;
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 12.5px; font-weight: 500;
+  letter-spacing: 0.02em; color: var(--mag-muted);
+  padding-bottom: 2px;
+  border-bottom: 1px solid rgba(22, 20, 18, 0.22);
+  transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
-.mag-grid-img {
-  aspect-ratio: 16/10; width: 100%;
-  background: var(--mag-surface); overflow: hidden; position: relative;
-  margin-bottom: 1.25rem;
-  border: 1px solid rgba(22, 20, 18, 0.08);
-  transition: box-shadow 0.35s ease;
+.mag-row:hover .mag-row-foot .readmore {
+  color: var(--mag-accent);
+  border-bottom-color: var(--mag-accent);
+  transform: translateX(3px);
 }
-.mag-grid-card:hover .mag-grid-img { box-shadow: 0 10px 28px rgba(22, 20, 18, 0.07); }
-.mag-grid-img img {
+
+.mag-row-thumb {
+  width: 100%;
+  aspect-ratio: 16/10;
+  background: var(--mag-surface);
+  overflow: hidden; position: relative;
+  border: 1px solid rgba(22, 20, 18, 0.10);
+  border-radius: 2px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.mag-row:hover .mag-row-thumb {
+  border-color: rgba(22, 20, 18, 0.22);
+  box-shadow: 0 8px 22px rgba(22, 20, 18, 0.08);
+}
+.mag-row-thumb img {
   width: 100%; height: 100%;
   object-fit: cover; object-position: center;
-  transition: transform 0.65s cubic-bezier(.16, 1, .3, 1);
+  transition: transform 0.55s cubic-bezier(.16, 1, .3, 1);
 }
-.mag-grid-card:hover .mag-grid-img img { transform: scale(1.035); }
-.mag-grid-img.empty {
+.mag-row:hover .mag-row-thumb img { transform: scale(1.035); }
+.mag-row-thumb.empty {
   display: flex; align-items: center; justify-content: center;
   font-family: 'Instrument Serif', serif; font-style: italic;
-  color: var(--mag-muted); font-size: 14px;
+  color: var(--mag-muted); font-size: 13px;
 }
-.mag-grid-body { display: flex; flex-direction: column; flex: 1; min-width: 0; }
-.mag-grid-body .mag-card-meta { margin-bottom: 0.6rem; }
-.mag-grid-body h3 {
-  font-family: 'Fraunces', 'Noto Serif SC', serif;
-  font-weight: 500; font-size: 22px; line-height: 1.28;
-  letter-spacing: -0.015em; margin-bottom: 0.65rem;
-  color: var(--mag-ink); transition: color 0.2s ease;
+
+@media (max-width: 960px) {
+  .mag-index-head,
+  .mag-row {
+    grid-template-columns: 42px minmax(0, 1fr) 176px;
+    gap: 0 1.5rem;
+  }
 }
-.mag-grid-card:hover .mag-grid-body h3 { color: var(--mag-accent); }
-.mag-grid-body p {
-  font-family: 'Inter', -apple-system, sans-serif;
-  font-size: 15px; line-height: 1.65; color: var(--mag-body);
-  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
-}
-.mag-grid-body .readmore {
-  align-self: flex-start; margin-top: auto; padding-top: 1.1rem;
-  font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500;
-  letter-spacing: 0.03em; color: var(--mag-ink);
-  transition: color 0.2s ease;
-}
-.mag-grid-body .readmore::after {
-  content: ''; display: block; height: 1px; margin-top: 3px;
-  background: rgba(22, 20, 18, 0.3);
-  transition: background-color 0.2s ease;
-}
-.mag-grid-card:hover .mag-grid-body .readmore { color: var(--mag-accent); }
-.mag-grid-card:hover .mag-grid-body .readmore::after { background: var(--mag-accent); }
 
 .mag-empty {
   text-align: center; padding: 6rem 1rem;
@@ -605,22 +612,49 @@ body[data-theme="mag"] .about-panel .about-bio { font-family: 'Inter', -apple-sy
   body[data-theme="mag"] .mag-masthead { padding: 18px 0 13px; padding-right: 0; }
   .mag-masthead .left { gap: 8px; font-size: 10px; letter-spacing: 0.1em; }
   .mag-masthead .issue { letter-spacing: 0.14em; }
-  .mag-hero { grid-template-columns: 1fr; gap: 1.4rem; padding: 1.85rem 0 1.65rem; }
-  .mag-hero h1 { font-size: clamp(50px, 14vw, 68px); margin-bottom: 0.85rem; }
-  .mag-hero .deck { font-size: 18px; }
-  .mag-hero .right { max-width: 132px; }
-  .mag-hero .portrait-plate { padding: 6px; }
+  .mag-hero {
+    grid-template-columns: minmax(0, 1fr) 88px;
+    gap: 1.15rem; align-items: end;
+    padding: 1.6rem 0 1.5rem;
+  }
+  .mag-hero .left .kicker { font-size: 10px; letter-spacing: 0.14em; margin-bottom: 0.6rem; }
+  .mag-hero .left .kicker::before { width: 14px; }
+  .mag-hero h1 { font-size: clamp(42px, 12vw, 56px); margin-bottom: 0.55rem; }
+  .mag-hero .deck { font-size: 16.5px; }
+  .mag-hero .bio { font-size: 13.5px; margin-top: 0.55rem; }
+  .mag-hero .portrait-plate { padding: 5px; }
+  .mag-hero .portrait-cap { font-size: 8.5px; letter-spacing: 0.08em; margin-top: 0.4rem; }
   .mag-nav-bar { gap: 1rem; }
   .mag-nav-meta { font-size: 10px; }
-  .mag-section-rule { padding: 2rem 0 1.1rem; }
-  .mag-tools { gap: 0.55rem; padding-bottom: 1.65rem; }
+  .mag-section-rule { padding: 1.75rem 0 1rem; }
+  .mag-tools { gap: 0.55rem; padding-bottom: 1.35rem; }
   .mag-tools .filter-label { display: none; }
-  .mag-card { grid-template-columns: 1fr; gap: 1.35rem; padding-bottom: 2.25rem; }
-  .mag-feature { margin-bottom: 2.25rem; }
-  .mag-card-body h2 { font-size: 27px; }
-  .mag-grid { grid-template-columns: 1fr; gap: 2.35rem; }
-  .mag-grid-card { padding-bottom: 1.85rem; }
-  .mag-grid-body h3 { font-size: 21px; }
+  .mag-feed { padding-bottom: 2.5rem; }
+  .mag-index-head { display: none; }
+  .mag-list { border-top: 1.5px solid var(--mag-ink); }
+  .mag-row {
+    grid-template-columns: minmax(0, 1fr) 112px;
+    grid-template-areas:
+      "head thumb"
+      "desc desc"
+      "foot foot";
+    gap: 0.55rem 0.9rem;
+    align-items: start;
+    padding: 1.25rem 0;
+    margin: 0;
+    border-radius: 0;
+  }
+  .mag-row-no { display: none; }
+  .mag-row-no-inline { display: inline; }
+  .mag-row-dot-inline { display: inline-block; }
+  .mag-cat-extra { display: none; }
+  .mag-row-main { display: contents; }
+  .mag-row-head { grid-area: head; min-width: 0; }
+  .mag-row-meta { font-size: 10px; letter-spacing: 0.1em; margin-bottom: 0.3rem; gap: 0.4rem; }
+  .mag-row-head h3 { font-size: 18px; line-height: 1.28; }
+  .mag-row-thumb { grid-area: thumb; width: 112px; margin-top: 2px; }
+  .mag-row-desc { grid-area: desc; margin-top: 0.1rem; font-size: 13.5px; line-height: 1.6; max-width: none; }
+  .mag-row-foot { grid-area: foot; margin-top: 0.15rem; }
   .mag-footer { padding: 2rem 0 5rem; }
 }
 
@@ -2109,10 +2143,42 @@ body.is-previewing { padding-top: 52px; }
     const today = new Date().toLocaleDateString(EN() ? 'en-US' : 'zh-CN', { year: 'numeric', month: 'short' });
     const bio = getBio();
     const totalCount = state.projects.length;
-    const fmtNo = n => 'No. ' + String(n).padStart(2, '0');
+    const fmtIdx = n => String(n).padStart(2, '0');
     const portrait = state.profile.avatar
       ? `<div class="portrait"><img src="${state.profile.avatar}" alt=""></div>`
       : `<div class="portrait geo">${geoPlaceholder('mag')}</div>`;
+
+    const renderRow = (p, i) => {
+      const idx = fmtIdx(i + 1);
+      const cats = (p.tags || []).slice(0, 2).map(tg => tagLabel(tg)).filter(Boolean);
+      const catList = cats.length ? cats : [t('magCat')];
+      const catHtml = catList.map((c, idxCat) =>
+        idxCat === 0
+          ? `<span class="cat">${esc(c)}</span>`
+          : `<span class="mag-dot mag-cat-extra" aria-hidden="true"></span><span class="cat mag-cat-extra">${esc(c)}</span>`
+      ).join('');
+      return `
+        <article class="mag-row" data-proj="${p.id}">
+          <div class="mag-row-no">${idx}</div>
+          <div class="mag-row-main">
+            <div class="mag-row-head">
+              <div class="mag-row-meta">
+                <span class="mag-row-no-inline">${idx}</span>
+                <span class="mag-dot mag-row-dot-inline" aria-hidden="true"></span>
+                ${catHtml}
+              </div>
+              <h3>${esc(p.title)}</h3>
+            </div>
+            <p class="mag-row-desc">${esc(p.description || '')}</p>
+            <div class="mag-row-foot">
+              <span class="readmore">${esc(t('readMore'))}</span>
+            </div>
+          </div>
+          <div class="mag-row-thumb ${p.image ? '' : 'empty'}">
+            ${p.image ? `<img src="${esc(p.image)}" alt="">` : `<span>${esc(t('noImg'))}</span>`}
+          </div>
+        </article>`;
+    };
 
     const tabContent = state.tab === 'about' ? renderAboutPanel() : `
       <div class="mag-section-rule">
@@ -2132,42 +2198,14 @@ body.is-previewing { padding-top: 52px; }
       </div>
       ${filtered.length ? `
         <div class="mag-feed">
-          <article class="mag-card mag-feature" data-proj="${filtered[0].id}">
-            <div class="mag-card-img ${filtered[0].image ? '' : 'empty'}">
-              ${filtered[0].image ? `<img src="${filtered[0].image}" alt="">` : `<span>${esc(t('noImg'))}</span>`}
-            </div>
-            <div class="mag-card-body">
-              <div class="mag-card-meta">
-                <span class="mag-no">${fmtNo(1)}</span>
-                <span class="mag-dot" aria-hidden="true"></span>
-                <span class="cat">${esc(tagLabel((filtered[0].tags || [])[0]) || t('magCat'))}</span>
-              </div>
-              <h2>${esc(filtered[0].title)}</h2>
-              <p>${esc(filtered[0].description || '')}</p>
-              <span class="readmore">${esc(t('readMore'))}</span>
-            </div>
-          </article>
-          ${filtered.length > 1 ? `
-            <div class="mag-grid">
-              ${filtered.slice(1).map((p, i) => `
-                <article class="mag-grid-card" data-proj="${p.id}">
-                  <div class="mag-grid-img ${p.image ? '' : 'empty'}">
-                    ${p.image ? `<img src="${p.image}" alt="">` : `<span>${esc(t('noImg'))}</span>`}
-                  </div>
-                  <div class="mag-grid-body">
-                    <div class="mag-card-meta">
-                      <span class="mag-no">${fmtNo(i + 2)}</span>
-                      <span class="mag-dot" aria-hidden="true"></span>
-                      <span class="cat">${esc(tagLabel((p.tags || [])[0]) || t('magCat'))}</span>
-                    </div>
-                    <h3>${esc(p.title)}</h3>
-                    <p>${esc(p.description || '')}</p>
-                    <span class="readmore">${esc(t('readMore'))}</span>
-                  </div>
-                </article>
-              `).join('')}
-            </div>
-          ` : ''}
+          <div class="mag-index-head" aria-hidden="true">
+            <span>NO.</span>
+            <span>${EN() ? 'PROJECT / SUMMARY' : '作品 / 摘要'}</span>
+            <span class="col-thumb">${EN() ? 'PREVIEW' : '封面'}</span>
+          </div>
+          <div class="mag-list">
+            ${filtered.map(renderRow).join('')}
+          </div>
         </div>
       ` : `<div class="mag-empty">${esc(t('emptyWorks'))}</div>`}
     `;
