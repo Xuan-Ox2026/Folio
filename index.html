@@ -113,12 +113,100 @@ img { display: block; max-width: 100%; }
 .gallery-edit-item.dragging { opacity: 0.45; }
 .gallery-edit-item.drag-over { outline: 2px dashed #999; outline-offset: 2px; border-radius: 6px; }
 
-/* ── 详情:项目图集 ── */
-.detail-gallery { margin: 1.4rem 0; }
-.detail-gallery-title { font-size: 13px; font-weight: 600; color: #333; margin-bottom: 0.9rem; }
-.detail-gallery-item { margin: 0 0 1.3rem; }
-.detail-gallery-item img { width: 100%; max-height: 70vh; object-fit: contain; background: #f3f3f0; border-radius: 6px; display: block; }
-.detail-gallery-item figcaption { font-size: 13px; color: #666; margin-top: 0.5rem; line-height: 1.55; }
+/* ── 详情弹窗(作品详情页):头部封面+信息并排、图集缩略图网格、灯箱 ──
+   这里是四主题共用的版式与中性配色;各主题配色在主题区用 body[data-theme=x] .is-detail 覆盖 */
+.modal-box.is-detail { max-width: 960px; padding: 1.6rem 2.2rem 2rem; }
+.is-detail .modal-head { margin-bottom: 1.2rem; }
+.dt-kicker { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #999; }
+.dt-hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 2rem; align-items: start; margin-bottom: 1.8rem; }
+.dt-hero.no-cover { grid-template-columns: 1fr; }
+.dt-cover { aspect-ratio: 16 / 10; background: #f3f3f0; border-radius: 8px; overflow: hidden; }
+.dt-cover img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.dt-title { font-size: 26px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 1rem; overflow-wrap: anywhere; }
+.dt-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 1.2rem; }
+.dt-tag { font-size: 11px; padding: 3px 10px; background: #f3f3f0; border-radius: 999px; color: #666; }
+.dt-meta { margin: 0; border-top: 1px solid #ececea; }
+.dt-meta-row { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 1rem; padding: 0.7rem 0; border-bottom: 1px solid #ececea; font-size: 13px; line-height: 1.6; }
+.dt-meta dt { color: #999; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 2px; }
+.dt-meta dd { margin: 0; color: #333; overflow-wrap: anywhere; }
+.dt-link { color: #185fa5; text-decoration: none; }
+.dt-link:hover { text-decoration: underline; }
+.dt-desc { white-space: pre-wrap; line-height: 1.8; font-size: 15px; color: #333; max-width: 68ch; margin: 0 0 2rem; }
+.dt-gallery { margin: 0 0 1.4rem; }
+.dt-sec-title { display: flex; align-items: baseline; gap: 8px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #999; padding-bottom: 0.7rem; margin-bottom: 1rem; border-bottom: 1px solid #ececea; }
+.dt-sec-count { font-size: 11px; color: #bbb; }
+.dt-gal-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px 12px; }
+@media (max-width: 1000px) { .dt-gal-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.dt-gal-item { margin: 0; min-width: 0; }
+.dt-gal-thumb { display: block; width: 100%; aspect-ratio: 4 / 5; padding: 0; border: 1px solid #ececea; border-radius: 6px; overflow: hidden; background: #f3f3f0; cursor: zoom-in; }
+.dt-gal-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; transition: transform 0.25s ease; }
+.dt-gal-thumb:hover img { transform: scale(1.04); }
+.dt-gal-item figcaption { font-size: 12px; color: #777; line-height: 1.45; margin-top: 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.dt-nav { align-items: stretch; }
+.dt-nav-btn { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 3px; text-align: left; padding: 10px 14px; border: 1px solid #e3e3df; border-radius: 8px; background: transparent; color: inherit; }
+.dt-nav-btn.next { text-align: right; align-items: flex-end; }
+.dt-nav-btn:hover { border-color: #999; }
+.dt-nav-dir { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #999; }
+.dt-nav-name { font-size: 14px; font-weight: 500; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dt-nav .modal-nav-pos { align-self: center; flex: none; }
+/* 灯箱 */
+.dt-lightbox { position: fixed; inset: 0; z-index: 1100; background: rgba(8,8,8,0.92); display: flex; align-items: center; justify-content: center; gap: 1rem; padding: 3.5rem 1rem 1.5rem; animation: fade-in 0.15s ease; }
+.dt-lb-fig { margin: 0; flex: 1 1 auto; min-width: 0; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.8rem; }
+.dt-lb-fig img { max-width: 100%; max-height: calc(100% - 3rem); object-fit: contain; display: block; border-radius: 4px; }
+.dt-lb-fig figcaption { color: #ccc; font-size: 13px; line-height: 1.5; text-align: center; max-width: 70ch; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.dt-lb-count { color: #888; font-variant-numeric: tabular-nums; }
+.dt-lb-close { position: absolute; top: 12px; right: 16px; width: 40px; height: 40px; font-size: 28px; color: #ddd; border-radius: 8px; }
+.dt-lb-arrow { flex: none; width: 48px; height: 48px; border-radius: 50%; font-size: 30px; line-height: 1; color: #ddd; background: rgba(255,255,255,0.08); }
+.dt-lb-close:hover, .dt-lb-arrow:hover { background: rgba(255,255,255,0.16); color: #fff; }
+.dt-lightbox.single .dt-lb-arrow { visibility: hidden; }
+@media (max-width: 760px) {
+  .modal-box.is-detail { padding: 1.2rem 1.1rem 1.4rem; }
+  .dt-hero { grid-template-columns: 1fr; gap: 1.2rem; }
+  .dt-title { font-size: 21px; }
+  .dt-gal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dt-nav-btn { padding: 8px 10px; }
+  .dt-nav .modal-nav-pos { display: none; }
+  .dt-lightbox { padding: 3.5rem 0.4rem 1rem; gap: 0.2rem; }
+  .dt-lb-arrow { width: 36px; height: 36px; font-size: 24px; }
+}
+
+/* ── 详情弹窗 · studio 皮肤 ── */
+body[data-theme="studio"] .modal-bg { background: rgba(4, 4, 8, 0.78); }
+body[data-theme="studio"] .modal-box.is-detail {
+  background: radial-gradient(70% 240px at 50% 0%, rgba(232, 200, 114, 0.065), transparent 72%), var(--st-surface);
+  color: var(--st-ink);
+  border: 1px solid var(--st-rule-strong);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(232, 200, 114, 0.14);
+}
+body[data-theme="studio"] .is-detail .dt-kicker { color: var(--st-accent); }
+body[data-theme="studio"] .is-detail .modal-close { color: var(--st-muted); }
+body[data-theme="studio"] .is-detail .modal-close:hover { background: rgba(255, 255, 255, 0.08); color: var(--st-ink); }
+body[data-theme="studio"] .is-detail .dt-title { color: var(--st-ink); }
+body[data-theme="studio"] .is-detail .dt-tag { background: var(--st-surface-hi); color: var(--st-body); border: 1px solid var(--st-rule); }
+body[data-theme="studio"] .is-detail .dt-meta,
+body[data-theme="studio"] .is-detail .modal-nav { border-top-color: var(--st-rule); }
+body[data-theme="studio"] .is-detail .dt-meta-row,
+body[data-theme="studio"] .is-detail .dt-sec-title { border-bottom-color: var(--st-rule); }
+body[data-theme="studio"] .is-detail .dt-meta dt,
+body[data-theme="studio"] .is-detail .dt-sec-title,
+body[data-theme="studio"] .is-detail .dt-nav-dir,
+body[data-theme="studio"] .is-detail .modal-nav-pos { color: var(--st-muted); }
+body[data-theme="studio"] .is-detail .dt-sec-count { color: var(--st-muted); opacity: 0.7; }
+body[data-theme="studio"] .is-detail .dt-meta dd,
+body[data-theme="studio"] .is-detail .dt-desc { color: var(--st-body); }
+body[data-theme="studio"] .is-detail .dt-link { color: var(--st-accent); }
+body[data-theme="studio"] .is-detail .dt-cover { background: #0e0e13; border: 1px solid var(--st-rule); }
+body[data-theme="studio"] .is-detail .dt-gal-thumb { background: #0e0e13; border-color: var(--st-rule); }
+body[data-theme="studio"] .is-detail .dt-gal-thumb:hover { border-color: var(--st-accent); }
+body[data-theme="studio"] .is-detail .dt-gal-item figcaption,
+body[data-theme="studio"] .is-detail .detail-video-item figcaption { color: var(--st-muted); }
+body[data-theme="studio"] .is-detail .dt-nav-btn { border-color: var(--st-rule-strong); }
+body[data-theme="studio"] .is-detail .dt-nav-btn:hover { border-color: var(--st-accent); background: var(--st-surface-hi); }
+body[data-theme="studio"] .is-detail .dt-nav-name { color: var(--st-ink); }
+body[data-theme="studio"] .is-detail .btn-line { background: transparent; border-color: var(--st-rule-strong); color: var(--st-ink); }
+body[data-theme="studio"] .is-detail .btn-line:hover { background: rgba(255, 255, 255, 0.08); }
+body[data-theme="studio"] .is-detail .btn-danger { color: #f08080; border-color: rgba(240, 128, 128, 0.45); }
+body[data-theme="studio"] .is-detail .btn-danger:hover { background: rgba(240, 128, 128, 0.1); }
 
 /* ── 详情:视频嵌入(B站 / YouTube)── */
 .detail-videos { margin: 1.4rem 0; }
@@ -3307,7 +3395,7 @@ body.is-previewing { padding-top: 52px; }
     zh: {
       navWorks: '作品', navAbout: '关于', all: '全部', filterLabel: '分类:',
       noImg: '无图', readMore: '阅读全文 →', noDesc: '(没有描述)',
-      techLabel: '技术 / 工具:', galleryTitle: '项目图集',
+      techLabel: '技术 / 工具:', galleryTitle: '项目图集', toolsShort: '技术 / 工具', linkShort: '链接', projWord: '作品', closeLb: '关闭', imgOf: '图',
       magKicker: '作品集 · 个人主页', magSection: '作品 / Works', magCat: '随笔',
       studioHint: '— 拖动节点 · 点节点看详情 · 悬停高亮它的连线',
       studioHintTouch: '— 点一个作品看详情',
@@ -3319,7 +3407,7 @@ body.is-previewing { padding-top: 52px; }
     en: {
       navWorks: 'Work', navAbout: 'About', all: 'All', filterLabel: 'Filter:',
       noImg: 'No image', readMore: 'Read more →', noDesc: '(No description)',
-      techLabel: 'Tools:', galleryTitle: 'Gallery',
+      techLabel: 'Tools:', galleryTitle: 'Gallery', toolsShort: 'Tools', linkShort: 'Link', projWord: 'Project', closeLb: 'Close', imgOf: 'Image',
       magKicker: 'Portfolio · Personal', magSection: 'Selected Works', magCat: 'Essay',
       studioHint: '— drag nodes · click to open · hover to highlight links',
       studioHintTouch: '— tap a project to open',
@@ -5468,18 +5556,68 @@ body.is-previewing { padding-top: 52px; }
 
   function detailHash(id) { return '#p=' + encodeURIComponent(id); }
 
+  // ── 详情图集灯箱:叠在详情弹窗之上,Esc/点背景只关灯箱,←/→ 翻图 ──
+  let detailGallery = [];   // 当前详情的图集 [{src,caption}],openDetail 时填
+  let lbIndex = -1;         // 灯箱当前图序号;-1=未打开
+  function openLightbox(i) {
+    if (!detailGallery.length) return;
+    lbIndex = (i + detailGallery.length) % detailGallery.length;
+    const g = detailGallery[lbIndex];
+    let lb = document.getElementById('dt-lightbox');
+    if (!lb) {
+      lb = document.createElement('div');
+      lb.id = 'dt-lightbox'; lb.className = 'dt-lightbox';
+      lb.innerHTML = `
+        <button type="button" class="dt-lb-close" aria-label="${esc(t('closeLb'))}">×</button>
+        <button type="button" class="dt-lb-arrow prev" aria-label="${esc(t('prevProj'))}">‹</button>
+        <figure class="dt-lb-fig"><img alt=""><figcaption><span class="dt-lb-count"></span><span class="dt-lb-cap"></span></figcaption></figure>
+        <button type="button" class="dt-lb-arrow next" aria-label="${esc(t('nextProj'))}">›</button>`;
+      lb.onclick = e => { if (e.target === lb || e.target.classList.contains('dt-lb-fig')) closeLightbox(); };
+      lb.querySelector('.dt-lb-close').onclick = closeLightbox;
+      lb.querySelector('.dt-lb-arrow.prev').onclick = () => openLightbox(lbIndex - 1);
+      lb.querySelector('.dt-lb-arrow.next').onclick = () => openLightbox(lbIndex + 1);
+      $('modal-container').appendChild(lb);
+    }
+    lb.querySelector('img').src = g.src;   // src 已过 safeImg;用属性赋值不拼 HTML
+    lb.querySelector('.dt-lb-count').textContent = `${lbIndex + 1} / ${detailGallery.length}`;
+    lb.querySelector('.dt-lb-cap').textContent = g.caption;
+    lb.classList.toggle('single', detailGallery.length < 2);
+  }
+  function closeLightbox() {
+    lbIndex = -1;
+    const lb = document.getElementById('dt-lightbox');
+    if (lb) lb.remove();
+  }
+
   function openDetail(id, fromNav, replaceHash) {
     const praw = state.projects.find(x => x.id === id);
     if (!praw) return;
     const p = viewProject(praw);   // 按当前语言取文字/图说;标签仍是中文 key,显示时过 tagLabel
-    const imgHtml  = p.image
-      ? `<img src="${p.image}" style="width:100%;max-height:70vh;object-fit:contain;background:#f3f3f0;border-radius:6px;margin-bottom:1.2rem;">`
+    const list = getFilteredProjects().filtered;
+    const idx  = list.findIndex(x => x.id === p.id);
+    const pad2 = n => String(n).padStart(2, '0');
+    const coverSrc = p.image ? safeImg(p.image) : '';
+    const coverHtml = coverSrc
+      ? `<div class="dt-cover"><img src="${esc(coverSrc)}" alt=""></div>`
       : '';
     const tagHtml  = (p.tags || []).length
-      ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1rem;">${(p.tags || []).map(tg => `<span style="font-size:11px;padding:3px 10px;background:#f3f3f0;border-radius:10px;color:#666;">${esc(tagLabel(tg))}</span>`).join('')}</div>`
+      ? `<div class="dt-tags">${(p.tags || []).map(tg => `<span class="dt-tag">${esc(tagLabel(tg))}</span>`).join('')}</div>`
       : '';
-    const techHtml = p.tech ? `<div style="font-size:13px;margin:1rem 0;color:#777;"><strong style="color:#333;">${esc(t('techLabel'))}</strong> ${esc(p.tech)}</div>` : '';
-    const linkHtml = p.link ? `<div style="margin:1rem 0;"><a href="${esc(p.link)}" target="_blank" rel="noopener" style="color:#185fa5;">→ ${esc(p.link)}</a></div>` : '';
+    let linkText = p.link || '';
+    try { const u = new URL(p.link); linkText = u.host.replace(/^www\./, '') + (u.pathname.length > 1 ? u.pathname : ''); } catch (_) {}
+    const metaRows = [
+      p.tech ? `<div class="dt-meta-row"><dt>${esc(t('toolsShort'))}</dt><dd>${esc(p.tech)}</dd></div>` : '',
+      p.link ? `<div class="dt-meta-row"><dt>${esc(t('linkShort'))}</dt><dd><a class="dt-link" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(linkText)} ↗</a></dd></div>` : ''
+    ].join('');
+    const metaHtml = metaRows ? `<dl class="dt-meta">${metaRows}</dl>` : '';
+    const heroHtml = `
+      <div class="dt-hero${coverHtml ? '' : ' no-cover'}">
+        ${coverHtml}
+        <div class="dt-info">
+          <h2 class="dt-title">${esc(p.title)}</h2>
+          ${tagHtml}${metaHtml}
+        </div>
+      </div>`;
     const safeVideos = cleanVideos(p.videos);
     const videoHtml = safeVideos.length
       ? `<div class="detail-videos">
@@ -5495,16 +5633,21 @@ body.is-previewing { padding-top: 52px; }
              </figure>`).join('')}
          </div>`
       : '';
+    const descHtml = `<div class="dt-desc">${esc(p.description || t('noDesc'))}</div>`;
     const safeGallery = (p.gallery || []).filter(g => safeImg(g.url));
+    detailGallery = safeGallery.map(g => ({ src: safeImg(g.url), caption: g.caption || '' }));
+    // 图集:小缩略图网格(不再整列大图),点开进灯箱看原图
     const galleryHtml = safeGallery.length
-      ? `<div class="detail-gallery">
-           <div class="detail-gallery-title">${esc(t('galleryTitle'))}</div>
-           ${safeGallery.map(g => `
-             <figure class="detail-gallery-item">
-               <img src="${esc(safeImg(g.url))}" alt="" loading="lazy">
+      ? `<section class="dt-gallery">
+           <div class="dt-sec-title">${esc(t('galleryTitle'))}<span class="dt-sec-count">${safeGallery.length}</span></div>
+           <div class="dt-gal-grid">
+           ${detailGallery.map((g, i) => `
+             <figure class="dt-gal-item">
+               <button type="button" class="dt-gal-thumb" data-gi="${i}" aria-label="${esc(t('imgOf'))} ${i + 1}"><img src="${esc(g.src)}" alt="" loading="lazy"></button>
                ${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ''}
              </figure>`).join('')}
-         </div>`
+           </div>
+         </section>`
       : '';
     const adminActions = state.isAdmin
       ? `<div class="modal-actions">
@@ -5512,19 +5655,23 @@ body.is-previewing { padding-top: 52px; }
           <button class="btn-line" data-modal-action="edit:${p.id}">编辑</button>
          </div>`
       : '';
-    const list = getFilteredProjects().filtered;
-    const idx  = list.findIndex(x => x.id === p.id);
-    const navHtml = (idx >= 0 && list.length > 1)
-      ? `<div class="modal-nav">
-          <button class="btn-line" data-modal-action="step:-1">← ${esc(t('prevProj'))}</button>
-          <span class="modal-nav-pos">${idx + 1} / ${list.length}</span>
-          <button class="btn-line" data-modal-action="step:1">${esc(t('nextProj'))} →</button>
-         </div>`
-      : '';
+    let navHtml = '';
+    if (idx >= 0 && list.length > 1) {
+      const prev = viewProject(list[(idx - 1 + list.length) % list.length]);
+      const next = viewProject(list[(idx + 1) % list.length]);
+      navHtml = `<div class="modal-nav dt-nav">
+          <button class="dt-nav-btn prev" data-modal-action="step:-1"><span class="dt-nav-dir">← ${esc(t('prevProj'))}</span><span class="dt-nav-name">${esc(prev.title)}</span></button>
+          <span class="modal-nav-pos">${pad2(idx + 1)} / ${pad2(list.length)}</span>
+          <button class="dt-nav-btn next" data-modal-action="step:1"><span class="dt-nav-dir">${esc(t('nextProj'))} →</span><span class="dt-nav-name">${esc(next.title)}</span></button>
+         </div>`;
+    }
+    const kicker = idx >= 0 ? `${t('projWord')} ${pad2(idx + 1)} / ${pad2(list.length)}` : t('projWord');
     openModal(p.title,
-      imgHtml + tagHtml + videoHtml +
-      `<p style="line-height:1.7;white-space:pre-wrap;color:#333;">${esc(p.description || t('noDesc'))}</p>` +
-      techHtml + linkHtml + galleryHtml + adminActions + navHtml);
+      heroHtml + videoHtml + descHtml + galleryHtml + adminActions + navHtml,
+      { boxClass: 'is-detail', kicker });
+    document.querySelectorAll('#modal-bg .dt-gal-thumb').forEach(b => {
+      b.onclick = () => openLightbox(+b.dataset.gi);
+    });
     detailId = id;
     if (fromNav) {
       detailPushed = false;   // 深链/popstate 进来:没压新历史,关闭时只擦 hash,不能 back()(会退出本站)
@@ -6031,11 +6178,12 @@ body.is-previewing { padding-top: 52px; }
   let modalLocked = false;   // 当前弹窗是否锁背景(编辑器类,有未保存内容)
   function openModal(title, body, opts = {}) {
     modalLocked = !!opts.lockBackdrop;
+    lbIndex = -1;          // 重画弹窗(含翻到上/下一个作品)会冲掉灯箱节点
     $('modal-container').innerHTML = `
       <div class="modal-bg" id="modal-bg">
-        <div class="modal-box">
+        <div class="modal-box ${esc(opts.boxClass || '')}">
           <div class="modal-head">
-            <h3>${esc(title)}</h3>
+            ${opts.kicker ? `<span class="dt-kicker">${esc(opts.kicker)}</span>` : `<h3>${esc(title)}</h3>`}
             <button class="modal-close" id="modal-close">×</button>
           </div>
           ${body}
@@ -6082,6 +6230,7 @@ body.is-previewing { padding-top: 52px; }
     detailId = null;
     detailPushed = false;
     modalLocked = false;
+    lbIndex = -1; detailGallery = [];
     $('modal-container').innerHTML = '';
     // viaHistory=popstate 已经在退历史了,别再动;=== true 防误把 click 事件对象当真值
     if (viaHistory === true || !/^#p=/.test(location.hash)) return;
@@ -6097,6 +6246,11 @@ body.is-previewing { padding-top: 52px; }
 
   // Esc 关详情;编辑器有未保存内容,Esc 只提示(跟点背景一致);←/→ 在详情里翻上一个/下一个
   document.addEventListener('keydown', e => {
+    if (lbIndex >= 0) {   // 灯箱开着:按键只作用于灯箱,不关详情、不翻作品
+      if (e.key === 'Escape') closeLightbox();
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') openLightbox(lbIndex + (e.key === 'ArrowRight' ? 1 : -1));
+      return;
+    }
     if (e.key === 'Escape') {
       if (!$('modal-container').firstElementChild) return;
       if (modalLocked) { toast('修改未保存 · 点右上角 × 退出,或先保存'); return; }
