@@ -2981,7 +2981,7 @@ body[data-theme="warm"] .about-panel .about-contact-list a {
 .ab-work-cat { font-size: 12px; opacity: 0.6; white-space: nowrap; max-width: 14em; overflow: hidden; text-overflow: ellipsis; }
 .ab-work-go { opacity: 0.4; transition: opacity 0.2s ease, transform 0.2s ease; }
 .ab-work:hover .ab-work-go { opacity: 1; transform: translateX(3px); }
-.ab-contact .about-contact-list { display: flex; flex-wrap: wrap; gap: 0.6rem 1.6rem; }
+.about-panel.ab-visitor .ab-contact .about-contact-list { display: flex; flex-wrap: wrap; gap: 0.6rem 1.6rem; }
 @media (max-width: 720px) {
   .ab-body { grid-template-columns: 1fr; gap: 1.8rem; }
   .ab-fact-n { font-size: 28px; }
@@ -5585,12 +5585,12 @@ body.is-previewing { padding-top: 52px; }
   // 结构四主题共用,版式与配色由各主题 CSS(body[data-theme=x] .ab-*)决定。
   function renderAboutVisitor() {
     const L = (zh, en) => EN() ? en : zh;
-    const bio = getBio();
+    const bio = String(getBio() || '').trim();
     const socials = getSocials();
     const projects = state.projects.map(viewProject);
     // 方向:按标签出现次数排序(显示走 tagLabel)
     const tagCount = new Map();
-    state.projects.forEach(p => (p.tags || []).forEach(tg => tagCount.set(tg, (tagCount.get(tg) || 0) + 1)));
+    state.projects.forEach(p => (Array.isArray(p.tags) ? p.tags : []).forEach(tg => { if (tg) tagCount.set(tg, (tagCount.get(tg) || 0) + 1); }));
     const topTags = [...tagCount.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8);
     // 工具:把各作品 tech 字段按常见分隔符拆开计数,大小写不敏感合并,保留首次出现的写法
     const toolCount = new Map();
@@ -5608,7 +5608,7 @@ body.is-previewing { padding-top: 52px; }
     const featured = projects.slice(0, 4);
     const pad2 = n => String(n).padStart(2, '0');
     const facts = [
-      { n: projects.length, label: L('件作品', 'works') },
+      projects.length ? { n: projects.length, label: L('件作品', projects.length === 1 ? 'work' : 'works') } : null,
       topTools.length ? { n: toolCount.size, label: L('项工具 / 技术', 'tools & tech') } : null
     ].filter(Boolean);
     return `
@@ -5635,7 +5635,7 @@ body.is-previewing { padding-top: 52px; }
               <li class="ab-work" data-proj="${esc(p.id)}">
                 <span class="ab-work-no">${pad2(i + 1)}</span>
                 <span class="ab-work-title">${esc(p.title)}</span>
-                <span class="ab-work-cat">${esc(tagLabel((p.tags || [])[0]) || '')}</span>
+                <span class="ab-work-cat">${Array.isArray(p.tags) && p.tags[0] ? esc(tagLabel(p.tags[0])) : ''}</span>
                 <span class="ab-work-go" aria-hidden="true">→</span>
               </li>`).join('')}
             </ol>
