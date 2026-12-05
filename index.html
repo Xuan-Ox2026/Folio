@@ -4379,8 +4379,12 @@ body.is-previewing { padding-top: 52px; }
     nodes.forEach(n => { n.edges = []; });
     links.forEach(l => { l.s.edges.push(l); l.t.edges.push(l); });
 
+    // 退火系数:1=全速,每步衰减,低于 ALPHA_MIN 即视为稳定停转;拖拽/缩放时再"加热"
+    let alpha = 1;
+    const ALPHA_MIN = 0.02, ALPHA_DECAY = 0.985;
     // ── 力模拟一步(椭圆轨道 + 矩形包围盒防重叠碰撞)──
     function step() {
+      alpha *= ALPHA_DECAY;
       for (let i = 0; i < nodes.length; i++) {
         for (let j = i + 1; j < nodes.length; j++) {
           const a = nodes[i], b = nodes[j];
@@ -4437,7 +4441,8 @@ body.is-previewing { padding-top: 52px; }
         n.vx += (tx - n.x) * 0.028;
         n.vy += (ty - n.y) * 0.028;
         n.vx *= 0.8; n.vy *= 0.8;
-        n.x += n.vx; n.y += n.vy;
+        // 位移乘 alpha(退火系数):越到后面动得越少,最终冻结,不会因为碰撞力来回推而一直抖
+        n.x += n.vx * alpha; n.y += n.vy * alpha;
         const padX = n.hx + (isCompact ? 8 : 14);
         n.x = Math.max(padX, Math.min(W - padX, n.x));
         n.y = Math.max(padTop, Math.min(H - padBot, n.y));
@@ -4608,14 +4613,15 @@ body.is-previewing { padding-top: 52px; }
         n.fx = n.x; n.fy = n.y;
         try { svg.setPointerCapture(e.pointerId); } catch (_) {}
       }
-      startLoop();
+      // 单纯按下(点击开详情)不重启模拟,真拖动了才在 pointermove 里加热
     });
     svg.addEventListener('pointermove', e => {
       if (!drag) return;
       if (Math.hypot(e.clientX - downX, e.clientY - downY) > 5) moved = true;
       if (coarse) return;
       const r = svg.getBoundingClientRect();
-      drag.fx = e.clientX - r.left; drag.fy = e.clientY - r.top; startLoop();
+      drag.fx = e.clientX - r.left; drag.fy = e.clientY - r.top;
+      if (moved) startLoop(0.3);
     });
     svg.addEventListener('pointerup', () => {
       if (!drag) return;
@@ -4634,7 +4640,7 @@ body.is-previewing { padding-top: 52px; }
       svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
       syncBackdrop();
       center.fx = cx; center.fy = cy;
-      startLoop();
+      startLoop(0.5);
     };
     window.addEventListener('resize', onResize);
     let ro = null;
@@ -4646,19 +4652,20 @@ body.is-previewing { padding-top: 52px; }
     studioConstel = ctx;
 
     // ── 主循环:实例失效/无连接/切主题/切 tab 即自停;静止后停转省电,交互再唤醒 ──
-    let running = false, settle = 0;
+    let running = false;
     function frame() {
       if (studioConstel !== ctx || !svg.isConnected
           || document.body.getAttribute('data-theme') !== 'studio' || state.tab !== 'projects') {
         running = false; return;
       }
-      step(); paint(); settle++;
-      if (settle > 240 && !drag) { running = false; return; }
+      if (drag) alpha = Math.max(alpha, 0.3);   // 拖着不放时保持可动
+      step(); paint();
+      if (alpha < ALPHA_MIN && !drag) { running = false; return; }
       ctx.raf = requestAnimationFrame(frame);
     }
-    function startLoop() {
+    function startLoop(heat) {
       if (studioConstel !== ctx) return;
-      settle = 0;
+      if (heat) alpha = Math.max(alpha, heat);
       if (!running) { running = true; ctx.raf = requestAnimationFrame(frame); }
     }
 
