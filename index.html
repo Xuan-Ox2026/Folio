@@ -1804,18 +1804,35 @@ body[data-theme="gallery"] .gal-tools .tag-toggle:hover {
 .gal-tools .add-btn:hover { background: var(--gal-ink); color: var(--gal-wall); }
 
 /* ── 展墙作品网格:平齐挂画、16:10 原生横幅、桌面 3 列 / 平板 2 列 / 移动 1 列 ── */
-.gal-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 44px 30px;
-  padding: 0 0 76px;
-  align-items: start;
+/* 挂墙排法(桌面):每排 3 幅,L/M/S 三档宽度错落,画框垂直居中=共用视线中线;展签绝对定位挂在画框下方,
+   不参与居中计算。最大一档 352px,不比旧 3 列网格的单张大。 */
+.gal-wall { padding: 8px 0 40px; }
+.gal-row {
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  gap: 0 76px;
+  padding-bottom: 104px;   /* 给下方展签留位 */
+}
+.gal-row::before {          /* 视线中线:一条极淡的墙线,只在画框间隙里露出来 */
+  content: ''; position: absolute; left: 0; right: 0;
+  top: calc(50% - 52px); height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(23, 22, 20, 0.12) 8%, rgba(23, 22, 20, 0.12) 92%, transparent);
+  pointer-events: none;
 }
 .gal-card {
   cursor: pointer;
   min-width: 0;
+  position: relative; z-index: 1;
   display: flex; flex-direction: column;
 }
+.gal-card.sz-l { flex: 0 1 352px; }
+.gal-card.sz-m { flex: 0 1 278px; }
+.gal-card.sz-s { flex: 0 1 214px; }
+.gal-row .gal-card-body {
+  position: absolute; top: 100%; left: 0; right: 0;
+  padding-left: 11px; border-left: 1px solid rgba(23, 22, 20, 0.35);
+}
+.gal-card.sz-s .gal-card-body h3 { font-size: 18px; }
 .gal-card-mat {
   padding: 8px;
   background: var(--gal-wall);
@@ -1932,10 +1949,12 @@ body[data-theme="gallery"] .about-panel .about-contact-list a {
 }
 
 @media (max-width: 1099px) {
-  .gal-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 38px 26px;
-  }
+  /* 平板:拆掉"排",退回 2 列平齐挂;展签回到文档流 */
+  .gal-wall { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 30px; padding-bottom: 76px; }
+  .gal-row { display: contents; }
+  .gal-row::before { display: none; }
+  .gal-row .gal-card-body { position: static; }
+  .gal-card.sz-s .gal-card-body h3 { font-size: 21px; }
 }
 
 @media (max-width: 719px) {
@@ -1966,13 +1985,13 @@ body[data-theme="gallery"] .about-panel .about-contact-list a {
   .gal-section { padding: 18px 0 12px; }
   .gal-tools { gap: 0.55rem 0.75rem; padding-bottom: 22px; }
   body[data-theme="gallery"] .gal-tools .tag-chips { --chip-gap: 0.45rem 1rem; }
-  .gal-grid {
+  .gal-wall {
     grid-template-columns: 1fr;
     gap: 32px;
     padding-bottom: 56px;
   }
   .gal-card-mat { padding: 7px; }
-  .gal-card-body h3 { font-size: 19.5px; }
+  .gal-card-body h3, .gal-card.sz-s .gal-card-body h3 { font-size: 19.5px; }
   .gal-footer { padding: 28px 0 5.25rem; }
   body[data-theme="gallery"] .about-panel { padding: 2.25rem 0 4.5rem; }
 }
@@ -4973,11 +4992,11 @@ body.is-previewing { padding-top: 52px; }
     const mailHref = mail ? (/^mailto:/i.test(mail.url.trim()) ? mail.url.trim() : 'mailto:' + mail.url.trim()) : '';
 
     const fmtNo = n => String(n).padStart(3, '0');
-    const renderCard = (p, i) => {
+    const renderCard = (p, i, size) => {
       const pimg = safeImg(p.image);
       const catText = tagLabel((p.tags || [])[0]) || (EN() ? 'Selected' : '作品');
       return `
-        <article class="gal-card" data-proj="${esc(p.id)}">
+        <article class="gal-card sz-${size || 'm'}" data-proj="${esc(p.id)}">
           <div class="gal-card-mat">
             <div class="gal-card-img ${pimg ? '' : 'empty'}">
               ${pimg
@@ -4998,7 +5017,17 @@ body.is-previewing { padding-top: 52px; }
 
     const worksContent = !filtered.length
       ? `<div class="gal-empty">${esc(t('emptyWorks'))}</div>`
-      : `<div class="gal-grid">${filtered.map(renderCard).join('')}</div>`;
+      : (() => {
+          // 挂墙排法:每 3 幅一面墙,三档尺寸(L/M/S)逐排轮换,同排画框共用一条视线中线(垂直居中)
+          const SIZES = [['l', 'm', 's'], ['s', 'l', 'm'], ['m', 's', 'l']];
+          const rows = [];
+          for (let r = 0; r * 3 < filtered.length; r++) {
+            const pat = SIZES[r % SIZES.length];
+            rows.push(`<div class="gal-row">${filtered.slice(r * 3, r * 3 + 3)
+              .map((p, k) => renderCard(p, r * 3 + k, pat[k])).join('')}</div>`);
+          }
+          return `<div class="gal-wall">${rows.join('')}</div>`;
+        })();
 
     const countLabel = !filtered.length
       ? `${fmtNo(0)} / ${fmtNo(totalCount)}`
