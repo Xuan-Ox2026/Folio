@@ -3825,13 +3825,21 @@ body.is-previewing { padding-top: 52px; }
   const t = k => (UI[EN() ? 'en' : 'zh'][k] ?? UI.zh[k] ?? k);
   const enProfile = () => (state.profile.i18n && state.profile.i18n.en) || {};
   // 标签:中文词当内部 key(筛选不动);英文模式按字典显示,未翻译回退中文
+  // 英文标签清洗:多空格并一个、连字符单侧空格("full- stack")、去首尾逗号/分号等("content generation,")
+  function cleanTagText(v) {
+    return String(v ?? '')
+      .replace(/\s+/g, ' ')
+      .replace(/([^\s-])-\s+(?=[^\s-])/g, '$1-')   // 只修单侧多打的空格;"A - B" 两侧都有空格视为有意分隔,保留
+      .replace(/([^\s-])\s+-(?=[^\s-])/g, '$1-')
+      .replace(/^[\s,，;；、。]+|[\s,，;；、。]+$/g, '');   // 不去英文句点:保护 .NET / e.g. / Inc.
+  }
   function tagLabel(tg) {
     if (!EN()) return tg;
     // 用 Object.hasOwn 取值:tag 名为 __proto__/toString/constructor 时不会踩到原型成员(与 safeVideo 一致)
     const m = enProfile().tags;
     if (m && Object.hasOwn(m, tg)) {
-      const v = String(m[tg]);
-      if (v.trim()) return v;
+      const v = cleanTagText(m[tg]);
+      if (v) return v;
     }
     return tg;
   }
@@ -5667,7 +5675,7 @@ body.is-previewing { padding-top: 52px; }
         ? tags.map(tg => `
             <div class="tagtrans-row">
               <span class="tagtrans-key">${esc(tg)}</span>
-              <input type="text" data-tagkey="${esc(tg)}" value="${esc(dict[tg] || '')}" placeholder="English label">
+              <input type="text" data-tagkey="${esc(tg)}" value="${esc(Object.hasOwn(dict, tg) ? cleanTagText(dict[tg]) : '')}" placeholder="English label">
             </div>`).join('')
         : '<div style="opacity:0.55;font-size:13px;">还没有标签。先在中文区给项目加标签,这里就能填它们的英文。</div>';
       return `
@@ -5974,7 +5982,7 @@ body.is-previewing { padding-top: 52px; }
       en.bio     = bioEl.value.trim();
       const dict = Object.create(null);   // 无原型:tag 名为 __proto__ 等也能正常存
       document.querySelectorAll('[data-tagkey]').forEach(inp => {
-        const v = inp.value.trim();
+        const v = cleanTagText(inp.value);
         if (v) dict[inp.dataset.tagkey] = v;   // 只存填了的;留空表示回退中文
       });
       en.tags = dict;
