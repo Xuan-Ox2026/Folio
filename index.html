@@ -6681,7 +6681,13 @@ body.is-previewing { padding-top: 52px; }
   ];
   const honorLevelRank = k => { const i = HONOR_LEVELS.findIndex(l => l.key === k); return i < 0 ? HONOR_LEVELS.length - 1 : i; };
   const honorLevelLabel = k => { const l = HONOR_LEVELS[honorLevelRank(k)]; return EN() ? l.en : l.zh; };
-  function rawHonors() { return Array.isArray(state.profile.honors) ? state.profile.honors.filter(h => h && h.title) : []; }
+  function rawHonors() {
+    if (!Array.isArray(state.profile.honors)) return [];
+    const list = state.profile.honors.filter(h => h && typeof h === 'object' && h.title);
+    // 旧数据/导入 JSON 缺 id:补一个(只在内存,下次保存写回),否则无法定位编辑/灯箱错位
+    list.forEach(h => { if (!h.id) h.id = 'h' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); h.id = String(h.id); });
+    return list;
+  }
   // 显示用:按当前语言取文字;排序 = 级别高在前,同级别新的在前
   function getHonors() {
     return rawHonors().map(h => {
@@ -6691,7 +6697,7 @@ body.is-previewing { padding-top: 52px; }
       return {
         id: String(h.id || ''), level, levelLabel: honorLevelLabel(level),
         title: loc(h.title, h.title_en), rank: loc(h.rank, h.rank_en), issuer: loc(h.issuer, h.issuer_en),
-        date: /^\d{4}(-\d{2})?$/.test(h.date || '') ? h.date : '',
+        date: /^\d{4}(-\d{2})?$/.test(h.date == null ? '' : String(h.date)) ? String(h.date) : '',
         image: img,
         project: proj ? { id: proj.id, title: viewProject(proj).title } : null
       };
@@ -6756,11 +6762,12 @@ body.is-previewing { padding-top: 52px; }
 
   // 点荣誉:站主 → 编辑;访客 → 有证书图就开灯箱(可 ←/→ 翻所有证书)
   function onHonorClick(id) {
-    if (state.isAdmin) { openHonorEditor(rawHonors().find(h => String(h.id) === id) || null); return; }
+    if (state.isAdmin) { const h = rawHonors().find(x => x.id === id); if (h) openHonorEditor(h); return; }
     const withImg = getHonors().filter(h => h.image);
     const i = withImg.findIndex(h => h.id === id);
     if (i < 0) return;
     detailGallery = withImg.map(h => ({ src: h.image, caption: [h.title, h.rank, formatHonorDate(h.date)].filter(Boolean).join(' · ') }));
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();  // 别让背后的卡片继续吃 Enter/空格
     openLightbox(i);
   }
 
@@ -6771,7 +6778,9 @@ body.is-previewing { padding-top: 52px; }
     const uploaded = [];        // 本次新传的图:没保存就关闭时删掉
     let saved = false, uploading = false;
     const projOpts = state.projects.map(p => `<option value="${esc(p.id)}" ${p.id === d.project_id ? 'selected' : ''}>${esc(p.title)}</option>`).join('');
-    const lvOpts = HONOR_LEVELS.map(l => `<option value="${l.key}" ${l.key === d.level ? 'selected' : ''}>${l.zh}</option>`).join('');
+    const curLevel = HONOR_LEVELS.some(l => l.key === d.level) ? d.level : 'other';   // 脏/缺级别按「其他」,别默认成国家级
+    const lvOpts = HONOR_LEVELS.map(l => `<option value="${l.key}" ${l.key === curLevel ? 'selected' : ''}>${l.zh}</option>`).join('');
+    const origDate = d.date == null ? '' : String(d.date);
     const pair = (id, zhLabel, zhVal, zhPh, enVal, enPh) => `
       <div class="form-row hn-form-pair">
         <span class="label">${zhLabel}</span>
@@ -6791,7 +6800,7 @@ body.is-previewing { padding-top: 52px; }
       <div class="form-row hn-form-pair">
         <span class="label">级别 / 获奖时间</span>
         <select id="h-level">${lvOpts}</select>
-        <input type="month" id="h-date" value="${esc(/^\d{4}-\d{2}$/.test(d.date || '') ? d.date : '')}">
+        <input type="month" id="h-date" placeholder="2025-05" value="${esc(/^\d{4}-\d{2}$/.test(origDate) ? origDate : '')}">
       </div>
       <div class="form-row">
         <span class="label">关联作品(可选 · 靠哪个作品拿的奖)</span>
@@ -6804,74 +6813,108 @@ body.is-previewing { padding-top: 52px; }
       </div>`;
     openModal(isNew ? '添加荣誉' : '编辑荣誉', body, { lockBackdrop: true });
     const session = {}; editorSession = session;
-    editorCleanup = () => { if (!saved) deleteGalleryImages(uploaded); };
+    let busy = false;           // 保存/删除请求飞行中:锁住关闭、换图、移除,防误删已落库的图
+    // 飞行中被强制关闭(如后退键):不删,宁可留一个孤儿文件也不能删掉可能刚落库的图
+    editorCleanup = () => { if (!saved && !busy) deleteGalleryImages(uploaded); };
+    const blockWhileBusy = () => toast('正在保存,请稍候');
+    const tryClose = () => { if (busy) return blockWhileBusy(); closeModal(); };
+    $('modal-close').onclick = tryClose;
+    // 拖图偏出上传框时别让浏览器直接打开图片(会离开页面、丢表单)
+    $('modal-bg').addEventListener('dragover', e => e.preventDefault());
+    $('modal-bg').addEventListener('drop', e => e.preventDefault());
 
     const zone = $('hn-img-zone'), picker = $('hn-img-input');
     const showImg = () => {
+      if (session !== editorSession || !$('hn-img-remove')) return;   // 弹窗已被关/覆盖
       zone.classList.toggle('has-img', !!image);
       zone.innerHTML = image ? `<img src="${esc(image.url)}">` : '点击或拖动证书照片到此处';
       $('hn-img-remove').style.display = image ? '' : 'none';
     };
     const takeFile = f => {
       if (!f) return;
+      if (busy) return blockWhileBusy();
       if (!f.type.startsWith('image/')) return toast('请选择图片文件');
       if (uploading) return toast('照片还在上传,请稍候');
       uploading = true; zone.textContent = '上传中…';
       compressImageBlob(f, 1600, 0.85)
-        .then(blob => uploadGalleryImage(blob))
+        .then(blob => {
+          if (blob.size > PER_IMG_MAX) throw new Error('__toobig__');
+          return uploadGalleryImage(blob);
+        })
         .then(({ url, path }) => {
           if (session !== editorSession) { deleteGalleryImages([path]); return; }  // 编辑器已关
           uploaded.push(path);
           image = { url, path };
-          showImg();
         })
-        .catch(err => { console.error('证书上传失败', err); toast('照片上传失败'); if (session === editorSession) showImg(); })
-        .finally(() => { uploading = false; });
+        .catch(err => { console.error('证书上传失败', err); toast(err && err.message === '__toobig__' ? '这张图太大,换张小一点的' : '照片上传失败'); })
+        .finally(() => { uploading = false; showImg(); });
     };
-    zone.onclick = () => picker.click();
+    zone.onclick = () => { if (busy || uploading) return; picker.click(); };
     picker.onchange = () => { takeFile(picker.files[0]); picker.value = ''; };
     zone.ondragover = e => { e.preventDefault(); };
     zone.ondrop = e => { e.preventDefault(); e.stopPropagation(); takeFile(e.dataTransfer.files[0]); };
-    $('hn-img-remove').onclick = () => { image = null; showImg(); };
-    $('hn-cancel').onclick = () => closeModal();
+    $('hn-img-remove').onclick = () => {
+      if (busy) return blockWhileBusy();
+      if (uploading) return toast('照片还在上传,请稍候');
+      image = null; showImg();
+    };
+    $('hn-cancel').onclick = tryClose;
+
+    // 统一的落库:异常(断网等)也当失败处理,保证回滚+按钮复位
+    const persistSafe = async () => {
+      try { return await persistProfile(); }
+      catch (e) { console.error('保存荣誉失败', e); toast('网络异常,保存失败'); return false; }
+    };
+    const setBusy = (on, btn, text) => {
+      busy = on;
+      ['hn-cancel', 'hn-del', 'hn-save', 'hn-img-remove'].forEach(id => { const b = $(id); if (b && b !== btn) b.disabled = on; });
+      setBtnLoading(btn, on, text);
+    };
 
     $('hn-save').onclick = async () => {
+      if (busy) return;
       if (uploading) return toast('照片还在上传,请稍候');
       const v = id => $(id).value.trim();
       const title = v('h-title');
       if (!title) { toast('请填写荣誉名称'); $('h-title').focus(); return; }
+      // 日期:月份控件给 YYYY-MM;不支持 month 的浏览器(桌面 Safari)是文本框,接受 2025-05 / 2025.05 / 2025
+      let date = v('h-date').replace(/[./年]/g, '-').replace(/月$/, '').replace(/-(\d)$/, '-0$1').replace(/-$/, '');
+      if (!date && /^\d{4}$/.test(origDate)) date = origDate;          // 原来只有年份、没动过:保留
+      if (date && !/^\d{4}(-(0[1-9]|1[0-2]))?$/.test(date)) { toast('获奖时间格式:2025-05'); $('h-date').focus(); return; }
       const item = {
         id: isNew ? (crypto.randomUUID ? crypto.randomUUID() : 'h' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7)) : d.id,
         title, title_en: v('h-title-en'), rank: v('h-rank'), rank_en: v('h-rank-en'),
         issuer: v('h-issuer'), issuer_en: v('h-issuer-en'),
-        level: $('h-level').value, date: $('h-date').value || '',
-        image, project_id: $('h-proj').value || ''
+        level: $('h-level').value, date,
+        image: image ? { url: image.url, path: image.path } : null, project_id: $('h-proj').value || ''
       };
       const before = state.profile.honors;
       const list = rawHonors().slice();
       const idx = list.findIndex(x => x.id === item.id);
       if (idx >= 0) list[idx] = item; else list.push(item);
       state.profile.honors = list;
-      const btn = $('hn-save'); setBtnLoading(btn, true);
-      const ok = await persistProfile();
-      if (!ok) { state.profile.honors = before; setBtnLoading(btn, false, '保存'); return; }
-      saved = true;
-      // 保存成功后再清:被换掉/移除的旧图 + 本次传了又没用上的图
-      const oldPath = d.image && d.image.path;
-      const keep = image && image.path;
-      deleteGalleryImages([oldPath, ...uploaded].filter(p => p && p !== keep));
-      closeModal(); renderTheme(); toast('已保存');
+      const btn = $('hn-save'); setBusy(true, btn);
+      const ok = await persistSafe();
+      if (!ok) { state.profile.honors = before; setBusy(false, btn); return; }
+      saved = true; busy = false;
+      // 保存成功后再清:被换掉/移除的旧图 + 本次传了又没用上的图(以已提交的 item 为准)
+      const keep = item.image && item.image.path;
+      deleteGalleryImages([d.image && d.image.path, ...uploaded].filter(p => p && p !== keep));
+      if (session === editorSession) closeModal();
+      renderTheme(); toast('已保存');
     };
     if (!isNew) $('hn-del').onclick = async () => {
+      if (busy) return;
+      if (uploading) return toast('照片还在上传,请稍候');
       if (!confirm('确定删除这条荣誉?')) return;
       const before = state.profile.honors;
       state.profile.honors = rawHonors().filter(x => x.id !== d.id);
-      const ok = await persistProfile();
-      if (!ok) { state.profile.honors = before; return; }
-      saved = true;
+      const btn = $('hn-del'); setBusy(true, btn, '删除中…');
+      const ok = await persistSafe();
+      if (!ok) { state.profile.honors = before; setBusy(false, btn); return; }
+      saved = true; busy = false;
       deleteGalleryImages([d.image && d.image.path, ...uploaded].filter(Boolean));
-      closeModal();
-      if (!state.isAdmin && !rawHonors().length) state.tab = 'projects';
+      if (session === editorSession) closeModal();
       renderTheme(); toast('已删除');
     };
   }
@@ -6892,7 +6935,7 @@ body.is-previewing { padding-top: 52px; }
     });
     document.querySelectorAll('[data-honor]').forEach(el => {
       el.onclick = e => { if (!e.target.closest('[data-proj]')) onHonorClick(el.dataset.honor); };
-      el.onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === el) { e.preventDefault(); onHonorClick(el.dataset.honor); } };
+      el.onkeydown = e => { if (lbIndex >= 0) return; if ((e.key === 'Enter' || e.key === ' ') && e.target === el) { e.preventDefault(); onHonorClick(el.dataset.honor); } };
     });
     document.querySelectorAll('[data-action]').forEach(el => {
       el.onclick = () => handleAction(el.dataset.action);
@@ -7789,6 +7832,9 @@ body.is-previewing { padding-top: 52px; }
 
   let modalLocked = false;   // 当前弹窗是否锁背景(编辑器类,有未保存内容)
   function openModal(title, body, opts = {}) {
+    // 上一个编辑器没走 closeModal 就被覆盖(如后退键直接开详情):先跑它的清理,作废它的异步任务
+    if (editorCleanup) { const fn = editorCleanup; editorCleanup = null; fn(); }
+    editorSession = null;
     modalLocked = !!opts.lockBackdrop;
     lbIndex = -1;          // 重画弹窗(含翻到上/下一个作品)会冲掉灯箱节点
     $('modal-container').innerHTML = `
