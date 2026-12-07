@@ -4061,6 +4061,416 @@ body[data-theme="warm"] .hn-proj:focus-visible { outline-color: var(--wm-terra);
   .hn-item:hover, .hn-thumb, .hn-item:hover .hn-thumb { transform: none !important; }
 }
 
+/* ── 荣誉露出:速览条/角标/星标/详情获奖行 ── */
+.hn-medal { display: inline-block; width: 14px; height: 14px; flex: none; }
+
+/* 速览条(通用底版) */
+.hn-strip {
+  appearance: none; -webkit-appearance: none;
+  font: inherit; text-align: left; color: inherit;
+  display: flex; align-items: center; gap: 16px;
+  width: 100%; min-height: 54px; padding: 11px 16px;
+  margin: 1.25rem 0 0;
+  border: 1px solid rgba(127, 127, 127, 0.24);
+  border-radius: 8px; background: transparent;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.hn-strip:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.hn-strip-head {
+  flex: none; display: inline-flex; align-items: center; gap: 6px;
+  white-space: nowrap; line-height: 1.2;
+}
+.hn-strip-head .hn-medal { width: 15px; height: 15px; }
+.hn-strip-n { font-size: 20px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.hn-strip-l { font-size: 12px; opacity: 0.72; }
+.hn-strip-items {
+  flex: 1 1 0; min-width: 0;
+  display: flex; align-items: center; gap: 14px;
+  overflow: hidden;
+  border-left: 1px solid rgba(127, 127, 127, 0.22);
+  padding-left: 16px;
+}
+.hn-strip-item {
+  flex: 0 1 auto; min-width: 0;
+  display: inline-flex; align-items: center; gap: 7px;
+  overflow: hidden; line-height: 1.35;
+}
+.hn-strip-item + .hn-strip-item { position: relative; padding-left: 14px; }
+.hn-strip-item + .hn-strip-item::before {
+  content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+  width: 1px; height: 12px; background: currentColor; opacity: 0.24;
+}
+.hn-strip-item b { flex: none; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.hn-strip-title {
+  min-width: 0; font-size: 13px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.hn-strip-more {
+  flex: none; margin-left: auto;
+  font-size: 12px; white-space: nowrap; line-height: 1.2;
+  transition: color 0.18s ease, transform 0.18s ease, opacity 0.18s ease;
+}
+.hn-strip:hover .hn-strip-more { transform: translateX(3px); }
+
+/* 作品卡片角标(通用底版) */
+.hn-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  max-width: 100%; padding: 2px 8px; border-radius: 999px;
+  border: 1px solid rgba(127, 127, 127, 0.3);
+  font-size: 11.5px; font-weight: 500; line-height: 1.35;
+  vertical-align: middle;
+}
+.hn-badge .hn-medal { width: 13px; height: 13px; }
+.hn-badge > span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* 详情弹窗获奖行(通用底版) */
+.dt-award-list {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-direction: column; gap: 5px;
+}
+.dt-award-list li {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px;
+  line-height: 1.5;
+}
+.dt-award-rank { font-weight: 600; }
+.dt-award-title { min-width: 0; }
+.dt-award-date {
+  font-size: 11.5px; opacity: 0.65; white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 导航荣誉 tab 计数(通用底版) */
+.hn-tab-n {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 15px; height: 15px; padding: 0 4px; margin-left: 5px;
+  border-radius: 999px; border: 1px solid transparent;
+  font-size: 10px; font-weight: 500; line-height: 1;
+  letter-spacing: 0; text-transform: none;
+  font-variant-numeric: tabular-nums;
+  vertical-align: 1px;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
+}
+
+/* ── 荣誉露出 · studio ── */
+body[data-theme="studio"] .hn-strip {
+  margin: 1.3rem 0 0; padding: 11px 16px; border-radius: 6px;
+  background: linear-gradient(90deg, rgba(232, 200, 114, 0.065), transparent 38%), var(--st-surface);
+  border: 1px solid var(--st-rule-strong);
+}
+body[data-theme="studio"] .hn-strip:hover {
+  background: linear-gradient(90deg, rgba(232, 200, 114, 0.11), transparent 42%), var(--st-surface-hi);
+  border-color: rgba(232, 200, 114, 0.5);
+}
+body[data-theme="studio"] .hn-strip:focus-visible { outline: 2px solid var(--st-accent); outline-offset: 2px; }
+body[data-theme="studio"] .hn-strip-head .hn-medal { color: var(--st-accent); }
+body[data-theme="studio"] .hn-strip-n {
+  font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600;
+  letter-spacing: -0.02em; color: var(--st-accent);
+}
+body[data-theme="studio"] .hn-strip-l {
+  font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--st-muted); opacity: 1;
+}
+body[data-theme="studio"] .hn-strip-items { border-left-color: var(--st-rule-strong); }
+body[data-theme="studio"] .hn-strip-item + .hn-strip-item::before {
+  background: var(--st-rule-strong); opacity: 1;
+}
+body[data-theme="studio"] .hn-strip-item b {
+  font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500;
+  letter-spacing: 0.03em; color: var(--st-accent);
+  padding: 1px 6px; border-radius: 2px;
+  background: var(--st-accent-soft); border: 1px solid rgba(232, 200, 114, 0.34);
+}
+body[data-theme="studio"] .hn-strip-title {
+  font-family: 'Inter', -apple-system, sans-serif; font-size: 13px; color: var(--st-ink);
+}
+body[data-theme="studio"] .hn-strip-more {
+  font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--st-muted);
+}
+body[data-theme="studio"] .hn-strip:hover .hn-strip-more { color: var(--st-accent); }
+
+body[data-theme="studio"] .studio-row-foot { flex-wrap: wrap; row-gap: 0.45rem; }
+body[data-theme="studio"] .hn-badge {
+  border-radius: 3px; padding: 2px 8px;
+  font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.02em;
+  background: var(--st-accent-soft); color: var(--st-accent);
+  border-color: rgba(232, 200, 114, 0.38);
+}
+body[data-theme="studio"] .is-detail .dt-award-rank {
+  font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--st-accent);
+}
+body[data-theme="studio"] .is-detail .dt-award-title { color: var(--st-ink); }
+body[data-theme="studio"] .is-detail .dt-award-date {
+  font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--st-muted); opacity: 1;
+}
+body[data-theme="studio"] .hn-tab-n {
+  font-family: 'JetBrains Mono', monospace; border-radius: 2px;
+  background: rgba(255, 255, 255, 0.07); color: var(--st-body);
+  border-color: var(--st-rule-strong);
+}
+body[data-theme="studio"] .tab-nav button:hover .hn-tab-n {
+  color: var(--st-ink); border-color: rgba(232, 200, 114, 0.36);
+}
+body[data-theme="studio"] .tab-nav button.active .hn-tab-n {
+  background: var(--st-accent-soft); color: var(--st-accent);
+  border-color: rgba(232, 200, 114, 0.48);
+}
+
+/* studio 星图节点星标 */
+body[data-theme="studio"] .sc-award { pointer-events: none; }
+body[data-theme="studio"] .sc-award circle {
+  fill: var(--st-accent, #e8c872); stroke: #0e0e14; stroke-width: 2;
+  transition: filter 0.18s ease;
+}
+body[data-theme="studio"] .sc-award path { fill: #14130f; }
+body[data-theme="studio"] .sc-node:hover .sc-award circle,
+body[data-theme="studio"] .sc-node:focus-visible .sc-award circle,
+body[data-theme="studio"] .sc-node.is-hot .sc-award circle {
+  filter: drop-shadow(0 0 6px rgba(232, 200, 114, 0.55));
+}
+
+/* ── 荣誉露出 · mag ── */
+body[data-theme="mag"] .hn-strip {
+  margin: 1.35rem 0 0; padding: 12px 6px; border-radius: 0;
+  background: transparent;
+  border: none;
+  border-top: 1.5px solid var(--mag-ink);
+  border-bottom: 1px solid var(--mag-rule);
+}
+body[data-theme="mag"] .hn-strip:hover {
+  background: rgba(240, 236, 227, 0.62);
+  border-bottom-color: rgba(22, 20, 18, 0.34);
+}
+body[data-theme="mag"] .hn-strip:focus-visible { outline: 2px solid var(--mag-accent); outline-offset: 2px; }
+body[data-theme="mag"] .hn-strip-head .hn-medal { color: var(--mag-accent); }
+body[data-theme="mag"] .hn-strip-n {
+  font-family: 'Fraunces', serif; font-size: 22px; font-weight: 500;
+  letter-spacing: -0.02em; color: var(--mag-ink);
+}
+body[data-theme="mag"] .hn-strip-l {
+  font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--mag-muted); opacity: 1;
+}
+body[data-theme="mag"] .hn-strip-items { border-left-color: var(--mag-rule); }
+body[data-theme="mag"] .hn-strip-item { align-items: baseline; }
+body[data-theme="mag"] .hn-strip-item + .hn-strip-item::before {
+  background: rgba(22, 20, 18, 0.22); opacity: 1;
+}
+body[data-theme="mag"] .hn-strip-item b {
+  font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 500;
+  letter-spacing: 0.04em; color: var(--mag-accent);
+}
+body[data-theme="mag"] .hn-strip-title {
+  font-family: 'Fraunces', 'Noto Serif SC', serif; font-size: 14px; font-weight: 400;
+  color: var(--mag-ink);
+}
+body[data-theme="mag"] .hn-strip-more {
+  font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--mag-muted);
+}
+body[data-theme="mag"] .hn-strip:hover .hn-strip-more { color: var(--mag-accent); }
+
+body[data-theme="mag"] .mag-row-foot { flex-wrap: wrap; row-gap: 0.45rem; }
+body[data-theme="mag"] .hn-badge {
+  border-radius: 1px; padding: 2px 8px;
+  font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.04em;
+  background: rgba(140, 45, 35, 0.075); color: var(--mag-accent);
+  border-color: rgba(140, 45, 35, 0.34);
+}
+body[data-theme="mag"] .is-detail .dt-award-rank {
+  font-family: 'DM Mono', monospace; font-size: 11.5px; letter-spacing: 0.03em;
+  color: var(--mag-accent);
+}
+body[data-theme="mag"] .is-detail .dt-award-title {
+  font-family: 'Fraunces', 'Noto Serif SC', serif; font-size: 13.5px; color: var(--mag-ink);
+}
+body[data-theme="mag"] .is-detail .dt-award-date {
+  font-family: 'DM Mono', monospace; font-size: 11px; color: var(--mag-muted); opacity: 1;
+}
+body[data-theme="mag"] .hn-tab-n {
+  font-family: 'DM Mono', monospace; border-radius: 1px;
+  background: var(--mag-surface); color: var(--mag-muted);
+  border-color: var(--mag-rule);
+}
+body[data-theme="mag"] .tab-nav button:hover .hn-tab-n {
+  color: var(--mag-ink); border-color: rgba(22, 20, 18, 0.28);
+}
+body[data-theme="mag"] .tab-nav button.active .hn-tab-n {
+  background: var(--mag-accent); color: var(--mag-paper); border-color: var(--mag-accent);
+}
+
+/* ── 荣誉露出 · gallery ── */
+body[data-theme="gallery"] .hn-strip {
+  margin: 0 0 22px; padding: 12px 18px; border-radius: 0;
+  background: var(--gal-wall); border: 1px solid var(--gal-rule-strong);
+}
+body[data-theme="gallery"] .hn-strip:hover {
+  background: var(--gal-surface); border-color: var(--gal-ink);
+}
+body[data-theme="gallery"] .hn-strip:focus-visible { outline: 1.5px solid var(--gal-ink); outline-offset: 3px; }
+body[data-theme="gallery"] .hn-strip-head { gap: 7px; }
+body[data-theme="gallery"] .hn-strip-head .hn-medal { color: var(--gal-ink); opacity: 0.82; }
+body[data-theme="gallery"] .hn-strip-n {
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  font-size: 24px; font-weight: 500; line-height: 1; color: var(--gal-ink);
+}
+body[data-theme="gallery"] .hn-strip-l {
+  font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--gal-muted); opacity: 1;
+}
+body[data-theme="gallery"] .hn-strip-items { border-left-color: var(--gal-rule-strong); }
+body[data-theme="gallery"] .hn-strip-item { align-items: baseline; }
+body[data-theme="gallery"] .hn-strip-item + .hn-strip-item { padding-left: 16px; }
+body[data-theme="gallery"] .hn-strip-item + .hn-strip-item::before {
+  content: '·'; width: auto; height: auto; background: none;
+  font-family: 'DM Mono', monospace; font-size: 13px; line-height: 1;
+  color: var(--gal-rule-strong); opacity: 1;
+}
+body[data-theme="gallery"] .hn-strip-item b {
+  font-family: 'DM Mono', monospace; font-size: 10.5px; font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--gal-ink);
+}
+body[data-theme="gallery"] .hn-strip-title {
+  font-family: 'Cormorant Garamond', 'Noto Serif SC', serif; font-size: 15.5px; font-weight: 500;
+  color: var(--gal-body);
+}
+body[data-theme="gallery"] .hn-strip-more {
+  font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--gal-muted);
+}
+body[data-theme="gallery"] .hn-strip:hover .hn-strip-more { color: var(--gal-ink); }
+
+body[data-theme="gallery"] .gal-card-body .hn-badge {
+  margin-top: 6px; border-radius: 0; padding: 2px 7px;
+  font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.06em;
+  background: var(--gal-surface); color: var(--gal-ink);
+  border-color: var(--gal-rule-strong);
+}
+body[data-theme="gallery"] .is-detail .dt-award-rank {
+  font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--gal-ink);
+}
+body[data-theme="gallery"] .is-detail .dt-award-title {
+  font-family: 'Cormorant Garamond', 'Noto Serif SC', serif; font-size: 15px;
+  color: var(--gal-body);
+}
+body[data-theme="gallery"] .is-detail .dt-award-date {
+  font-family: 'DM Mono', monospace; font-size: 11px; color: var(--gal-muted); opacity: 1;
+}
+body[data-theme="gallery"] .hn-tab-n {
+  position: relative; top: -0.35em; vertical-align: baseline;
+  min-width: 0; height: auto; padding: 0; margin-left: 4px;
+  border: none; border-radius: 0; background: none;
+  font-family: 'DM Mono', monospace; font-size: 9.5px;
+  color: var(--gal-muted); opacity: 0.85;
+}
+body[data-theme="gallery"] .gal-nav .links button:hover .hn-tab-n,
+body[data-theme="gallery"] .gal-nav .links button.active .hn-tab-n {
+  color: var(--gal-ink); opacity: 1;
+}
+
+/* ── 荣誉露出 · warm ── */
+body[data-theme="warm"] .hn-strip {
+  position: relative; margin: 1.45rem 0 0; padding: 12px 18px; border-radius: 8px;
+  background: var(--wm-card);
+  border: 1px dashed rgba(194, 99, 70, 0.45);
+  box-shadow: 0 2px 6px rgba(54, 38, 25, 0.045), 0 6px 16px rgba(54, 38, 25, 0.04);
+}
+body[data-theme="warm"] .hn-strip::before {
+  content: ''; position: absolute; top: -6px; left: 24px; width: 48px; height: 12px;
+  transform: rotate(-2deg); border-radius: 1px;
+  background: rgba(201, 155, 91, 0.48);
+  box-shadow: 0 1px 2px rgba(54, 38, 25, 0.08);
+  pointer-events: none;
+}
+body[data-theme="warm"] .hn-strip:hover {
+  background: var(--wm-photo); border-color: var(--wm-terra);
+  box-shadow: 0 4px 12px rgba(54, 38, 25, 0.07), 0 8px 20px rgba(54, 38, 25, 0.06);
+}
+body[data-theme="warm"] .hn-strip:focus-visible { outline: 2px dashed var(--wm-terra); outline-offset: 3px; }
+body[data-theme="warm"] .hn-strip-head .hn-medal { color: var(--wm-terra); }
+body[data-theme="warm"] .hn-strip-n {
+  font-family: 'Caveat', cursive; font-size: 26px; font-weight: 600;
+  line-height: 0.9; color: var(--wm-terra);
+}
+body[data-theme="warm"] .hn-strip-l {
+  font-family: 'Noto Serif SC', serif; font-size: 13px; color: var(--wm-body); opacity: 1;
+}
+body[data-theme="warm"] .hn-strip-items {
+  border-left: 1.5px dashed var(--wm-rule); padding-left: 15px;
+}
+body[data-theme="warm"] .hn-strip-item + .hn-strip-item { padding-left: 14px; }
+body[data-theme="warm"] .hn-strip-item + .hn-strip-item::before {
+  content: '·'; width: auto; height: auto; background: none;
+  font-size: 14px; font-weight: 700; line-height: 1;
+  color: var(--wm-ochre); opacity: 0.85;
+}
+body[data-theme="warm"] .hn-strip-item b {
+  font-family: 'Noto Serif SC', serif; font-size: 11.5px; font-weight: 600;
+  color: #8f432c; background: var(--wm-terra-soft);
+  border: 1px dashed rgba(194, 99, 70, 0.42); border-radius: 5px;
+  padding: 1px 7px;
+}
+body[data-theme="warm"] .hn-strip-title {
+  font-family: 'Noto Serif SC', 'Fraunces', serif; font-size: 13.5px; color: var(--wm-ink);
+}
+body[data-theme="warm"] .hn-strip-more {
+  font-family: 'Noto Serif SC', serif; font-size: 12.5px; font-weight: 500;
+  color: #9e472d;
+}
+body[data-theme="warm"] .hn-strip:hover .hn-strip-more { color: var(--wm-terra); }
+
+body[data-theme="warm"] .warm-note-foot {
+  flex-wrap: wrap; gap: 0.45rem 0.85rem; padding-right: 20px;
+}
+body[data-theme="warm"] .hn-badge {
+  border-radius: 6px; padding: 2px 9px;
+  font-family: 'Noto Serif SC', serif; font-size: 11.5px; font-weight: 500;
+  background: rgba(201, 155, 91, 0.2); color: #6f5232;
+  border: 1px dashed rgba(201, 155, 91, 0.65);
+}
+body[data-theme="warm"] .is-detail .dt-award-rank {
+  font-family: 'Noto Serif SC', serif; font-weight: 600; color: var(--wm-terra);
+}
+body[data-theme="warm"] .is-detail .dt-award-title { color: var(--wm-ink); }
+body[data-theme="warm"] .is-detail .dt-award-date {
+  font-family: 'DM Mono', monospace; font-size: 11px; color: var(--wm-muted); opacity: 1;
+}
+body[data-theme="warm"] .hn-tab-n {
+  font-family: 'DM Mono', monospace; border-radius: 999px;
+  background: rgba(194, 99, 70, 0.12); color: #8f432c;
+  border: 1px dashed rgba(194, 99, 70, 0.42);
+}
+body[data-theme="warm"] .tab-nav button:hover .hn-tab-n {
+  background: rgba(194, 99, 70, 0.18); border-color: rgba(194, 99, 70, 0.6);
+}
+body[data-theme="warm"] .tab-nav button.active .hn-tab-n {
+  background: var(--wm-terra); color: var(--wm-photo);
+  border-style: solid; border-color: var(--wm-terra);
+}
+
+/* ── 荣誉露出 · 响应式 & 减动效 ── */
+@media (max-width: 720px) {
+  body[data-theme] .hn-strip { gap: 11px; padding: 10px 12px; min-height: 48px; }
+  body[data-theme="mag"] .hn-strip { padding: 10px 2px; }
+  body[data-theme="gallery"] .hn-strip { margin-bottom: 18px; }
+  body[data-theme="warm"] .hn-strip::before { left: 16px; width: 38px; height: 10px; top: -5px; }
+  body[data-theme] .hn-strip-items { padding-left: 12px; gap: 0; }
+  .hn-strip-item:nth-child(n+2) { display: none; }
+  body[data-theme] .hn-strip-more { font-size: 0; letter-spacing: 0; }
+  body[data-theme] .hn-strip-more::after { content: '→'; font-size: 14px; line-height: 1; display: inline-block; }
+}
+@media (max-width: 420px) {
+  /* 手机主力宽度:仍保留最高一条(等次 + 省略号标题),只剩「N 项荣誉」太单薄,访客不会点 */
+  .hn-strip-l { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hn-strip, .hn-strip-more, .hn-tab-n, body[data-theme="studio"] .sc-award circle { transition: none !important; }
+  .hn-strip:hover .hn-strip-more { transform: none !important; }
+}
+
 /* ── 关于面板:中/英编辑开关 + 标签翻译 ── */
 .about-langbar { display: flex; align-items: center; gap: 8px; margin-bottom: 1.5rem; }
 .about-langbar-label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.6; margin-right: 4px; }
@@ -5269,6 +5679,7 @@ body.is-previewing { padding-top: 52px; }
   function renderMag() {
     const root = $('root-mag');
     const { allTags, filtered } = getFilteredProjects();
+    const hnMap = honorsByProject();
     const today = new Date().toLocaleDateString(EN() ? 'en-US' : 'zh-CN', { year: 'numeric', month: 'short' });
     const bio = getBio();
     const totalCount = state.projects.length;
@@ -5300,6 +5711,7 @@ body.is-previewing { padding-top: 52px; }
             </div>
             <p class="mag-row-desc">${esc(p.description || '')}</p>
             <div class="mag-row-foot">
+              ${projHonorBadge(hnMap, p.id)}
               <span class="readmore">${esc(t('readMore'))}</span>
             </div>
           </div>
@@ -5310,6 +5722,7 @@ body.is-previewing { padding-top: 52px; }
     };
 
     const tabContent = state.tab === 'about' ? renderAboutPanel() : state.tab === 'honors' ? renderHonorsPanel() : `
+      ${honorStripHtml()}
       <div class="mag-section-rule">
         <span class="num">01</span>
         <span class="title">${esc(t('magSection'))}</span>
@@ -5390,6 +5803,7 @@ body.is-previewing { padding-top: 52px; }
   function renderStudio() {
     const root = $('root-studio');
     const { allTags, filtered } = getFilteredProjects();
+    const hnMap = honorsByProject();
     const totalCount = state.projects.length;
     const view = getStudioView();
     const bio = getBio();
@@ -5437,6 +5851,7 @@ body.is-previewing { padding-top: 52px; }
             </div>
             ${desc ? `<p class="studio-row-desc">${esc(desc)}</p>` : ''}
             <div class="studio-row-foot">
+              ${projHonorBadge(hnMap, p.id)}
               <span class="readmore">${esc(t('readMore'))}</span>
             </div>
           </div>
@@ -5471,6 +5886,7 @@ body.is-previewing { padding-top: 52px; }
       : `${fmtIdx(filtered.length)} / ${fmtIdx(totalCount)} ${EN() ? 'PROJECTS' : '项作品'}`;
 
     const tabContent = state.tab === 'about' ? renderAboutPanel() : state.tab === 'honors' ? renderHonorsPanel() : `
+      ${honorStripHtml()}
       <div class="studio-divider">
         <span class="num">01</span>
         <span class="title">${EN() ? 'SELECTED WORKS' : '精选作品'}</span>
@@ -5559,6 +5975,7 @@ body.is-previewing { padding-top: 52px; }
     studioConstel = null;
   }
   function initStudioConstellation(projects) {
+    const hnMap = honorsByProject();
     teardownStudioConstellation();
     const stage = document.getElementById('studio-constel');
     if (!stage) return;
@@ -5991,6 +6408,20 @@ body.is-previewing { padding-top: 52px; }
         frame.setAttribute('width', nw); frame.setAttribute('height', nh);
         frame.setAttribute('rx', nrx); frame.setAttribute('ry', nrx);
         visual.appendChild(frame);
+        // 获奖作品:卡片右上角琥珀小星标(星图节点太小放不下文字角标)
+        const awards = hnMap[n.p.id];
+        if (awards && awards.length) {
+          const aw = document.createElementNS(SVGNS, 'g');
+          aw.setAttribute('class', 'sc-award');
+          aw.setAttribute('transform', `translate(${nw / 2 - 2},${-nh / 2 + 2})`);
+          const ac = document.createElementNS(SVGNS, 'circle');
+          ac.setAttribute('r', isCompact ? 8 : 9.5);
+          const as = document.createElementNS(SVGNS, 'path');
+          as.setAttribute('d', 'M0,-5 L1.47,-2.02 4.76,-1.55 2.38,0.77 2.94,4.05 0,2.5 -2.94,4.05 -2.38,0.77 -4.76,-1.55 -1.47,-2.02Z');
+          if (isCompact) as.setAttribute('transform', 'scale(0.85)');
+          aw.append(ac, as);
+          visual.appendChild(aw);
+        }
         g.appendChild(visual);
 
         const catTxt = tagLabel((n.p.tags || [])[0]) || (EN() ? 'Work' : '作品');
@@ -5999,7 +6430,7 @@ body.is-previewing { padding-top: 52px; }
           g.appendChild(svgText('label', lblY + li * lineStep, ln)));
 
         const tip = document.createElementNS(SVGNS, 'title');
-        tip.textContent = n.p.title || '';
+        tip.textContent = [n.p.title || '', ...(awards || []).map(h => '🏅 ' + [h.title, h.rank].filter(Boolean).join(' '))].join('\n');
         g.appendChild(tip);
 
         g.addEventListener('mouseenter', () => setHover(n));
@@ -6160,6 +6591,7 @@ body.is-previewing { padding-top: 52px; }
   function renderGallery() {
     const root = $('root-gallery');
     const { allTags, filtered } = getFilteredProjects();
+    const hnMap = honorsByProject();
     const totalCount = state.projects.length;
     const name = getDisplayName();
     const year = new Date().getFullYear();
@@ -6201,6 +6633,7 @@ body.is-previewing { padding-top: 52px; }
               <span class="cat">${esc(catText)}</span>
             </div>
             <h3>${esc(p.title)}</h3>
+            ${projHonorBadge(hnMap, p.id)}
           </div>
         </article>`;
     };
@@ -6228,6 +6661,7 @@ body.is-previewing { padding-top: 52px; }
         : `${fmtNo(filtered.length)} / ${fmtNo(totalCount)}`);
 
     const tabContent = state.tab === 'about' ? renderAboutPanel() : state.tab === 'honors' ? renderHonorsPanel() : `
+      ${honorStripHtml()}
       <div class="gal-section">
         <span class="title">${EN() ? 'Selected Works' : '精选作品'}</span>
         <span class="line" aria-hidden="true"></span>
@@ -6357,6 +6791,7 @@ body.is-previewing { padding-top: 52px; }
   function renderWarm() {
     const root = $('root-warm');
     const { allTags, filtered } = getFilteredProjects();
+    const hnMap = honorsByProject();
     const totalCount = state.projects.length;
     const name = getDisplayName();
     const year = new Date().getFullYear();
@@ -6431,6 +6866,7 @@ body.is-previewing { padding-top: 52px; }
               <p class="warm-note-desc">${esc(desc)}</p>
               ${noteTags.length ? `<div class="warm-note-tags">${noteTags.map((tg, ti) => `<span class="warm-sticker st-${ti % 3}">${esc(tagLabel(tg))}</span>`).join('')}</div>` : ''}
               <div class="warm-note-foot">
+                ${projHonorBadge(hnMap, p.id)}
                 <span class="warm-readmore ${EN() ? 'is-hand' : ''}">${esc(t('readMore'))}</span>
               </div>
             </div>
@@ -6444,6 +6880,7 @@ body.is-previewing { padding-top: 52px; }
       : `共 ${totalCount} 篇手记`;
 
     const tabContent = state.tab === 'about' ? renderAboutPanel() : state.tab === 'honors' ? renderHonorsPanel() : `
+      ${honorStripHtml()}
       <div class="warm-section">
         ${svgSecMark}
         <span class="title">${esc(t('warmSection'))}</span>
@@ -6713,8 +7150,44 @@ body.is-previewing { padding-top: 52px; }
   }
   // 荣誉 tab 按钮:访客只有在有荣誉时才看得到;站主始终可见(好去添加)
   function honorsTabBtn(type) {
-    if (!state.isAdmin && !rawHonors().length) return '';
-    return `<button${type ? ` type="${type}"` : ''} data-tab="honors" class="${state.tab === 'honors' ? 'active' : ''}">${esc(t('navHonors'))}</button>`;
+    const n = rawHonors().length;
+    if (!state.isAdmin && !n) return '';
+    return `<button${type ? ` type="${type}"` : ''} data-tab="honors" class="${state.tab === 'honors' ? 'active' : ''}">${esc(t('navHonors'))}${n ? `<span class="hn-tab-n">${n}</span>` : ''}</button>`;
+  }
+
+  /* ── 荣誉露出:访客多半只看作品 tab,所以把荣誉带到作品区里 ──
+     ① 作品区顶部「荣誉速览」窄条(.hn-strip,点了跳荣誉 tab)
+     ② 获奖作品卡片角标(.hn-badge)/ 星图节点星标 / 详情弹窗「获奖」行 */
+  const HN_MEDAL_SVG = `<svg class="hn-medal" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h8l-2.2 6.2h-3.6Z" fill="currentColor" opacity=".55"/><circle cx="12" cy="15" r="6.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11.6l1.05 2.15 2.35.33-1.7 1.66.4 2.34L12 17l-2.1 1.08.4-2.34-1.7-1.66 2.35-.33Z" fill="currentColor"/></svg>`;
+  // 一条荣誉的短称:等次优先(「省级 · 三等奖」),没填等次就只给级别
+  const honorShort = h => [h.levelLabel, h.rank].filter(Boolean).join(EN() ? ' · ' : ' ');
+  // project_id → 该作品的荣誉(已按级别高→低、新→旧排好)
+  function honorsByProject() {
+    const map = Object.create(null);
+    getHonors().forEach(h => { if (h.project) (map[h.project.id] = map[h.project.id] || []).push(h); });
+    return map;
+  }
+  function honorStripHtml() {
+    const honors = getHonors();
+    if (!honors.length) return '';
+    const top = honors.slice(0, 2);
+    const L = (zh, en) => EN() ? en : zh;
+    return `
+      <button type="button" class="hn-strip" data-tab="honors" aria-label="${esc(L(`查看全部 ${honors.length} 项荣誉`, honors.length === 1 ? 'View honor' : `View all ${honors.length} honors`))}">
+        <span class="hn-strip-head">${HN_MEDAL_SVG}<span class="hn-strip-n">${honors.length}</span><span class="hn-strip-l">${esc(L('项荣誉', honors.length === 1 ? 'Honor' : 'Honors'))}</span></span>
+        <span class="hn-strip-items">${top.map(h => `
+          <span class="hn-strip-item"><b>${esc(honorShort(h))}</b><span class="hn-strip-title">${esc(h.title)}</span></span>`).join('')}
+        </span>
+        <span class="hn-strip-more">${esc(L('查看全部', 'View all'))} →</span>
+      </button>`;
+  }
+  // 作品卡片角标;map 由调用方算一次传进来,避免每张卡都重算
+  function projHonorBadge(map, id) {
+    const list = map && map[id];
+    if (!list || !list.length) return '';
+    const more = list.length > 1 ? (EN() ? ` +${list.length - 1}` : ` 等 ${list.length} 项`) : '';
+    const full = list.map(h => [h.title, h.rank].filter(Boolean).join(' ')).join('\n');
+    return `<span class="hn-badge" title="${esc(full)}">${HN_MEDAL_SVG}<span>${esc(honorShort(list[0]) + more)}</span></span>`;
   }
 
   // 荣誉页:四主题共用一套结构(.hn-*),各主题用 body[data-theme=x] .hn-* 换皮
@@ -7262,7 +7735,13 @@ body.is-previewing { padding-top: 52px; }
     try { const u = new URL(p.link); linkText = u.host.replace(/^www\./, '') + (u.pathname.length > 1 ? u.pathname : ''); } catch (_) {}
     const metaRows = [
       p.tech ? `<div class="dt-meta-row"><dt>${esc(t('toolsShort'))}</dt><dd>${esc(p.tech)}</dd></div>` : '',
-      p.link ? `<div class="dt-meta-row"><dt>${esc(t('linkShort'))}</dt><dd><a class="dt-link" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(linkText)} ↗</a></dd></div>` : ''
+      p.link ? `<div class="dt-meta-row"><dt>${esc(t('linkShort'))}</dt><dd><a class="dt-link" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(linkText)} ↗</a></dd></div>` : '',
+      (() => {
+        const hs = honorsByProject()[p.id];
+        if (!hs || !hs.length) return '';
+        return `<div class="dt-meta-row dt-awards"><dt>${esc(EN() ? 'Awards' : '获奖')}</dt><dd><ul class="dt-award-list">${hs.map(h =>
+          `<li><span class="dt-award-rank">${esc(honorShort(h))}</span><span class="dt-award-title">${esc(h.title)}</span>${h.date ? `<span class="dt-award-date">${esc(formatHonorDate(h.date))}</span>` : ''}</li>`).join('')}</ul></dd></div>`;
+      })()
     ].join('');
     const metaHtml = metaRows ? `<dl class="dt-meta">${metaRows}</dl>` : '';
     const heroHtml = `
